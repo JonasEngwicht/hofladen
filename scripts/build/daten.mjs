@@ -156,6 +156,9 @@ const offenNeuSumme = Object.values(offenNeu).reduce((a, b) => a + b, 0);
 const ergaenzungen = existsSync(join(ROOT, 'data', 'ergaenzungen.json'))
   ? JSON.parse(readFileSync(join(ROOT, 'data', 'ergaenzungen.json'), 'utf8')) : {};
 let ergaenztAnzahl = 0;
+// Welche Angaben aus dem Website-Lauf der Build übernimmt. Eine Klasse, die bei der Stichprobe (website-stichprobe.yml)
+// über 5 % Fehler zeigt, lässt sich hier abschalten, ohne die Daten neu abzurufen.
+const WEBSITE_FELDER = { oeffnungszeiten: true, oeffnungszeiten_text: true, angebot: true, zahlung: true, beschreibung: true };
 // Merkt je Feld, woher die Angabe stammt (Quelle und Abrufdatum stehen auf der Hofseite)
 // hof: Die Quelle ist die eigene Website des Hofs (Website-Lauf) – auch wenn sie inzwischen auf eine andere Domain weiterleitet
 function ergaenztMerken(e, feld, quelle, stand, hof = true) {
@@ -166,7 +169,8 @@ function ergaenztMerken(e, feld, quelle, stand, hof = true) {
   q.felder.push(feld);
 }
 for (const e of eintraege) {
-  const z = ergaenzungen[e.osm || e.id];
+  const roh = ergaenzungen[e.osm || e.id];
+  const z = roh && Object.fromEntries(Object.entries(roh).filter(([f]) => WEBSITE_FELDER[f] !== false));
   if (!z || !z.quelle) continue;
   const vorher = e.ergaenzt?.felder.length || 0;
   const quelle = (f) => z.quellen?.[f] || z.quelle;

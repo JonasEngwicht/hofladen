@@ -19,7 +19,7 @@ const ZEIT_RE = '(?:2[0-4]|[01]?\\d)(?:[:.][0-5]\\d)?(?!\\d)';
 const SPANNE_RE = `${ZEIT_RE}\\s*(?:uhr\\s*)?(?:-|bis)\\s*${ZEIT_RE}`;
 const TAGSPEC_RE = `(?:täglich|${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?(?:\\s*(?:,|und|&|\\+|/)\\s*${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?)*)`;
 const REGEL = new RegExp(`(?<![a-zäöüß])(${TAGSPEC_RE})\\s*[:.]?\\s*(?:von\\s+)?((?:${SPANNE_RE}(?:\\s*uhr)?(?:\\s*(?:,|und|&|/|;)?\\s*(?=${ZEIT_RE}\\s*(?:uhr\\s*)?(?:-|bis))\\s*)?)+|geschlossen|ruhetag|zu(?![a-zäöüß]))`, 'gi');
-const MONATE = /(?<![a-zäöüß])(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember|saison|sommer|winter|ferien|erntezeit|spargelzeit|ostern|weihnachten|advent|feiertag\w*|heiligabend|silvester)(?![a-zäöüß])/i;
+const MONATE = /[a-zäöüß-]*saison|(?<![a-zäöüß])(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember|saison|sommer|winter|ferien|erntezeit|spargelzeit|ostern|weihnachten|advent|feiertag\w*|heiligabend|silvester)(?![a-zäöüß])/i;
 
 function tagIndex(w) { return TAG[w.toLowerCase().replace(/\.$/, '').replace(/s$/, '')] ?? TAG[w.toLowerCase().replace(/\.$/, '')]; }
 function zeit(z) {
@@ -237,7 +237,18 @@ export function zeitenText(fenster) {
 
 // Öffnungszeiten aus dem sichtbaren Text einer Seite. Ergebnis: { oeffnungszeiten } (sicher umgewandelt),
 // { oeffnungszeiten_text } (Freitext, z. B. saisonale Zeiten), { mehrereStandorte } oder {}.
-export function zeitenAusText(text) {
+// Kurze Überschrift mit „Öffnungszeiten“ darf nur allgemeine Wörter enthalten („Unsere Öffnungszeiten Hofladen:“). Steht dort
+// ein anderer Name oder Bereich („Tante-M Öffnungszeiten“, „Öffnungszeiten Wochenmärkte“), gehören die Zeiten nicht sicher zum Laden.
+const KOPF_WORT = /^(?:unsere[rnms]?|unser|die|der|des|den|im|in|hofladens?|hofladen:|ladens?|bauernladens?|hofverkaufs?|verkaufs?|direktverkaufs?|aktuelle[n]?|neue[n]?|reguläre[n]?|wir|haben|sind|ist|hat|für|sie|euch|dich|geöffnet|öffnungszeit(?:en)?|oeffnungszeit(?:en)?|verkaufszeit(?:en)?|ladenöffnungszeit(?:en)?|ladenzeit(?:en)?|wie|folgt|zu|diesen|folgenden|zeiten|tagen|an|von|immer|und|&)$/i;
+const kopfWorte = (t) => t.split(/[\s:.!,–-]+/).filter(Boolean).every((w) => KOPF_WORT.test(w));
+// vor: Text der Zeile vor dem Stichwort; nach: Text danach bis zur ersten Zeitangabe
+function kopfAllgemein(zeile, pos) {
+  if (zeile.length > 110) return true; // ganzer Satz, keine Überschrift
+  const nachRoh = zeile.slice(pos).replace(/^[a-zäöüß]+/i, '');
+  const schnitt = nachRoh.search(/\d|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|täglich|werktags|nach |rund um|(?<![A-Za-zäöüß])(?:Mo|Di|Mi|Do|Fr|Sa|So|MO|DI|MI|DO|FR|SA|SO)(?![A-Za-zäöüß])/i);
+  return kopfWorte(zeile.slice(0, pos)) && kopfWorte(schnitt < 0 ? nachRoh : nachRoh.slice(0, schnitt));
+}
+export function zeitenAusText(text, { nurLaden = false } = {}) {
   if (plzImText(text).size > 1) return { mehrereStandorte: true }; // Zeiten gehören evtl. zu einem anderen Standort
   // Seiten, die Verkaufsstellen, Stände oder Filialen aufzählen: die Zeiten gehören oft zu einem fremden Geschäft
   if (/verkaufsstellen?(?![a-zäöü])|unsere standorte|filialen|verkaufsst[aä]nde?(?![a-zäöü])|hier erhältlich|erhalten sie (?:auch )?bei/i.test(text)) return { mehrereStandorte: true };
@@ -246,6 +257,10 @@ export function zeitenAusText(text) {
     if (++n > 8) break;
     const anfang = text.lastIndexOf('\n', m.index) + 1;
     const fenster = text.slice(anfang, m.index + 500);
+    const kopfzeile = text.slice(anfang, (text.indexOf('\n', m.index) + 1 || text.length + 1) - 1).trim();
+    if (!kopfAllgemein(text.slice(anfang, (text.indexOf('\n', m.index) + 1 || text.length + 1) - 1), m.index - anfang)) continue;
+    // Website eines Gasthofs, Hotels oder Cafés: nur Zeiten, die ausdrücklich für den Laden angegeben sind
+    if (nurLaden && !/laden|verkauf/i.test(kopfzeile)) continue;
     const ab = text.slice(m.index, m.index + 500);
     // Meldung mit Datum direkt davor („Vom 2. bis 31. Oktober … geöffnet haben wir“): Aktion, keine regulären Zeiten
     if (DATUM.test(text.slice(Math.max(0, m.index - 250), m.index + 120))) continue;
@@ -298,7 +313,8 @@ export function selbstbeschreibung(html) {
     if (s.length < 50 || /�|[<>{}]|https?:|www\./.test(s) || MUELL.test(s) || !HOF_WORT.test(s) || !DEUTSCH.test(s)) continue;
     if ((s.match(/,/g) || []).length > 8) continue; // Stichwortlisten für Suchmaschinen
     // Tagesaktuelles (Termine, Öffnungszeiten, Preise) veraltet schnell; Verzeichnis-Floskeln stammen nicht vom Hof
-    if (/\d{1,2}\.\s?\d{1,2}\.|(?<![a-zäöüß])uhr(?![a-zäöüß])|öffnungszeit|geöffnet|aktuell|neuigkeit|\d\s?(€|euro)|firmen aus|branchen|regioseiten|bewertungen|telefonnummer|bedanken|danke|eröffnungstag|\s\?|\?[,?]/i.test(s)) continue;
+    if (/\d{1,2}\.\s?\d{1,2}\.|(?<![a-zäöüß])uhr(?![a-zäöüß])|öffnungszeit|geöffnet|aktuell|neuigkeit|\d\s?(€|euro)|firmen aus|branchen|regioseiten|bewertungen|telefonnummer|bedanken|danke|eröffnungstag|\s\?|\?[,?]|telefon|tel\.|\d{5,}/i.test(s)) continue;
+    if (!/[.,!:;–-]/.test(s)) continue; // bloße Stichwortreihe ohne Satzzeichen
     if (s.length > 240) {
       const satz = s.slice(0, 240).match(/^[\s\S]*[.!?](?=\s|$)/);
       if (satz && satz[0].length >= 80) s = satz[0];
@@ -316,7 +332,8 @@ export function selbstbeschreibung(html) {
 const W = (liste) => new RegExp(`(?<![a-zäöüß-])(?:${liste})(?![a-zäöüß])`, 'i');
 export const PRODUKT_WEB = [
   ['eier', W('eier|freilandeier|bio-?eier|hühnereier|wachteleier')],
-  ['milch', W('milch|rohmilch|frischmilch|heumilch|vorzugsmilch|joghurt|quark|milchprodukte')],
+  // „Milch“ allein fällt bei Käsereien als Rohstoff („die Milch unserer Ziegen verarbeiten wir“): nur in Aufzählungen oder als Ware benannt
+  ['milch', new RegExp(`${W('rohmilch|frischmilch|heumilch|vorzugsmilch|joghurt|quark|milchprodukte|milchtankstelle|milchautomat').source}|(?:,|:|(?<![a-zäöüß])und|(?<![a-zäöüß])wie)\\s+(?:frische\\s+)?milch(?=\\s*(?:,|\\.|;|und(?![a-zäöüß])|sowie|oder|$))|(?<![a-zäöüß-])(?:frische\\s+)?milch(?=\\s*(?:,|und(?![a-zäöüß])|sowie)\\s+(?:joghurt|quark|käse|eier|butter|kartoffeln|honig|fleisch|wurst))`, 'i')],
   ['kaese', W('käse|ziegenkäse|schafskäse|frischkäse|bergkäse|käsesorten|käsespezialitäten|hofkäse')],
   ['fleisch', W('fleisch|rindfleisch|schweinefleisch|lammfleisch|wurst|wurstwaren|wurstspezialitäten|schinken|fleischwaren|dosenwurst|hausmacher wurst')],
   ['gemuese', W('gemüse|spargel|salate|tomaten|gurken|kürbisse|zwiebeln|möhren|karotten|frischgemüse')],
@@ -355,7 +372,7 @@ export function sortimentAusText(text, beschreibung = '') {
   if (beschreibung && !KEIN_ANGEBOT.test(beschreibung)) stellen.push(beschreibung);
   // „Käse aus eigener Rohmilch“ ist Käse, keine Milch
   for (let n = 0; n < stellen.length; n++) stellen[n] = stellen[n].replace(/aus\s+(?:\S+\s+){0,2}\S*milch(?![a-zäöü])/gi, ' ');
-  for (const s of stellen) for (const [k, re] of PRODUKT_WEB) if (re.test(s) && !new RegExp(`(?:kein|keine|keinen|ohne)\\s+(?:\\S+\\s+)?${re.source}`, 'i').test(s)) kat.add(k);
+  for (const s of stellen) for (const [k, re] of PRODUKT_WEB) if (re.test(s) && !new RegExp(`(?:kein|keine|keinen|ohne)\\s+(?:\\S+\\s+)?(?:${re.source})`, 'i').test(s)) kat.add(k);
   return [...kat];
 }
 
@@ -394,8 +411,12 @@ export function bezug(e, seiten) {
   if (!worte.length) return null;
   const host = falten(new URL(seiten[0].url).host).replace(/[^a-z]/g, '');
   const titel = falten(seiten[0].titel || '');
-  if (worte.some((w) => host.includes(w) || titel.includes(w))) return 'name';
-  return null;
+  if (!worte.some((w) => host.includes(w) || titel.includes(w))) return null;
+  // Gleicher Name, anderer Ort (Stichprobe: „Möller-Hof“ an der Elbe und im Ringgau): nennt die Website Postleitzahlen und liegt
+  // keine davon in der Region des Eintrags (gleiche zwei Anfangsziffern), ist es ein anderer Betrieb
+  const alle = new Set(seiten.flatMap((x) => [...plzImText(x.text)]));
+  if (alle.size && plz.length && ![...alle].some((p) => plz.some((q) => q.slice(0, 2) === p.slice(0, 2)))) return null;
+  return 'name';
 }
 
 // Kennzeichnendes Wort des Namens in der Domain (hof-maier.de für „Hofladen Maier“): die Website gehört dem Hof selbst
@@ -406,6 +427,7 @@ export function nameInDomain(e, url) {
   return worte.some((w) => host.includes(w));
 }
 
+const GASTRO = /gasthof|gasthaus|restaurant|hotel|wirtshaus|pension|caf[eé]|brauerei|biergarten/i;
 const GEPARKT = /domain (steht|ist) zum verkauf|diese domain (kaufen|erwerben|steht)|domain kaufen|buy this domain|domain is for sale|sedo\.com|parkingcrew|hier entsteht (eine|in kürze)|this domain|domain wurde (gekündigt|registriert)|webseite ist (zurzeit|derzeit) nicht erreichbar|site is under construction|bald für sie da/i;
 export const geparkt = (text) => GEPARKT.test(text.slice(0, 3000)) || text.replace(/\s+/g, ' ').trim().length < 80;
 
@@ -454,7 +476,7 @@ export function auswerten(e, seiten, { geteilt = 1 } = {}) {
       // Zeiten aus unsichtbaren schema.org-Angaben übernehmen wir nicht: im Vergleich mit OpenStreetMap stimmten sie nur bei einem
       // Drittel (oft Vorgaben des Website-Baukastens). Es zählt, was sichtbar auf der Seite steht.
       if (!/markt|maerkt|märkt|verkaufsst|filial|standort|wochenm/i.test(x.url)) {
-        const z = zeitenAusText(x.text);
+        const z = zeitenAusText(x.text, { nurLaden: GASTRO.test(`${new URL(x.url).host} ${s[0].titel || ''} ${x.titel || ''}`) });
         if (z.oeffnungszeiten && felder.oeffnungszeiten == null && felder.oeffnungszeiten_text == null) { setze('oeffnungszeiten', z.oeffnungszeiten, x.url); felder.methode = 'text'; }
         else if (z.oeffnungszeiten_text && felder.oeffnungszeiten == null) setze('oeffnungszeiten_text', z.oeffnungszeiten_text, x.url);
         else if (z.widerspruch || z.mehrereStandorte) hinweis ??= z.widerspruch ? 'widerspruch' : 'mehrere Standorte';

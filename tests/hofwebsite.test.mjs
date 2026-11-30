@@ -84,7 +84,8 @@ test('Selbstbeschreibung: Meta-Beschreibung nur, wenn sie deutsch und hofbezogen
 test('Bezug: Website muss über PLZ oder kennzeichnenden Namen zum Eintrag passen', () => {
   const s = [{ url: 'https://www.hof-maier.de/', titel: 'Willkommen', text: 'Kontakt\n12345 Musterdorf' }];
   assert.equal(bezug({ name: 'Hofladen Maier', plz: '12345' }, s), 'plz');
-  assert.equal(bezug({ name: 'Hofladen Maier', plz: '99999' }, s), 'name'); // „maier“ steht in der Domain
+  assert.equal(bezug({ name: 'Hofladen Maier', plz: '12999' }, s), 'name'); // „maier“ steht in der Domain, gleiche Leitregion
+  assert.equal(bezug({ name: 'Hofladen Maier', plz: '99999' }, s), null, 'gleicher Name, andere Region');
   assert.equal(bezug({ name: 'Hofladen Schulze', plz: '99999' }, s), null);
   assert.equal(bezug({ name: 'Hofladen Musterdorf', plz: '99999', ort: 'Musterdorf' }, [{ url: 'https://www.musterdorf.de/', titel: 'Gemeinde Musterdorf', text: '' }]), null, 'Ortsname allein reicht nicht');
 });
@@ -165,10 +166,10 @@ test('data/ergaenzungen.json: jede Angabe hat Quelle und Abrufdatum; nur bekannt
     if (!felder.length) continue;
     assert.match(z.stand || '', /^\d{4}-\d{2}-\d{2}$/, `${id}: Abrufdatum`);
     assert.match(z.quelle || '', /^https?:\/\//, `${id}: Quelle`);
-    if (z.v >= 5) for (const f of felder) assert.match(z.quellen?.[f] || '', /^https?:\/\//, `${id}: Quelle für ${f}`);
+    if (z.v >= 6) for (const f of felder) assert.match(z.quellen?.[f] || '', /^https?:\/\//, `${id}: Quelle für ${f}`);
     for (const k of z.angebot || []) assert.ok(KATEGORIEN[k], `${id}: Kategorie ${k}`);
     for (const k of z.zahlung || []) assert.ok(['bar', 'girocard', 'kreditkarte', 'kontaktlos'].includes(k), `${id}: Bezahlart ${k}`);
-    if (z.oeffnungszeiten) assert.equal(z.methode === 'schema.org' && z.v >= 5, false, `${id}: keine schema.org-Zeiten`);
+    if (z.oeffnungszeiten) assert.equal(z.methode === 'schema.org' && z.v >= 6, false, `${id}: keine schema.org-Zeiten`);
     if (z.oeffnungszeiten_text) assert.ok(z.oeffnungszeiten_text.length <= 200, id);
     if (z.beschreibung) assert.ok(z.beschreibung.length <= 240, id);
   }
@@ -235,4 +236,25 @@ test('Befunde der zweiten Stichprobe: Portalseiten, Bistro-Karten, Automaten-Zah
   assert.equal(r.felder.angebot, undefined);
   const firma = '<title>Seemann Landmaschinen</title><p>Motorsensen, Traktoren, Ersatzteile und Werkstattservice für Technik in Ihrer Region. Wir beraten Sie gern persönlich.</p><p>Öffnungszeiten</p><p>Mo - Fr 8.00-16.00 Uhr</p><p>17166 Teterow</p>';
   assert.deepEqual(auswerten({ name: 'Seemann Bauernmarkt', plz: '17166', typ: 'hofladen' }, [{ url: 'https://www.seemann-landmaschinen.de/', html: firma }]).felder, {});
+});
+
+test('Befunde der dritten Stichprobe: gleicher Name an anderem Ort, Milch als Rohstoff, fremde Überschriften, Saison', () => {
+  const seite = [{ url: 'https://moeller-hof.de/', titel: 'Möller Hof', text: 'Der Möller Hof im Ringgau\n37296 Ringgau' }];
+  assert.equal(bezug({ name: 'Café Möller-Hof', plz: '25377' }, seite), null);
+  assert.equal(bezug({ name: 'Möller-Hof', plz: '37299' }, seite), 'name', 'Nachbarort mit gleicher Leitregion');
+  assert.equal(bezug({ name: 'Möller-Hof', plz: '25377' }, [{ url: 'https://moeller-hof.de/', titel: 'Möller Hof', text: 'ohne Anschrift' }]), 'name');
+  assert.deepEqual(sortimentAusText('In unserer Hofkäserei bieten wir Käse an. Die Milch unserer Tiere verarbeiten wir traditionell.'), ['kaese']);
+  assert.deepEqual(sortimentAusText('In unserem Hofladen finden Sie Fleisch- und Wurstwaren, frische Milch, Quark und Kartoffeln.').sort(), ['fleisch', 'kartoffeln', 'milch']);
+  assert.deepEqual(sortimentAusText('Bei uns gibt es regionale Produkte wie Käse und Milch.').sort(), ['kaese', 'milch']);
+  assert.deepEqual(zeitenAusText('Tante-M Öffnungszeiten\nTäglich 5 - 23 Uhr\nStandort'), {});
+  assert.deepEqual(zeitenAusText('Öffnungszeiten Wochenmärkte\nSa 8 - 13 Uhr\nKontakt'), {});
+  assert.deepEqual(zeitenAusText('Unsere Öffnungszeiten Hofladen:\nSa 8 - 13 Uhr\nKontakt'), { oeffnungszeiten: 'Sa 08:00-13:00' });
+  // Gasthof-Website: allgemeine Zeiten gelten für die Wirtschaft, nicht für den Laden
+  assert.deepEqual(zeitenAusText('Öffnungszeiten\nDienstag 16:30 - 23:00 Uhr\nKontakt', { nurLaden: true }), {});
+  assert.deepEqual(zeitenAusText('Öffnungszeiten Hofladen\nMontag bis Samstag 8 - 12 Uhr\nKontakt', { nurLaden: true }), { oeffnungszeiten: 'Mo-Sa 08:00-12:00' });
+  // „Apfelsaison“ über den Zeiten: nicht als ganzjährige Zeiten umwandeln
+  assert.equal(zeitenAusText('Öffnungszeiten Hofladen:\nApfelsaison\nsamstags 10-14 Uhr\nKontakt').oeffnungszeiten, undefined);
+  const m = (c) => `<meta name="description" content="${c}">`;
+  assert.equal(selbstbeschreibung(m('Wurth Obst und Spargelhof Obst aus Oberkirch Spargel aus Oberkirch Spargelzeit Obst aus Deutschland Hofladen Zusenhofen')), null);
+  assert.equal(selbstbeschreibung(m('Schumachers Biohof, Katrepeler Landstraße 58, Bremen-Borgfeld, Telefon: 0421-20 07 911, Aufzucht von Kühen mit Kälbern')), null);
 });
