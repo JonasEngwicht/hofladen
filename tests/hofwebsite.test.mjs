@@ -1,7 +1,8 @@
 // Regeln für die Auswertung der Hof-Websites (scripts/hofwebsite.mjs): lieber nichts als etwas Falsches.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { auswerten, bezug, geparkt, htmlZuText, selbstbeschreibung, sortimentAusText, textZuOsm, unterseiten, zahlungAusText, zeitenAusText, zeitenText, FREMD } from '../scripts/hofwebsite.mjs';
+import { robotsRegeln, robotsErlaubt } from '../scripts/oeffnungszeiten-websites.mjs';
+import { textZuOsmStreng, auswerten, bezug, geparkt, htmlZuText, selbstbeschreibung, sortimentAusText, textZuOsm, unterseiten, zahlungAusText, zeitenAusText, zeitenText, FREMD } from '../scripts/hofwebsite.mjs';
 
 const FUELL = '<p>Unser Familienbetrieb liegt am Rand des Dorfes und bewirtschaftet seit drei Generationen Äcker und Wiesen rund um den Hof.</p>';
 
@@ -53,6 +54,8 @@ test('Sortiment: nur Waren direkt bei einer Aussage über das eigene Angebot', (
   assert.deepEqual(sortimentAusText('Im Hofladen: Rezept für Kartoffelsuppe mit 500 g Kartoffeln'), []);
   assert.deepEqual(sortimentAusText('', 'Hofladen Maier – Fleisch und Wurst aus eigener Schlachtung, Honig'), ['fleisch', 'honig']);
   assert.deepEqual(sortimentAusText('Die Kartoffeln wachsen gut. Der Honig der Nachbarn ist lecker.'), []);
+  assert.deepEqual(sortimentAusText('In unserem Hofladen lernst du die Tiere kennen: Gänse, Enten und Puten laufen frei herum.'), [], 'lebende Tiere sind kein Angebot');
+  assert.deepEqual(sortimentAusText('Ab Oktober bieten wir Freilandgänse und Flugenten an.'), ['gefluegel']);
 });
 
 test('Bezahlarten: nur ausdrückliche Aussagen, nichts aus Online-Shops', () => {
@@ -72,6 +75,8 @@ test('Selbstbeschreibung: Meta-Beschreibung nur, wenn sie deutsch und hofbezogen
   assert.equal(selbstbeschreibung(m('Fresh farm products and eggs from our own farm near the city, open daily for you.')), null);
   assert.equal(selbstbeschreibung(m('Hofladen im Online-Shop: Jetzt bestellen und Wurst, Käse und Eier bequem nach Hause liefern lassen.')), null);
   assert.equal(selbstbeschreibung(m('Hofladen')), null);
+  assert.equal(selbstbeschreibung(m('AKTUELLES Öffnungszeiten Weihnachten: Am 24.12.26 sind wir am Hof von 8-12 Uhr für Sie da und nehmen Bestellungen an.')), null);
+  assert.equal(selbstbeschreibung(m('Weingut und Bauernladen in Musterdorf - Firmen aus Ihrer Region - Branchen und Veranstaltungen in den Regioseiten')), null);
   const lang = selbstbeschreibung(m(`Unser Hofladen bietet Eier und Kartoffeln aus eigenem Anbau an. ${'Dazu kommen viele weitere Dinge aus der Region die wir gern verkaufen '.repeat(5)}`));
   assert.ok(lang.length <= 240 && lang.endsWith('…'));
 });
@@ -109,4 +114,42 @@ test('Geparkte Domains, Portale und Unterseiten', () => {
   assert.ok(FREMD.test('www.facebook.com') && FREMD.test('dein-bauernladen.de') && !FREMD.test('hof-maier.de'));
   assert.deepEqual(unterseiten('<a href="/kontakt">Kontakt</a><a href="/hofladen/">Hofladen</a><a href="/blog">Blog</a><a href="/impressum">Impressum</a><a href="https://x.de/laden">fremd</a><a href="/produkte">Produkte</a><a href="/oeffnungszeiten">Zeiten</a><a href="/warenkorb">Hofladen-Warenkorb</a>', 'https://a.de/'),
     ['https://a.de/oeffnungszeiten', 'https://a.de/hofladen/', 'https://a.de/produkte']);
+});
+
+test('Öffnungszeiten von Websites: ganz oder gar nicht (Befunde aus dem ersten Lauf)', () => {
+  // Tippfehler im Wochentag: früher fiel der Donnerstag stillschweigend weg
+  const tipp = zeitenAusText('Öffnungszeiten Hofladen\nMontag: 10.00 - 13.00 Uhr\nDonnestag: 10.00 - 13.00 Uhr\nFreitag: 09.00 - 18.00 Uhr\nWir freuen uns auf Sie');
+  assert.equal(tipp.oeffnungszeiten, undefined);
+  assert.equal(tipp.oeffnungszeiten_text, 'Montag: 10.00 - 13.00 Uhr; Donnestag: 10.00 - 13.00 Uhr; Freitag: 09.00 - 18.00 Uhr');
+  // angefangener Bereich mit unbekannter Abkürzung: früher nur „Fr“
+  assert.equal(zeitenAusText('Öffnungszeiten:\nMontag: Ruhetag\nDie. - Fr.: 8.00 - 18.00 Uhr\nund Sa.: 8.00 - 14.00 Uhr').oeffnungszeiten, undefined);
+  // Schrägstriche zwischen Tagen
+  assert.deepEqual(zeitenAusText('Unsere Öffnungszeiten\nMo / Mi / Do / Fr\n9:00 - 12:00 / 14:00 - 18:00 Uhr\nSa 8:00 - 13:00 Uhr\nDi geschlossen'),
+    { oeffnungszeiten: 'Mo 09:00-12:00,14:00-18:00; We-Fr 09:00-12:00,14:00-18:00; Sa 08:00-13:00' });
+  // zweiter Bereich im selben Abschnitt: nichts, auch kein Freitext
+  assert.deepEqual(zeitenAusText('Öffnungszeiten\nSelbstbedienung: Mo bis Sa 8.00 - 20.00 Uhr\nVerkauf mit Beratung: Do und Fr 9.00 - 18.00 Uhr'), { widerspruch: true });
+  assert.deepEqual(zeitenAusText('ÖFFNUNGSZEITEN\nMO / MI / FR 9.00 - 18.00 Uhr\n24/7 Verkaufautomat vor der Scheune'), { widerspruch: true });
+  // übrig gebliebene Angabe nach den erkannten Regeln → Freitext mit allem
+  assert.deepEqual(zeitenAusText('Öffnungszeiten: Mo - Fr 9 - 18 Uhr, Sa 8 - 13 Uhr\nSonn- und Feiertage 10-12 Uhr'), { oeffnungszeiten_text: 'Mo - Fr 9 - 18 Uhr, Sa 8 - 13 Uhr; Sonn- und Feiertage 10-12 Uhr' });
+  assert.deepEqual(textZuOsmStreng('Fr 14-18 Uhr, Sa 9-12 Uhr'), { oeffnungszeiten: 'Fr 14:00-18:00; Sa 09:00-12:00' });
+});
+
+test('Unsichtbare schema.org-Zeiten werden nicht übernommen', () => {
+  const html = `<title>Hof Maier</title>${FUELL}<p>12345 Musterdorf</p><script type="application/ld+json">{"@type":"Store","openingHours":"Mo-Su 10:00-20:00","telephone":"+49 123 4567"}</script>`;
+  const r = auswerten({ name: 'Hofladen Maier', plz: '12345', typ: 'hofladen' }, [{ url: 'https://www.hof-maier.de/', html }]);
+  assert.equal(r.felder.oeffnungszeiten, undefined);
+  assert.equal(r.felder.telefon, '+49 123 4567');
+});
+
+test('robots.txt: Platzhalter sperren nicht die ganze Website; längste Regel gilt', () => {
+  const r = robotsRegeln('User-agent: *\nDisallow: /*?add-to-cart=\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nUser-agent: BadBot\nDisallow: /');
+  assert.ok(robotsErlaubt(r, '/'));
+  assert.ok(robotsErlaubt(r, '/hofladen/'));
+  assert.ok(!robotsErlaubt(r, '/shop/?add-to-cart=3'));
+  assert.ok(!robotsErlaubt(r, '/wp-admin/x'));
+  assert.ok(robotsErlaubt(r, '/wp-admin/admin-ajax.php'));
+  assert.ok(!robotsErlaubt(robotsRegeln('User-agent: *\nDisallow: /'), '/kontakt'));
+  assert.ok(!robotsErlaubt(robotsRegeln('User-agent: HofladenlisteBot\nDisallow: /'), '/'));
+  assert.ok(robotsErlaubt(robotsRegeln('User-agent: *\nDisallow:'), '/'));
+  assert.ok(!robotsErlaubt(robotsRegeln('User-agent: *\nDisallow: /*.pdf$'), '/a.pdf'));
 });

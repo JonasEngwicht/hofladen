@@ -9,6 +9,7 @@
 // Aufruf: node scripts/oeffnungszeiten-websites.mjs [maxAnzahl] [--minuten=N] [--bericht=datei.md]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { parse as ohParse } from '../static/oh.js';
 import { FREMD, auswerten, htmlZuText, metaAngaben, unterseiten } from './hofwebsite.mjs';
 
 export { textZuOsm, plausibel } from './hofwebsite.mjs';
@@ -16,7 +17,7 @@ export { textZuOsm, plausibel } from './hofwebsite.mjs';
 const UA = 'HofladenlisteBot/1.0 (+https://hofladenliste.de/mitmachen/; hofladenliste@gmail.com; Öffnungszeiten für das Hofladen-Verzeichnis)';
 const ERG = 'data/ergaenzungen.json';
 const NEU_PRUEFEN_TAGE = 90;
-const VERSION = 2; // Stand der Regeln; ältere Ergebnisse werden beim nächsten Lauf neu geprüft
+const VERSION = 3; // Stand der Regeln; ältere Ergebnisse werden beim nächsten Lauf neu geprüft
 const JE_DOMAIN = 8;
 
 export const domainVon = (website) => String(website).trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*$/, '').toLowerCase();
@@ -39,27 +40,39 @@ async function hole(url, ms = 15000) {
   const buf = new Uint8Array(await r.arrayBuffer()).slice(0, 1_500_000);
   return { url: r.url, html: dekodieren(buf, typ) };
 }
+// robots.txt: Regeln für „*“ oder unseren Namen; die längste passende Regel gilt, bei Gleichstand Allow (wie bei Google).
+export function robotsRegeln(text) {
+  const regeln = [];
+  let aktiv = false, gruppe = false;
+  for (const zeile of String(text).split('\n')) {
+    const [k, ...v] = zeile.replace(/#.*$/, '').split(':'); const wert = v.join(':').trim(); const key = k.trim().toLowerCase();
+    if (key === 'user-agent') { if (!gruppe) aktiv = false; gruppe = true; if (wert === '*' || /hofladenliste/i.test(wert)) aktiv = true; }
+    else { gruppe = false; if (aktiv && (key === 'disallow' || key === 'allow') && wert) regeln.push({ erlaubt: key === 'allow', muster: wert }); }
+  }
+  return regeln;
+}
+export function robotsErlaubt(regeln, pfad) {
+  let beste = null;
+  for (const r of regeln) {
+    const re = new RegExp(`^${r.muster.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')}`);
+    if (!re.test(pfad)) continue;
+    if (!beste || r.muster.length > beste.muster.length || (r.muster.length === beste.muster.length && r.erlaubt)) beste = r;
+  }
+  return !beste || beste.erlaubt;
+}
 const robotsCache = new Map();
 async function erlaubt(url) {
   const u = new URL(url);
   if (!robotsCache.has(u.origin)) {
     robotsCache.set(u.origin, (async () => {
-      const regeln = [];
       try {
         const r = await fetch(`${u.origin}/robots.txt`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(8000) });
-        if (r.ok && /text\/plain/i.test(r.headers.get('content-type') || 'text/plain')) {
-          let aktiv = false, gruppe = false;
-          for (const zeile of (await r.text()).split('\n')) {
-            const [k, ...v] = zeile.replace(/#.*$/, '').split(':'); const wert = v.join(':').trim(); const key = k.trim().toLowerCase();
-            if (key === 'user-agent') { if (!gruppe) aktiv = false; gruppe = true; if (wert === '*' || /hofladenliste/i.test(wert)) aktiv = true; }
-            else { gruppe = false; if (aktiv && key === 'disallow' && wert) regeln.push(wert.replace(/\*.*$/, '')); }
-          }
-        }
+        if (r.ok && /text\/plain/i.test(r.headers.get('content-type') || 'text/plain')) return robotsRegeln(await r.text());
       } catch { /* keine robots.txt → erlaubt */ }
-      return regeln.filter(Boolean);
+      return [];
     })());
   }
-  return !(await robotsCache.get(u.origin)).some((d) => u.pathname.startsWith(d));
+  return robotsErlaubt(await robotsCache.get(u.origin), u.pathname + u.search);
 }
 
 // Startseite und bis zu drei passende Unterseiten derselben Domain
@@ -67,11 +80,18 @@ async function seitenVon(website) {
   let start = website.trim();
   if (!/^https?:\/\//i.test(start)) start = `https://${start}`;
   if (!(await erlaubt(start))) throw new Error('robots.txt');
-  const erste = await hole(start);
-  // Weiterleitung auf eine fremde Domain (verkaufte Domain, Portal): nichts übernehmen
-  const h1 = domainVon(start), h2 = domainVon(erste.url);
-  if (h1 !== h2 && !h2.endsWith(`.${h1}`) && !h1.endsWith(`.${h2}`) && h1.split('.').slice(-2, -1)[0] !== h2.split('.').slice(-2, -1)[0]) throw new Error('andere Domain');
-  if (FREMD.test(h2)) throw new Error('Portal');
+  let erste;
+  try { erste = await hole(start); } catch (e) {
+    // Verbindung gescheitert (Zertifikat, nur http oder nur https): einmal mit dem anderen Protokoll versuchen
+    if (/^HTTP |kein HTML|Domainlimit/.test(e.message)) throw e;
+    const anders = start.startsWith('https:') ? start.replace(/^https:/, 'http:') : start.replace(/^http:/, 'https:');
+    if (!(await erlaubt(anders))) throw new Error('robots.txt');
+    erste = await hole(anders);
+  }
+  // Weiterleitung auf ein Portal oder Netzwerk: nichts übernehmen. Andere Ziele (neue Domain des Hofs, verkaufte Domain)
+  // klärt die Prüfung in auswerten(): geparkte Seiten und Seiten ohne Bezug zum Eintrag liefern nichts.
+  if (FREMD.test(domainVon(erste.url))) throw new Error('Portal');
+  if (!(await erlaubt(erste.url))) throw new Error('robots.txt');
   const seiten = [erste];
   for (const link of unterseiten(erste.html, erste.url, 3)) {
     try { if (await erlaubt(link)) seiten.push(await hole(link)); } catch { /* egal */ }
@@ -128,9 +148,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
           // Kontrolle der Regeln: Wo OpenStreetMap schon Zeiten hat, müssten die von der Website dazu passen
           const eigen = e.oeffnungszeiten && !(alt?.oeffnungszeiten && alt.oeffnungszeiten === e.oeffnungszeiten) ? e.oeffnungszeiten : null;
           if (eigen && felder.oeffnungszeiten) {
-            const norm = (x) => x.replace(/\s+/g, '').replace(/;?PHoff|;?PHclosed/gi, '').toLowerCase();
+            const norm = (x) => { const w = ohParse(x); return w ? JSON.stringify(w) : x; };
             if (norm(eigen) === norm(felder.oeffnungszeiten)) vergleich.gleich++;
-            else { vergleich.anders++; if (vergleich.beispiele.length < 40) vergleich.beispiele.push([key, eigen, felder.oeffnungszeiten, r.quellen.oeffnungszeiten]); }
+            else { vergleich.anders++; if (vergleich.beispiele.length < 15) vergleich.beispiele.push([key, eigen, felder.oeffnungszeiten, r.quellen.oeffnungszeiten]); }
           }
           erg[key] = { ...felder, ...(methode && felder.oeffnungszeiten ? { methode } : {}), quellen: r.quellen, quelle: Object.values(r.quellen)[0], stand: heute, v: VERSION };
         } else {
@@ -139,8 +159,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
         }
       } catch (err) {
         const fehler = String(err.message || err).slice(0, 60);
-        // Abruf gescheitert: frühere Funde behalten, nur den Prüftag merken
-        erg[key] = alt?.quelle ? { ...alt, geprueft: heute, v: VERSION, fehler } : { geprueft: heute, v: VERSION, fehler };
+        // Abruf gescheitert: frühere Funde behalten (nur solche nach den heutigen Regeln), den Prüftag merken
+        erg[key] = alt?.quelle && alt.v === VERSION ? { ...alt, geprueft: heute, fehler } : { geprueft: heute, v: VERSION, fehler };
         stat.fehler++;
       }
       if (index % 100 === 0) console.log(`${index}/${kandidaten.length}`, JSON.stringify(stat));
