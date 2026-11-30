@@ -55562,5 +55562,855 @@
       }
     ],
     "stand": "2026-11-30"
+  },
+  "/bayern/landkreis-bayreuth/": {
+    "titel": "Hofläden im Landkreis Bayreuth: gut zu wissen",
+    "oben": "Drei Mittelgebirge teilen sich den Landkreis rund um Bayreuth: die Fränkische Schweiz mit Pottenstein und Pegnitz, das Fichtelgebirge um den Ochsenkopf und dazwischen das Hügelland am Roten Main.",
+    "einleitung": "Kleine Felder, Streuobst und viel Wald sind typisch, dazu eine Dichte an Dorfbrauereien, wie man sie selten findet. Die Direktvermarkter führen ein gemischtes Sortiment aus Gemüse, Milch, Fleisch und Eiern. Neben Hofläden und Regiomaten gibt es solidarische Landwirtschaften, bei denen du einen Ernteanteil beziehst. Pegnitz, Eckersdorf und Bindlach liegen vorn.",
+    "saison": [
+      {
+        "titel": "Kirschen",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Äpfel und Zwetschgen",
+        "zeit": "ab August"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden in Bayreuth",
+        "pfad": "/bayern/bayreuth-stadt/"
+      },
+      {
+        "text": "Hofläden im Landkreis Kulmbach",
+        "pfad": "/bayern/kulmbach/"
+      },
+      {
+        "text": "Hofläden im Landkreis Forchheim",
+        "pfad": "/bayern/forchheim/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/bayern/dillingen-an-der-donau/": {
+    "titel": "Hofläden im Landkreis Dillingen an der Donau: gut zu wissen",
+    "oben": "Gundelfingen nennt sich Gärtnerstadt: Im breiten Donautal mit seinen Schwemmböden hat der Gemüsebau lange Tradition. Kraut, Salate, Kartoffeln und Zwiebeln wachsen hier in der Ebene.",
+    "einleitung": "Nördlich der Donau steigt die Alb an, südlich liegen das Donauried und die Täler von Zusam und Glött. Gemüse, Kartoffeln, Eier und Honig werden von den Höfen etwa gleich oft angeboten. Kartoffeln gibt es an einigen Stellen aus dem Automaten. Holzheim und Gundelfingen haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Salate und Frühgemüse",
+        "zeit": "ab Frühjahr"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Weißkraut",
+        "zeit": "ab September"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Donau-Ries",
+        "pfad": "/bayern/donau-ries/"
+      },
+      {
+        "text": "Hofläden im Landkreis Günzburg",
+        "pfad": "/bayern/guenzburg/"
+      },
+      {
+        "text": "Hofläden im Landkreis Heidenheim",
+        "pfad": "/baden-wuerttemberg/heidenheim/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/bayern/muehldorf-am-inn/": {
+    "titel": "Hofläden im Landkreis Mühldorf am Inn: gut zu wissen",
+    "oben": "Der Inn zieht in weiten Schleifen durch den Kreis, nördlich davon fließt die Isen durch ein stilles Hügelland. Vierseithöfe, Maisfelder und Wiesen wechseln sich ab, Milchvieh- und Schweinehaltung sind die Standbeine der Betriebe.",
+    "einleitung": "Eier sind das häufigste Angebot der Direktvermarkter, auch aus dem Automaten. Milch folgt, dann Fleisch. Verkauft wird im Hofladen, über Regiomaten und Eierautomaten. Haag in Oberbayern, Ampfing und Buchbach haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Mai bis Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Kürbisse",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Altötting",
+        "pfad": "/bayern/altoetting/"
+      },
+      {
+        "text": "Hofläden im Landkreis Erding",
+        "pfad": "/bayern/erding/"
+      },
+      {
+        "text": "Hofläden im Landkreis Traunstein",
+        "pfad": "/bayern/traunstein/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/niedersachsen/grafschaft-bentheim/": {
+    "titel": "Hofläden im Landkreis Grafschaft Bentheim: gut zu wissen",
+    "oben": "Zwei alte Nutztierrassen tragen den Namen der Grafschaft: das Bentheimer Landschaf und das schwarz gefleckte Bunte Bentheimer Schwein. Beide waren fast verschwunden und werden heute wieder von Liebhabern gezüchtet.",
+    "einleitung": "Der Kreis an der niederländischen Grenze ist flach, mit Mooren im Norden und der Vechte als Hauptfluss. Geflügel- und Schweinehaltung sind stark. Eier bekommst du am häufigsten, meist aus einem Regiomaten; Automaten sind hier deutlich zahlreicher als Hofläden. Nordhorn, Neuenhaus und Emlichheim liegen vorn.",
+    "saison": [
+      {
+        "titel": "Spargel",
+        "zeit": "April bis Juni"
+      },
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Mai bis Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Emsland",
+        "pfad": "/niedersachsen/emsland/"
+      },
+      {
+        "text": "Hofläden im Kreis Steinfurt",
+        "pfad": "/nordrhein-westfalen/steinfurt/"
+      },
+      {
+        "text": "Hofläden im Kreis Borken",
+        "pfad": "/nordrhein-westfalen/borken/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/nordrhein-westfalen/hoexter/": {
+    "titel": "Hofläden im Kreis Höxter: gut zu wissen",
+    "oben": "Nieheimer Käse, ein kleiner Sauermilchkäse mit Kümmel, kommt aus dem gleichnamigen Städtchen im Kreis und ist als Herkunftsangabe geschützt. Ringsum liegt ein ruhiges Bauernland zwischen Eggegebirge und Weser.",
+    "einleitung": "Die Warburger Börde im Süden hat sehr gute Lössböden, weiter nördlich wechseln Felder, Hecken und Buchenwald. Ein ungewöhnlich hoher Anteil der Direktvermarkter arbeitet ökologisch. Eier, Milch, Honig und Käse werden angeboten. Etliche Höfe haben einen Regiomaten aufgestellt. Beverungen, Brakel und Borgentreich sind am stärksten vertreten.",
+    "saison": [
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Mai bis Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Äpfel",
+        "zeit": "ab September"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Kreis Paderborn",
+        "pfad": "/nordrhein-westfalen/paderborn/"
+      },
+      {
+        "text": "Hofläden im Kreis Lippe",
+        "pfad": "/nordrhein-westfalen/lippe/"
+      },
+      {
+        "text": "Hofläden im Landkreis Holzminden",
+        "pfad": "/niedersachsen/holzminden/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/rheinland-pfalz/bernkastel-wittlich/": {
+    "titel": "Hofläden im Landkreis Bernkastel-Wittlich: gut zu wissen",
+    "oben": "An der Mittelmosel zwischen Traben-Trarbach, Bernkastel-Kues und Piesport wächst Riesling in Schiefersteillagen, die nur von Hand zu bearbeiten sind. Hinter den Hängen beginnen Hunsrück und Eifel.",
+    "einleitung": "Um Wittlich öffnet sich eine breite, milde Senke, in der Obst, Gemüse und Getreide gedeihen. Die Direktvermarkter sind überwiegend Hofläden, ein guter Teil davon bio-zertifiziert. Sie führen Milch, Fleisch, Eier sowie Wein und Saft. Wittlich und Longkamp im Hunsrück haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Mai bis Juli"
+      },
+      {
+        "titel": "Zwetschgen und Äpfel",
+        "zeit": "ab August"
+      },
+      {
+        "titel": "Weinlese und Federweißer",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Trier-Saarburg",
+        "pfad": "/rheinland-pfalz/trier-saarburg/"
+      },
+      {
+        "text": "Hofläden im Landkreis Cochem-Zell",
+        "pfad": "/rheinland-pfalz/cochem-zell/"
+      },
+      {
+        "text": "Hofläden im Landkreis Vulkaneifel",
+        "pfad": "/rheinland-pfalz/vulkaneifel/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/sachsen-anhalt/jerichower-land/": {
+    "titel": "Hofläden im Landkreis Jerichower Land: gut zu wissen",
+    "oben": "Östlich von Magdeburg liegt flaches Land zwischen Elbe und Havel, durchzogen vom Elbe-Havel-Kanal. Sandige Äcker und Kiefernwald überwiegen, im Süden erreichen die Ausläufer des Flämings den Kreis.",
+    "einleitung": "In den Niederungen wird Grünland bewirtschaftet, mehrere Milchviehbetriebe verkaufen ihre Milch an der Tankstelle. Rohmilch bitte vor dem Trinken abkochen. Gemüse und Honig gehören ebenfalls zum Angebot. Die meisten Einträge sind klassische Hofläden, viele in Genthin, Burg und Biederitz.",
+    "saison": [
+      {
+        "titel": "Spargel",
+        "zeit": "April bis Juni"
+      },
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden in Magdeburg",
+        "pfad": "/sachsen-anhalt/magdeburg/"
+      },
+      {
+        "text": "Hofläden im Landkreis Stendal",
+        "pfad": "/sachsen-anhalt/stendal/"
+      },
+      {
+        "text": "Hofläden im Landkreis Anhalt-Bitterfeld",
+        "pfad": "/sachsen-anhalt/anhalt-bitterfeld/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/thueringen/weimarer-land/": {
+    "titel": "Hofläden im Landkreis Weimarer Land: gut zu wissen",
+    "oben": "Bei Bad Sulza, wo die Ilm in die Saale mündet, stehen Thüringens bekannteste Weinberge; sie gehören zum Anbaugebiet Saale-Unstrut. Der übrige Kreis rings um Weimar ist offenes Ackerland auf den guten Böden des Thüringer Beckens.",
+    "einleitung": "Im Süden um Kranichfeld und Bad Berka wird das Ilmtal enger und waldreicher. Honig steht bei den Direktvermarktern vorn, mehrere Imkereien verkaufen ab Haus. Gemüse und Milch kommen dazu. Ein guter Teil der Betriebe arbeitet ökologisch. Grammetal und Bad Sulza liegen vorn.",
+    "saison": [
+      {
+        "titel": "Kirschen",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Äpfel",
+        "zeit": "ab September"
+      },
+      {
+        "titel": "Weinlese",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden in Weimar",
+        "pfad": "/thueringen/weimar/"
+      },
+      {
+        "text": "Hofläden im Landkreis Sömmerda",
+        "pfad": "/thueringen/soemmerda/"
+      },
+      {
+        "text": "Hofläden im Saale-Holzland-Kreis",
+        "pfad": "/thueringen/saale-holzland-kreis/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/brandenburg/ostprignitz-ruppin/": {
+    "titel": "Hofläden im Landkreis Ostprignitz-Ruppin: gut zu wissen",
+    "oben": "Fontanes Heimat um Neuruppin und Rheinsberg ist ein Land der Seen und Kiefernwälder. Im Süden liegt das Rhinluch, ein weites Niedermoor, in dem bei Linum Störche brüten und im Herbst große Scharen von Kranichen rasten.",
+    "einleitung": "Auf den besseren Böden um Wittstock und Kyritz wird Getreide gebaut, im Luch gibt es Wiesen und Weiden. Die Liste besteht überwiegend aus klassischen Hofläden mit Gemüse, Fleisch und Honig. Ein beachtlicher Teil ist bio-zertifiziert. Neuruppin, Rheinsberg und Fehrbellin haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Kürbisse",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Prignitz",
+        "pfad": "/brandenburg/prignitz/"
+      },
+      {
+        "text": "Hofläden im Landkreis Oberhavel",
+        "pfad": "/brandenburg/oberhavel/"
+      },
+      {
+        "text": "Hofläden im Landkreis Havelland",
+        "pfad": "/brandenburg/havelland/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/hessen/limburg-weilburg/": {
+    "titel": "Hofläden im Landkreis Limburg-Weilburg: gut zu wissen",
+    "oben": "Goldener Grund heißt die Senke zwischen Taunus und Westerwald südlich von Limburg. Der Name kommt vom Weizen, der auf dem Lössboden um Brechen, Hünfelden und Bad Camberg reift.",
+    "einleitung": "Die Lahn durchquert den Kreis in einem gewundenen Tal, nach Norden steigt der Westerwald an und wird zu Grünland. Honig, Eier und Fleisch bieten die Direktvermarkter an. Ein auffallend hoher Anteil arbeitet ökologisch. Regiomaten und Imkereien ergänzen die Hofläden. Brechen, Hadamar und Hünfelden liegen vorn.",
+    "saison": [
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Mai bis Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Äpfel und Apfelwein",
+        "zeit": "ab September"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Rheingau-Taunus-Kreis",
+        "pfad": "/hessen/rheingau-taunus-kreis/"
+      },
+      {
+        "text": "Hofläden im Lahn-Dill-Kreis",
+        "pfad": "/hessen/lahn-dill-kreis/"
+      },
+      {
+        "text": "Hofläden im Westerwaldkreis",
+        "pfad": "/rheinland-pfalz/westerwaldkreis/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/niedersachsen/hameln-pyrmont/": {
+    "titel": "Hofläden im Landkreis Hameln-Pyrmont: gut zu wissen",
+    "oben": "Die Weser schlängelt sich bei Hameln durch das Bergland, flankiert von Ith, Süntel und Deister. In den Tälern und Mulden liegt Lössboden mit Weizen und Zuckerrüben, die Höhen sind bewaldet.",
+    "einleitung": "Bad Pyrmont und Bad Münder sind alte Kurorte. Die Direktvermarkter im Kreis führen Eier, Kartoffeln und Obst. Hofläden überwiegen, ergänzt durch einige Regiomaten und Cafés, und ein guter Teil ist bio-zertifiziert. Bad Münder, Hameln und Coppenbrügge haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Mai bis Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Äpfel",
+        "zeit": "ab September"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Schaumburg",
+        "pfad": "/niedersachsen/schaumburg/"
+      },
+      {
+        "text": "Hofläden im Landkreis Holzminden",
+        "pfad": "/niedersachsen/holzminden/"
+      },
+      {
+        "text": "Hofläden im Landkreis Hildesheim",
+        "pfad": "/niedersachsen/hildesheim/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/niedersachsen/helmstedt/": {
+    "titel": "Hofläden im Landkreis Helmstedt: gut zu wissen",
+    "oben": "Elm und Lappwald rahmen den Kreis an der früheren innerdeutschen Grenze ein. Dazwischen liegt fruchtbares Lössland mit Zuckerrüben und Weizen, lange Zeit wurde hier außerdem Braunkohle gefördert.",
+    "einleitung": "Wer hier direkt einkaufen will, steht meist vor einem Automaten: Regiomaten, Milchtankstellen und Eierautomaten sind deutlich zahlreicher als Hofläden. Milch ist das häufigste Angebot, gefolgt von Eiern und Kartoffeln. Rohmilch vor dem Trinken abkochen. Lehre, Velpke und Warberg liegen vorn.",
+    "saison": [
+      {
+        "titel": "Spargel",
+        "zeit": "April bis Juni"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Kürbisse",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden in Wolfsburg",
+        "pfad": "/niedersachsen/wolfsburg/"
+      },
+      {
+        "text": "Hofläden im Landkreis Wolfenbüttel",
+        "pfad": "/niedersachsen/wolfenbuettel/"
+      },
+      {
+        "text": "Hofläden im Landkreis Börde",
+        "pfad": "/sachsen-anhalt/boerde/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/baden-wuerttemberg/freudenstadt/": {
+    "titel": "Hofläden im Landkreis Freudenstadt: gut zu wissen",
+    "oben": "Weißtannen prägen den Nordschwarzwald um Freudenstadt und Baiersbronn, und von ihnen stammt der dunkle, würzige Tannenhonig. Im Osten bei Horb fällt das Land zum Neckar ab und geht ins offene Gäu über.",
+    "einleitung": "Auf den Schwarzwaldhöhen leben die Betriebe von Grünland und Wald, im Gäu vom Ackerbau. Milch, Honig, Fleisch und Käse werden direkt verkauft. Hofläden, Regiomaten und mehrere Imkereien stehen in der Liste. Pfalzgrafenweiler, Horb und Loßburg haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Heidelbeeren",
+        "zeit": "Juli und August"
+      },
+      {
+        "titel": "Tannenhonig",
+        "zeit": "Spätsommer, nicht in jedem Jahr"
+      },
+      {
+        "titel": "Weiderind",
+        "zeit": "meist im Herbst"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Calw",
+        "pfad": "/baden-wuerttemberg/calw/"
+      },
+      {
+        "text": "Hofläden im Landkreis Rottweil",
+        "pfad": "/baden-wuerttemberg/rottweil/"
+      },
+      {
+        "text": "Hofläden im Ortenaukreis",
+        "pfad": "/baden-wuerttemberg/ortenaukreis/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/baden-wuerttemberg/tuttlingen/": {
+    "titel": "Hofläden im Landkreis Tuttlingen: gut zu wissen",
+    "oben": "Bei Immendingen verschwindet die Donau an vielen Tagen im Jahr vollständig im Kalkgestein. Weiter flussabwärts beginnt hinter Tuttlingen das Felsental der Oberen Donau, darüber liegt der raue Heuberg.",
+    "einleitung": "Die Hochfläche der Südwestalb ist kühl und steinig, Grünland und Getreide wechseln sich ab. Eier und Milch sind das häufigste Angebot. Regiomaten spielen eine große Rolle und sind fast so zahlreich wie Hofläden. Immendingen, Neuhausen ob Eck und Trossingen liegen vorn.",
+    "saison": [
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Spätsommer bis Herbst"
+      },
+      {
+        "titel": "Lamm von der Alb",
+        "zeit": "meist im Herbst"
+      },
+      {
+        "titel": "Äpfel und Most",
+        "zeit": "ab September"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Konstanz",
+        "pfad": "/baden-wuerttemberg/konstanz/"
+      },
+      {
+        "text": "Hofläden im Landkreis Sigmaringen",
+        "pfad": "/baden-wuerttemberg/sigmaringen/"
+      },
+      {
+        "text": "Hofläden im Schwarzwald-Baar-Kreis",
+        "pfad": "/baden-wuerttemberg/schwarzwald-baar-kreis/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/bayern/amberg-sulzbach/": {
+    "titel": "Hofläden im Landkreis Amberg-Sulzbach: gut zu wissen",
+    "oben": "Kalkfelsen, Wacholderhänge und Trockentäler kennzeichnen den Oberpfälzer Jura westlich von Amberg. Schafe halten die Hänge offen, ihr Fleisch wird in der Region als Juradistl-Lamm vermarktet.",
+    "einleitung": "Entlang der Vils und im Osten zum Naabtal hin liegen bessere Böden mit Ackerbau, außerdem Karpfenweiher. Milch ist das häufigste Angebot, mehrere Höfe haben eine Tankstelle; bitte abkochen. Neben den Hofläden gibt es solidarische Landwirtschaften. Kümmersbruck, Hahnbach und Sulzbach-Rosenberg liegen vorn.",
+    "saison": [
+      {
+        "titel": "Lamm",
+        "zeit": "Frühjahr und Herbst"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Karpfen",
+        "zeit": "September bis April"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden in Amberg",
+        "pfad": "/bayern/amberg/"
+      },
+      {
+        "text": "Hofläden im Landkreis Schwandorf",
+        "pfad": "/bayern/schwandorf/"
+      },
+      {
+        "text": "Hofläden im Landkreis Nürnberger Land",
+        "pfad": "/bayern/nuernberger-land/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/bayern/neustadt-an-der-waldnaab/": {
+    "titel": "Hofläden im Landkreis Neustadt an der Waldnaab: gut zu wissen",
+    "oben": "Zoigl heißt das untergärige Bier, das in Windischeschenbach, Neuhaus und anderen Orten des Kreises noch im Kommunbrauhaus gebraut und reihum in Privatstuben ausgeschenkt wird. Dazu gehört eine deftige Brotzeit.",
+    "einleitung": "Der Oberpfälzer Wald ist ein raues, waldreiches Mittelgebirge mit Granitkuppen, Weihern und kleinen Feldern. Fleisch ist das häufigste Angebot der Direktvermarkter. Die meisten führen einen klassischen Hofladen, mehrere arbeiten ökologisch. Floß, Mantel und Schirmitz haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Spätsommer bis Herbst"
+      },
+      {
+        "titel": "Karpfen",
+        "zeit": "September bis April"
+      },
+      {
+        "titel": "Weiderind",
+        "zeit": "meist im Herbst"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden in Weiden in der Oberpfalz",
+        "pfad": "/bayern/weiden-in-der-oberpfalz/"
+      },
+      {
+        "text": "Hofläden im Landkreis Tirschenreuth",
+        "pfad": "/bayern/tirschenreuth/"
+      },
+      {
+        "text": "Hofläden im Landkreis Amberg-Sulzbach",
+        "pfad": "/bayern/amberg-sulzbach/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/niedersachsen/goslar/": {
+    "titel": "Hofläden im Landkreis Goslar: gut zu wissen",
+    "oben": "Bergwiesen voller Kräuter liegen rund um die alten Bergstädte im Oberharz. Auf ihnen weidet wieder das Harzer Rote Höhenvieh, eine robuste Rinderrasse, die schon fast ausgestorben war.",
+    "einleitung": "Am Harzrand von Seesen über Goslar bis Bad Harzburg beginnt Ackerland auf Lössboden. Honig wird von den Direktvermarktern am häufigsten genannt, Fleisch, Eier und Kartoffeln folgen. Auffallend viele Höfe haben ein Café, was zu einer Urlaubsregion passt. Die meisten Einträge liegen im Vorland.",
+    "saison": [
+      {
+        "titel": "Bergwiesenblüte",
+        "zeit": "Mai und Juni"
+      },
+      {
+        "titel": "Waldhonig",
+        "zeit": "Ernte im Sommer"
+      },
+      {
+        "titel": "Weiderind",
+        "zeit": "meist im Herbst"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Northeim",
+        "pfad": "/niedersachsen/northeim/"
+      },
+      {
+        "text": "Hofläden im Landkreis Wolfenbüttel",
+        "pfad": "/niedersachsen/wolfenbuettel/"
+      },
+      {
+        "text": "Hofläden im Landkreis Harz",
+        "pfad": "/sachsen-anhalt/harz/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/rheinland-pfalz/cochem-zell/": {
+    "titel": "Hofläden im Landkreis Cochem-Zell: gut zu wissen",
+    "oben": "Der Calmont bei Bremm gilt als steilster Weinberg Europas. An der Terrassenmosel zwischen Zell und Cochem wachsen neben Riesling auch die kleinen, pelzigen Roten Weinbergpfirsiche, aus denen Likör und Marmelade gemacht werden.",
+    "einleitung": "Oberhalb des Tals liegen die Hochflächen von Eifel und Hunsrück mit Getreide, Raps und Grünland. Dort sitzen die meisten Direktvermarkter. Honig und Eier werden am häufigsten angeboten. Hofläden überwiegen, dazu kommen Imkereien und Eierautomaten. Alflen, Zell und Masburg liegen vorn.",
+    "saison": [
+      {
+        "titel": "Pfirsichblüte",
+        "zeit": "April"
+      },
+      {
+        "titel": "Weinbergpfirsiche",
+        "zeit": "Ernte im September"
+      },
+      {
+        "titel": "Weinlese und Federweißer",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Mayen-Koblenz",
+        "pfad": "/rheinland-pfalz/mayen-koblenz/"
+      },
+      {
+        "text": "Hofläden im Landkreis Bernkastel-Wittlich",
+        "pfad": "/rheinland-pfalz/bernkastel-wittlich/"
+      },
+      {
+        "text": "Hofläden im Rhein-Hunsrück-Kreis",
+        "pfad": "/rheinland-pfalz/rhein-hunsrueck-kreis/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/rheinland-pfalz/neuwied/": {
+    "titel": "Hofläden im Landkreis Neuwied: gut zu wissen",
+    "oben": "Zwischen Koblenz und Bonn begleitet der Kreis das rechte Rheinufer. Bei Leutesdorf und Hammerstein stehen Reben am Hang, im Neuwieder Becken ist der Boden gut und das Klima mild, dahinter steigt der Westerwald an.",
+    "einleitung": "Im Becken wachsen Obst und Gemüse, auf den Höhen um Asbach und im Wiedtal überwiegt Grünland. Honig, Gemüse und Obst nennen die Direktvermarkter am häufigsten. Hofläden bilden die Mehrheit, Imkereien und Regiomaten ergänzen sie. Neuwied, Asbach und Dattenberg haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Erdbeeren",
+        "zeit": "Mai bis Juli"
+      },
+      {
+        "titel": "Kirschen",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Weinlese am Mittelrhein",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Altenkirchen",
+        "pfad": "/rheinland-pfalz/altenkirchen/"
+      },
+      {
+        "text": "Hofläden im Westerwaldkreis",
+        "pfad": "/rheinland-pfalz/westerwaldkreis/"
+      },
+      {
+        "text": "Hofläden im Landkreis Ahrweiler",
+        "pfad": "/rheinland-pfalz/ahrweiler/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/rheinland-pfalz/westerwaldkreis/": {
+    "titel": "Hofläden im Westerwaldkreis: gut zu wissen",
+    "oben": "Über die Höhen des Westerwalds pfeift sprichwörtlich der Wind. Die Basalthochfläche um Bad Marienberg und Rennerod ist regenreich und kühl, sodass fast nur Wiesen und Weiden möglich sind.",
+    "einleitung": "Im Süden, im Kannenbäckerland um Höhr-Grenzhausen, bestimmt seit Jahrhunderten der Ton die Wirtschaft. Die Höfe im Kreis halten Rinder und Hühner. Eier, Fleisch und Milch werden direkt verkauft, auch über Regiomaten. Ein Teil der Betriebe ist bio-zertifiziert. Rennerod liegt in der Liste vorn.",
+    "saison": [
+      {
+        "titel": "Heidelbeeren",
+        "zeit": "Juli und August"
+      },
+      {
+        "titel": "Weiderind",
+        "zeit": "meist im Herbst"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Spätsommer bis Herbst"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Altenkirchen",
+        "pfad": "/rheinland-pfalz/altenkirchen/"
+      },
+      {
+        "text": "Hofläden im Rhein-Lahn-Kreis",
+        "pfad": "/rheinland-pfalz/rhein-lahn-kreis/"
+      },
+      {
+        "text": "Hofläden im Landkreis Limburg-Weilburg",
+        "pfad": "/hessen/limburg-weilburg/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/thueringen/eichsfeld/": {
+    "titel": "Hofläden im Landkreis Eichsfeld: gut zu wissen",
+    "oben": "Feldgieker und Stracke, luftgetrocknete Mettwürste aus schlachtwarm verarbeitetem Schweinefleisch, sind der Stolz des Eichsfelds. Die Wurst reift monatelang und wird bis heute von Landfleischern und Höfen selbst hergestellt.",
+    "einleitung": "Das Eichsfeld ist ein Hügelland mit Muschelkalkhöhen, Buchenwald und kleinen Feldern im Nordwesten Thüringens. Fleisch und Milch stehen im Angebot gleichauf vorn. Neben den Hofläden gibt es Milchtankstellen und Regiomaten. Rohmilch vor dem Trinken abkochen. Steinbach und Uder sind gut vertreten.",
+    "saison": [
+      {
+        "titel": "Kirschen",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Feldgieker",
+        "zeit": "reift über Monate, ganzjährig erhältlich"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Nordhausen",
+        "pfad": "/thueringen/nordhausen/"
+      },
+      {
+        "text": "Hofläden im Unstrut-Hainich-Kreis",
+        "pfad": "/thueringen/unstrut-hainich-kreis/"
+      },
+      {
+        "text": "Hofläden im Landkreis Göttingen",
+        "pfad": "/niedersachsen/goettingen/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/bayern/landkreis-bamberg/": {
+    "titel": "Hofläden im Landkreis Bamberg: gut zu wissen",
+    "oben": "Bierkeller unter Linden, Karpfen im Herbst, Kirschen im Sommer: Das Bamberger Land vereint vieles, was Franken ausmacht. Im Osten liegt die Fränkische Schweiz, im Westen der Steigerwald, dazwischen Regnitz- und Maintal.",
+    "einleitung": "Die Weiher um Pommersfelden gehören schon zum Aischgrund. Auf den Juraäckern bei Wattendorf und Litzendorf wird Getreide gebaut, an den Hängen stehen Obstbäume. Eier und Honig werden am häufigsten direkt verkauft. Hofläden überwiegen, Imkereien und Regiomaten kommen dazu.",
+    "saison": [
+      {
+        "titel": "Kirschen",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Zwetschgen",
+        "zeit": "August und September"
+      },
+      {
+        "titel": "Karpfen",
+        "zeit": "September bis April"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden in Bamberg",
+        "pfad": "/bayern/bamberg-stadt/"
+      },
+      {
+        "text": "Hofläden im Landkreis Forchheim",
+        "pfad": "/bayern/forchheim/"
+      },
+      {
+        "text": "Hofläden im Landkreis Haßberge",
+        "pfad": "/bayern/hassberge/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/bayern/cham/": {
+    "titel": "Hofläden im Landkreis Cham: gut zu wissen",
+    "oben": "Milch ist das Erzeugnis des Oberen Bayerischen Waldes. Im Tal des Regen und auf den Rodungsflächen zwischen Hohem Bogen und Oberpfälzer Wald wird fast nur Grünland bewirtschaftet.",
+    "einleitung": "Das zeigt die Liste deutlich: Milchtankstellen sind im Kreis ebenso häufig wie Hofläden. Zapfen kannst du rund um die Uhr, Rohmilch solltest du aber vor dem Trinken abkochen. Honig, Eier und Käse kommen dazu. Roding und Rötz haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Heidelbeeren und Pilze",
+        "zeit": "Hochsommer bis Herbst"
+      },
+      {
+        "titel": "Weidemilch",
+        "zeit": "ganzjährig"
+      },
+      {
+        "titel": "Weiderind",
+        "zeit": "meist im Herbst"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Regen",
+        "pfad": "/bayern/regen/"
+      },
+      {
+        "text": "Hofläden im Landkreis Schwandorf",
+        "pfad": "/bayern/schwandorf/"
+      },
+      {
+        "text": "Hofläden im Landkreis Straubing-Bogen",
+        "pfad": "/bayern/straubing-bogen/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/niedersachsen/wesermarsch/": {
+    "titel": "Hofläden im Landkreis Wesermarsch: gut zu wissen",
+    "oben": "Grün bis zum Deich: In der Wesermarsch zwischen Jadebusen und Unterweser wird fast nur Weidewirtschaft betrieben. Der schwere, nasse Marschboden lässt Ackerbau kaum zu, dafür wächst Gras im Überfluss.",
+    "einleitung": "Milchviehhaltung ist deshalb die Regel, und Milch ist das häufigste Angebot der Direktvermarkter. Mehrere haben eine Tankstelle; bitte abkochen. Außer in Hofläden kannst du an Regiomaten einkaufen. Auf der Halbinsel Butjadingen kaufen im Sommer auch viele Feriengäste ein. Lemwerder, Jade und Butjadingen liegen vorn.",
+    "saison": [
+      {
+        "titel": "Weidemilch",
+        "zeit": "ganzjährig"
+      },
+      {
+        "titel": "Lamm vom Deich",
+        "zeit": "Spätsommer und Herbst"
+      },
+      {
+        "titel": "Grünkohl",
+        "zeit": "nach dem ersten Frost"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Friesland",
+        "pfad": "/niedersachsen/friesland/"
+      },
+      {
+        "text": "Hofläden im Landkreis Ammerland",
+        "pfad": "/niedersachsen/ammerland/"
+      },
+      {
+        "text": "Hofläden im Landkreis Cuxhaven",
+        "pfad": "/niedersachsen/cuxhaven/"
+      }
+    ],
+    "stand": "2026-11-30"
+  },
+  "/rheinland-pfalz/bad-kreuznach/": {
+    "titel": "Hofläden im Landkreis Bad Kreuznach: gut zu wissen",
+    "oben": "Die Nahe hat sich zwischen Hunsrück und Nordpfälzer Bergland ein Tal mit roten Felswänden gegraben. An seinen Hängen und in den Seitentälern wächst Wein auf ungewöhnlich vielfältigen Böden.",
+    "einleitung": "Nördlich davon liegt der Soonwald, ein großes, stilles Waldgebiet, mit Rodungsdörfern auf den Hunsrückhöhen. Dort halten die Höfe Rinder und Hühner. Eier und Fleisch werden am häufigsten direkt verkauft. Regiomaten sind verbreitet. Seibersbach, Weinsheim und Braunweiler haben die meisten Einträge.",
+    "saison": [
+      {
+        "titel": "Kirschen",
+        "zeit": "Juni und Juli"
+      },
+      {
+        "titel": "Kartoffeln",
+        "zeit": "Sommer bis Herbst"
+      },
+      {
+        "titel": "Weinlese und Federweißer",
+        "zeit": "September und Oktober"
+      }
+    ],
+    "links": [
+      {
+        "text": "Hofläden im Landkreis Mainz-Bingen",
+        "pfad": "/rheinland-pfalz/mainz-bingen/"
+      },
+      {
+        "text": "Hofläden im Rhein-Hunsrück-Kreis",
+        "pfad": "/rheinland-pfalz/rhein-hunsrueck-kreis/"
+      },
+      {
+        "text": "Hofläden im Landkreis Birkenfeld",
+        "pfad": "/rheinland-pfalz/birkenfeld/"
+      }
+    ],
+    "stand": "2026-11-30"
   }
 }
