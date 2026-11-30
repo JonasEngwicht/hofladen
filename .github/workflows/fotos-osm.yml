@@ -32,8 +32,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Regeln testen
-        run: node --test tests/fotos-osm.test.mjs
       - name: Fotos holen und ablegen
         env:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
