@@ -11,6 +11,7 @@ import { stabileIdAus, felderAnwenden } from '../pflege.mjs';
 import { felderBereinigen, dublettenFinden, automatArtAusName, nameGeschlossen } from '../bereinigen.mjs';
 import { automatLeer } from '../indexregeln.mjs';
 import { automatName } from '../automatennamen.mjs';
+import { ZEITEN_VERSION } from '../hofwebsite.mjs';
 import { zeilen, uebersetze, parse } from '../../static/oh.js';
 import { KATEGORIEN } from '../../static/karte.js';
 
@@ -163,7 +164,11 @@ let ergaenztAnzahl = 0;
 // Öffnungszeiten 3 von 22 falsch (Sonntag „nach Vereinbarung“ als geöffnet, „Di. u. Fr.“ nur als Freitag, zwei Läden auf einer
 // Seite), Freitext 2 von 13 (Zeiten des Gasthofs, angehängter Satzrest) → aus, bis die Regeln eine Stichprobe bestehen.
 // Bezahlarten: nur 3 Höfe in der Stichprobe, zu wenig für ein Urteil → aus.
-const WEBSITE_FELDER = { oeffnungszeiten: false, oeffnungszeiten_text: false, angebot: true, zahlung: false, beschreibung: true };
+// Ab 1.12.2026: Öffnungszeiten im OSM-Format wieder an – nur, wenn sie nach der aktuellen ZEITEN_VERSION geprüft sind (strenge
+// Endprüfung zeitenPruefen() in hofwebsite.mjs; Stichproben im Bericht des PR „Öffnungszeiten von Hof-Websites“).
+// Ältere Funde (ohne zv) bleiben aus. Der Freitext bleibt aus.
+const WEBSITE_FELDER = { oeffnungszeiten: true, oeffnungszeiten_text: false, angebot: true, zahlung: false, beschreibung: true };
+const ZEITEN_GEPRUEFT = (roh) => roh.zv === ZEITEN_VERSION;
 // Merkt je Feld, woher die Angabe stammt (Quelle und Abrufdatum stehen auf der Hofseite)
 // hof: Die Quelle ist die eigene Website des Hofs (Website-Lauf) – auch wenn sie inzwischen auf eine andere Domain weiterleitet
 function ergaenztMerken(e, feld, quelle, stand, hof = true) {
@@ -175,15 +180,16 @@ function ergaenztMerken(e, feld, quelle, stand, hof = true) {
 }
 for (const e of eintraege) {
   const roh = ergaenzungen[e.osm || e.id];
-  const z = roh && Object.fromEntries(Object.entries(roh).filter(([f]) => WEBSITE_FELDER[f] !== false));
+  const z = roh && Object.fromEntries(Object.entries(roh).filter(([f]) => WEBSITE_FELDER[f] !== false && !(['oeffnungszeiten', 'oeffnungszeiten_text'].includes(f) && !ZEITEN_GEPRUEFT(roh))));
   if (!z || !z.quelle) continue;
   const vorher = e.ergaenzt?.felder.length || 0;
   const quelle = (f) => z.quellen?.[f] || z.quelle;
   for (const f of ['website', 'oeffnungszeiten', 'telefon', 'email', 'facebook', 'instagram']) {
-    if (z[f] && !e[f]) { e[f] = z[f]; ergaenztMerken(e, f, quelle(f), z.stand); }
+    // Zeiten haben ein eigenes Abrufdatum, wenn nur sie neu bestimmt wurden (Lauf mit --nur-zeiten)
+    if (z[f] && !e[f]) { e[f] = z[f]; ergaenztMerken(e, f, quelle(f), f === 'oeffnungszeiten' ? z.zeitenStand || z.stand : z.stand); }
   }
   // Freitext der Öffnungszeiten (saisonal, „nach Vereinbarung“) nur, wenn sonst keine Zeiten bekannt sind
-  if (z.oeffnungszeiten_text && !e.oeffnungszeiten && !e.oeffnungszeiten_text) { e.oeffnungszeiten_text = z.oeffnungszeiten_text; ergaenztMerken(e, 'oeffnungszeiten', quelle('oeffnungszeiten_text'), z.stand); }
+  if (z.oeffnungszeiten_text && !e.oeffnungszeiten && !e.oeffnungszeiten_text) { e.oeffnungszeiten_text = z.oeffnungszeiten_text; ergaenztMerken(e, 'oeffnungszeiten', quelle('oeffnungszeiten_text'), z.zeitenStand || z.stand); }
   if (z.zahlung?.length && !e.zahlung?.length) { e.zahlung = z.zahlung; ergaenztMerken(e, 'zahlung', quelle('zahlung'), z.stand); }
   // Sortiment und Selbstbeschreibung kommen weiter unten dazu (nach Pflege und Betreiber-Angaben, die Vorrang haben)
   if (z.angebot?.length || z.beschreibung) e.vonWebsite = { angebot: z.angebot || [], beschreibung: z.beschreibung || null, quelle, stand: z.stand };

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { robotsRegeln, robotsErlaubt } from '../scripts/oeffnungszeiten-websites.mjs';
-import { textZuOsmStreng, auswerten, bezug, geparkt, htmlZuText, selbstbeschreibung, sortimentAusText, textZuOsm, unterseiten, zahlungAusText, zeitenAusText, zeitenText, FREMD } from '../scripts/hofwebsite.mjs';
+import { textZuOsmStreng, zeitenPruefen, auswerten, bezug, geparkt, htmlZuText, selbstbeschreibung, sortimentAusText, textZuOsm, unterseiten, zahlungAusText, zeitenAusText, zeitenText, FREMD } from '../scripts/hofwebsite.mjs';
 
 const FUELL = '<p>Unser Familienbetrieb liegt am Rand des Dorfes und bewirtschaftet seit drei Generationen Äcker und Wiesen rund um den Hof.</p>';
 
@@ -182,14 +182,14 @@ test('Hofseiten nennen bei Angaben von der Website des Hofs die Herkunft mit Abr
     if (!pfad.startsWith('/hof/')) continue;
     for (const m of html.matchAll(/<p class="leise angabe-quelle">([\s\S]*?)<\/p>/g)) {
       assert.match(m[1], /Website des Hofs<\/a>, Stand \d{2}\.\d{2}\.\d{4}/, pfad);
-      if (m[1].startsWith('Laut')) zeiten++; else angebot++;
+      if (m[1].startsWith('Laut')) { zeiten++; assert.match(m[1], /Diese Zeiten können sich ändern/, pfad); } else angebot++;
     }
     const z = html.match(/<blockquote class="selbst">[\s\S]*?<\/blockquote>/);
     if (z) { zitat++; assert.match(z[0], /So beschreibt sich der Hof selbst – laut <a href="https?:\/\/[^"]+" rel="nofollow noopener" target="_blank">Website des Hofs<\/a>, Stand \d{2}\.\d{2}\.\d{4}/, pfad); }
     // jede ergänzte Angabe steht außerdem im Hinweis mit Link zur Quelle
     if (z || /angabe-quelle/.test(html)) assert.match(html.match(/<p class="hinweis">[\s\S]*?<\/p>/)?.[0] || '', /(Öffnungszeiten|Angebot|Beschreibung|Bezahlen)[^<;]* laut Website des Hofs, <a href="https?:/, pfad);
   }
-  assert.ok(zitat > 50 && angebot > 50 && zeiten >= 0, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
+  assert.ok(zitat > 50 && angebot > 50 && zeiten > 30, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
 });
 
 test('Befunde der ersten 40er-Stichprobe: Bewirtung, Zutaten, Vorbehalte, Danksagungen', () => {
@@ -261,4 +261,85 @@ test('Befunde der dritten Stichprobe: gleicher Name an anderem Ort, Milch als Ro
 
 test('Befund der vierten Stichprobe: „Di. u. Fr.“ sind zwei Tage', () => {
   assert.deepEqual(zeitenAusText('Öffnungszeiten:\nDi. u. Fr. 15:00 bis 18:00 Uhr\nSa. 08:00 bis 12:00 Uhr\nKontakt'), { oeffnungszeiten: 'Tu 15:00-18:00; Fr 15:00-18:00; Sa 08:00-12:00' });
+});
+
+// Endprüfung der umgewandelten Zeiten (zeitenPruefen): echte Fehlfälle der Stichproben vom 30.11.2026 (Texte aus den Logs
+// der Action „Stichprobe Hof-Websites“, gekürzt). Jeder davon muss verworfen werden.
+const seite = (text, url = 'https://hof.example/') => ({ url, text });
+test('Endprüfung: Vorbehalte im Umfeld verwerfen die Zeiten', () => {
+  // Carstens Bauernladen: täglich 8–18, sonntags nach Vereinbarung → war als „Mo-Su 08:00-18:00“ übernommen
+  assert.notDeepEqual(zeitenPruefen('Mo-Su 08:00-18:00', [seite('carstensbauernladen\nÖffnungszeiten:\nWir haben täglich von\n8 bis 18 Uhr für sie\ngeöffnet!\nSonntags nach Vereinbarung oder\nauf gut Glück!')]), []);
+  // Preuschens Edelbrennerei: keine festen Zeiten, „grundsätzlich täglich“, telefonische Absprache
+  assert.ok(zeitenPruefen('Mo-Su 08:00-18:00', [seite('Öffnungszeiten:\nLeider haben wir in unserer Probierstube aufgrund\nvon Erntezeiten, Märkten und Veranstaltungen\nkeine festen Öffnungszeiten.\nGrundsätzlich sind wir gerne täglich von 08.00-18.00 Uhr für Sie da.\nÜber eine kurze telefonische Absprache')]).includes('vorbehalt'));
+  // Hofladen Koppe: Montag und Samstag nach telefonischer Vereinbarung
+  assert.ok(zeitenPruefen('Tu 13:00-17:00; We-Fr 10:00-18:00', [seite('Öffnungszeiten Hofladen\nMontags nach telefonischer Vereinbarung\nDienstags von 13 - 17 Uhr\nMittwochs bis Freitags von 10 - 18 Uhr\nSamstags nach telefonischer Vereinbarung,\nda wir auch ausserhalb auf Märkten verkaufen.\nSonntag ist RUHETAG')]).length);
+  // Obsthof Erlwein, Hofladen Pachow: „sowie/und nach Vereinbarung“
+  assert.deepEqual(zeitenPruefen('Fr 14:00-18:00; Sa 09:00-14:00', [seite('Unser Hofladen ist geöffnet Freitag von 14:00 bis 18:00 und Samstag 9:00 bis 14:00 Uhr sowie nach Vereinbarung.\nWir freuen uns auf Ihren Besuch!')]), ['vorbehalt']);
+  // Hofladen Sinning: Winteröffnungszeiten ab einem Datum
+  const sinning = zeitenPruefen('Fr 13:00-18:00; Sa 08:00-12:00', [seite('Unsere Winteröffnungszeiten\nAb 30. Oktober 2026\nFreitag: 13 - 18 Uhr (jetzt eine Stunde früher geschlossen)\nSamstag: 8 - 12 Uhr (wie gewohnt für Sie geöffnet)')]);
+  assert.ok(sinning.includes('vorbehalt') && sinning.includes('datum'), sinning.join());
+  // Feiertage mit besonderen Zeiten; Betriebsferien mit Datum
+  assert.ok(zeitenPruefen('Mo 08:00-12:00', [seite('Öffnungszeiten\nMontag: 8:00 - 12:00 Uhr\nAn Feiertagen gelten besondere Öffnungszeiten')]).includes('vorbehalt'));
+  assert.ok(zeitenPruefen('Mo 08:00-12:00', [seite('Öffnungszeiten\nMontag: 8:00 - 12:00 Uhr\nBetriebsferien: 01.01 bis einschließlich 31.01')]).length);
+});
+
+test('Endprüfung: mehrere Zeitenblöcke, andere Betriebsteile', () => {
+  // Martinshof: Hofladen und Stadtladen mit verschiedenen Zeiten auf einer Seite
+  assert.ok(zeitenPruefen('Mo-Sa 08:00-20:00', [seite('Öffnungszeiten\nMontag - Samstag:\n08:00 - 20:00 Uhr\nUnser Naturkost-Sortiment aus dem Saarland erstreckt sich auf ca. 300qm. Wein, alkoholfreie Getränke, Honig, Marmelade, glutenfreie Produkte, vegane und vegetarische Produkte und vieles mehr.\nÖffnungszeiten\nMontag - Freitag: 09:00 - 19:00 Uhr\nSamstag: 09:00 - 17:00 Uhr')]).includes('mehrere'));
+  // zweite Seite desselben Hofs mit anderen Zeiten
+  assert.deepEqual(zeitenPruefen('Fr 09:00-18:00', [seite('Öffnungszeiten\nFreitag 9 - 18 Uhr\nKontakt'), seite('Öffnungszeiten Hofladen\nFreitag 9 - 17 Uhr\nKontakt', 'https://hof.example/laden')]), ['mehrere']);
+  // Markttage mit Uhrzeit irgendwo auf der Seite
+  assert.ok(zeitenPruefen('Mo-Fr 08:00-17:00', [seite('Öffnungszeiten\nMo - Fr: 08:00 - 17:00 Uhr\nKontakt\n' + 'Text über den Hof. '.repeat(30) + '\nJeden Dienstag und Samstag finden Sie uns zwischen 7:00 und 13:00 Uhr auf dem Marktplatz.')]).includes('mehrere'));
+  // Geflügelhof Ostermann: Eier-Automat am zweiten Standort direkt vor den Zeiten
+  assert.ok(zeitenPruefen('Mo-Th 08:00-15:00', [seite('Eier-Automat (24 Stunden täglich)\nPalzstrasse 24 | 58730 Fröndenberg-Frohnhausen\nÖffnungszeiten:\nMontag bis Donnerstag 08.00 - 15.00 Uhr')]).includes('bereich'));
+  assert.ok(zeitenPruefen('Tu-Su 11:00-18:00', [seite('Unser Hofcafé hat geöffnet\nDienstag bis Sonntag 11 - 18 Uhr')]).includes('bereich'));
+  // Stichprobe 1.12.2026 (Startwert 20261201): Rest im Block, Saisonvorbehalt in Klammern, Vorlage des Baukastens
+  assert.ok(zeitenPruefen('Mo-Fr 09:00-12:00,13:30-18:00; Sa 09:00-13:00', [seite('Öffnungszeiten Hofladen\nMo - Fr:\n09:00 - 12:00\n13:30 - 18:00\nMittwoch Nachmittag geschlossen\nSa:\n09:00 - 13:00\nDatenschutz')]).includes('mehrere'));
+  assert.ok(zeitenPruefen('Mo-Sa 08:00-18:00; Su 09:00-12:00', [seite('Der Hofladen\nUnsere Öffnungszeiten:\nMo-Sa 08.00-18.00\nSo. 09.00-12.00 (nur während der Erdbeerzeit)\nIn unserem Hofladen führen wir Produkte')]).includes('vorbehalt'));
+  assert.ok(zeitenPruefen('Mo-Sa 09:00-19:00; Su 09:00-12:00', [seite('Therapeutisches Reiten für die heilpädagogische Förderung mit dem Pferd. Kontakt Roxeler Str. 466 48161 Münster Öffnungszeiten MO 09:00 - 19:00 Uhr DI 09:00 - 19:00 Uhr MI 09:00 - 19:00 Uhr DO 09:00 - 19:00 Uhr FR 09:00 - 19:00 Uhr SA 09:00 - 19:00 Uhr SO 09:00 - 12:00 Uhr')]).includes('bereich'));
+  assert.ok(zeitenPruefen('Mo-Fr 08:00-17:00', [seite('Öffnungszeiten\n[Bitte Öffnungszeiten ergänzen, z. B. Mo-Fr 8:00-17:00 Uhr.]\nAnfahrt')]).includes('vorlage'));
+  assert.ok(zeitenPruefen('Tu-Fr 10:00-13:00,15:00-17:00; Sa 10:00-13:00', [seite('Öffnungszeiten\nDi - Fr: 10 - 13 Uhr / 15 - 17 Uhr\nSa: 10 - 13 Uhr, So + Mo: Ruhetag\nBitte beachtet, dass sich unsere Öffnungszeiten je nach Nachfrage und Jahreszeit ändern können.')]).includes('vorbehalt'));
+  assert.ok(zeitenPruefen('We 14:00-18:00; Fr 14:00-18:00; Sa 10:00-16:00', [seite('Öffnungszeiten Hofladen\nAktuelle Öffnungszeiten finden Sie in unserem Google Business-Eintrag.\nÖffnungszeiten\nMittwoch\n14 - 18 Uhr\nFreitag\n14 - 18 Uhr\nSamstag\n10 - 16 Uhr')]).includes('vorbehalt'));
+  // Lauf vom 30.11.2026 (nachgeprüft am Rohtext): Tage und Uhrzeiten in getrennten Tabellenspalten, Marktschwärmer-Abholung
+  assert.ok(zeitenPruefen('Sa 08:00-12:30,14:00-18:00,08:00-12:00', [seite('Unsere Öffnungszeiten: Montag bis Freitag Samstag 08:00 - 12:30 und 14:00 - 18:00 Uhr 08:00 - 12:00 Uhr Sie wünschen Informationen?')]).includes('mehrere'));
+  assert.ok(zeitenPruefen('Su 08:00-19:00', [seite('Öffnungszeiten: Montag: Dienstag: Mittwoch: Donnerstag: Freitag: Samstag: Sonntag: 8:00 - 19:00 Uhr 8:00 - 19:00 Uhr 8:00 - 19:00 Uhr Adresse:')]).includes('mehrere'));
+  assert.ok(zeitenPruefen('Th 09:00-18:00; Fr 09:00-17:00,17:00-18:30; Sa 09:00-13:00', [seite('Unsere Ladenöffnungszeiten: Donnerstags: 9:00 bis 18:00 Uhr Freitags: 9:00 bis 17:00 Uhr 17:00 bis 18:30 Uhr Marktschwärmer Samstags: 9:00-13:00 Uhr Sonntags bis Mittwochs: geschlossen')]).includes('mehrere'));
+});
+
+test('Endprüfung: eindeutige Blöcke bleiben, auch doppelt auf der Seite', () => {
+  // Mattenhof (Stichprobe richtig)
+  assert.deepEqual(zeitenPruefen('Fr 11:00-17:00; Sa 09:00-12:00', [seite('Liebe Gäste,\nDer Hofladen hat wie folgt geöffnet:\nFreitag: 11:00 Uhr - 17:00 Uhr\nSamstag: 09:00 Uhr - 12:00 Uhr\nWir freuen uns auf Ihren Besuch!\nSusanne und Berthold Schätzle')]), []);
+  // Bioladen Badbergen: derselbe Block in Inhalt und Fuß
+  assert.deepEqual(zeitenPruefen('Mo-Tu 09:00-14:00; We 09:00-18:00; Th-Fr 09:00-14:00', [seite('Unsere Öffnungszeiten:\nMo, Di ,Do ,Fr : 9:00 bis 14:00 Uhr\nMi : 9:00 bis 18:00 Uhr\nGesunde, regionale, bio und Demeter Produkte. Wir freuen uns auf Sie in unserem kleinen Laden mitten im Ort.\nE-Mail: info@example.de\nÖffnungszeiten :\nMo, Di ,Do ,Fr : 9:00 bis 14:00 Uhr\nMi : 9:00 bis 18:00 Uhr')]), []);
+  // Sonn- und Feiertage geschlossen ist kein Vorbehalt; „außerhalb der Öffnungszeiten … telefonisch“ auch nicht
+  assert.deepEqual(zeitenPruefen('Mo-Fr 08:00-18:00', [seite('Öffnungszeiten\nMo - Fr 8 - 18 Uhr\nSonn- und Feiertage geschlossen\nAußerhalb der Öffnungszeiten nehmen wir gerne telefonisch Bestellungen entgegen.')]), []);
+  // „Landwirtschaft“ ist kein Gastbetrieb
+  assert.deepEqual(zeitenPruefen('Sa 09:00-12:00', [seite('Unsere Landwirtschaft\nÖffnungszeiten Hofladen: Sa 9 - 12 Uhr')]), []);
+});
+
+test('Gesamtauswertung: verworfene Zeiten mit Grund, Rohtext für spätere Prüfung', () => {
+  const html = `<title>Hof Maier</title>${FUELL}<h2>Öffnungszeiten</h2><p>Fr 14-18 Uhr</p><p>Sa 9-12 Uhr</p><p>und nach Vereinbarung</p><p>Hauptstr. 1, 12345 Musterdorf</p>`;
+  const r = auswerten({ name: 'Hofladen Maier', plz: '12345', typ: 'hofladen' }, [{ url: 'https://www.hof-maier.de/', html }]);
+  assert.equal(r.felder.oeffnungszeiten, undefined);
+  assert.deepEqual(r.zeitenVerworfen, ['vorbehalt']);
+  assert.equal(r.zeitenRoh.length, 1);
+  assert.match(r.zeitenRoh[0].text, /Fr 14-18 Uhr Sa 9-12 Uhr und nach Vereinbarung/);
+  assert.ok(r.zeitenRoh[0].text.length <= 1500);
+});
+
+test('Stichprobe 1.12.2026: Website einer Reittherapie liefert nur ausdrückliche Ladenzeiten', () => {
+  const html = `<title>Hof Krützkemper | Therapeutisches Reiten</title>${FUELL}<p>Hofladen mit Eiern und Kartoffeln vom Hof.</p><h2>Öffnungszeiten</h2><p>MO 09:00 - 19:00 Uhr</p><p>SA 09:00 - 19:00 Uhr</p><p>48161 Münster</p>`;
+  const r = auswerten({ name: 'Hofladen Hof Krützkemper', plz: '48161', typ: 'hofladen' }, [{ url: 'https://www.pferde-die-staerken.de/', html }]);
+  assert.equal(r.felder.oeffnungszeiten, undefined);
+});
+
+test('Stichprobe 1.12.2026 (zweite Runde, Startwert 20261202): Schild-Vorbehalt, fehlender Bindestrich, Tourismusportal', () => {
+  const seite = (text) => [{ url: 'https://hof.example/', text }];
+  assert.ok(zeitenPruefen('Mo 11:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-14:00', seite('Öffnungszeiten\nSchaut rein, wir freuen uns auf euch.\nOffen ist, wenn das Schild an der Straße hängt….\nMontag\n11:00 - 18:00\nDienstag\n10:00 - 18:00\nMittwoch\n10:00 - 18:00\nDonnerstag\n10:00 - 18:00\nFreitag\n10:00 - 18:00\nSamstag\n10:00 - 14:00\nSonntag\nGeschlossen')).includes('vorbehalt'));
+  // „15:00 18:00“ ohne Bindestrich fiel stillschweigend weg (Mittwochnachmittag fehlte)
+  assert.ok(zeitenPruefen('Mo-Tu 09:00-13:00,15:00-18:00; We 09:00-13:00', seite('Montag: 9:00 - 13:00 / 15:00-18:00\nDienstag: 9:00- 13:00 / 15:00- 18:00\nMittwoch: 9:00- 13:00 / 15:00 18:00\nDonnerstag: 9:00- 13:00 / 15:00- 18:00')).includes('mehrere'));
+  // Seite der Tourist-Information über den Hof: die Zeiten im Fuß gehören der Tourist-Information
+  const html = `<title>Hofladen Seiler</title>${FUELL}<p>Hofladen Seiler mit Eiern und Kartoffeln, 37581 Bad Gandersheim</p><p>E-Mail: tourist@example.de</p><h2>Öffnungszeiten</h2><p>Montag bis Donnerstag: 10:00 - 17:00 Uhr</p><p>Freitag und Samstag: 10:00 - 14:00 Uhr</p>`;
+  const r = auswerten({ name: 'Hofladen Seiler', plz: '37581', typ: 'hofladen' }, [{ url: 'https://www.badgandersheim-tourismus.de/poi/hofladen-seiler', html }]);
+  assert.equal(r.felder.oeffnungszeiten, undefined);
 });

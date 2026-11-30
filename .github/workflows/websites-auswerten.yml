@@ -13,6 +13,10 @@ on:
       minuten:
         description: Nach so vielen Minuten aufhören und speichern
         default: '270'
+      nur_zeiten:
+        description: Nur die Öffnungszeiten neu bestimmen (übrige Felder und ihr Abrufdatum bleiben)
+        type: boolean
+        default: false
   schedule:
     - cron: '23 4 1 * *' # monatlich am 1. um 04:23 UTC
 
@@ -33,14 +37,14 @@ jobs:
         with:
           node-version: 22
       - name: Websites auswerten
-        run: node scripts/oeffnungszeiten-websites.mjs "${{ inputs.max || '20000' }}" "--minuten=${{ inputs.minuten || '270' }}"
+        run: node scripts/oeffnungszeiten-websites.mjs "${{ inputs.max || '20000' }}" "--minuten=${{ inputs.minuten || '270' }}" ${{ inputs.nur_zeiten && '--nur-zeiten' || '' }}
       - name: Testbuild
         run: node scripts/build.mjs
       - name: Commit
         id: commit
         uses: ./.github/actions/committen
         with:
-          dateien: data/ergaenzungen.json
+          dateien: data/ergaenzungen.json data/website-zeiten-roh.json
           nachricht: Angaben von Hof-Websites ergänzt
       - name: Cloudflare-Deploy auslösen
         if: steps.commit.outputs.geaendert == 'ja' && github.ref == 'refs/heads/main'

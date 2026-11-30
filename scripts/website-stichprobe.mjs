@@ -4,9 +4,13 @@
 // Die Zeilen werden mit einfachen Stichwörtern gesucht, nicht mit den Regeln aus hofwebsite.mjs – ein Mensch (oder Agent)
 // vergleicht dann Angabe und Seite. Läuft als Action (website-stichprobe.yml), Ergebnis steht im Log.
 //
-// Aufruf: node scripts/website-stichprobe.mjs [anzahl=40] [startwert=20261130] [felder, z. B. zeiten,zeitentext]
+// Feld zeitenosm: Zeiten, die die Regeln von der Website übernehmen würden, die der Build aber nicht zeigt, weil der Eintrag
+// schon Zeiten hat (meist aus OpenStreetMap). Prüft die Regeln an Höfen, die nicht live sind (unabhängige Stichprobe),
+// und zeigt die vorhandenen Zeiten zum Vergleich.
+//
+// Aufruf: node scripts/website-stichprobe.mjs [anzahl=40] [startwert=20261130] [felder, z. B. zeiten,zeitentext,zeitenosm]
 import { readFileSync } from 'node:fs';
-import { htmlZuText, metaAngaben } from './hofwebsite.mjs';
+import { ZEITEN_VERSION, htmlZuText, metaAngaben } from './hofwebsite.mjs';
 import { KATEGORIEN } from '../static/karte.js';
 
 const UA = 'HofladenlisteBot/1.0 (+https://hofladenliste.de/mitmachen/; hofladenliste@gmail.com; Stichprobe zur Kontrolle übernommener Angaben)';
@@ -19,8 +23,10 @@ const erg = JSON.parse(readFileSync('data/ergaenzungen.json', 'utf8'));
 const kand = [];
 for (const e of eintraege) {
   const z = erg[e.osm || e.id];
-  if (!z?.quellen || !e.ergaenzt) continue;
+  if (!z?.quellen) continue;
   const f = {};
+  if (z.oeffnungszeiten && z.zv === ZEITEN_VERSION && e.oeffnungszeiten && !e.ergaenzt?.felder.includes('oeffnungszeiten')) f.zeitenosm = [z.oeffnungszeiten, z.quellen.oeffnungszeiten, e.oeffnungszeiten];
+  if (!e.ergaenzt) { if (Object.keys(f).length) kand.push({ id: e.osm || e.id, name: e.titel, ort: e.ortAnzeige, plz: e.plz || e.plzNah, f }); continue; }
   if (z.oeffnungszeiten && e.oeffnungszeiten === z.oeffnungszeiten && e.ergaenzt.felder.includes('oeffnungszeiten')) f.zeiten = [z.oeffnungszeiten, z.quellen.oeffnungszeiten];
   if (z.oeffnungszeiten_text && e.oeffnungszeiten_text === z.oeffnungszeiten_text) f.zeitentext = [z.oeffnungszeiten_text, z.quellen.oeffnungszeiten_text];
   if (e.webKat?.length) f.angebot = [e.webKat, z.quellen.angebot];
@@ -64,14 +70,14 @@ console.log(`Stichprobe: ${wahl.length} von ${kand.length} Höfen mit übernomme
 let nr = 0;
 for (const w of wahl) {
   console.log(`\n=== #${++nr} ${w.name} | ${w.plz} ${w.ort} | ${w.id}`);
-  for (const [feld, [wert, url]] of Object.entries(w.f)) {
+  for (const [feld, [wert, url, vorhanden]] of Object.entries(w.f)) {
     if (nurFeld && !nurFeld.includes(feld)) continue;
     const p = await seite(url);
-    console.log(`--- ${feld}: ${Array.isArray(wert) ? wert.map((k) => KATEGORIEN[k]).join(', ') : wert}\n    Quelle: ${url}`);
+    console.log(`--- ${feld}: ${Array.isArray(wert) ? wert.map((k) => KATEGORIEN[k]).join(', ') : wert}\n    Quelle: ${url}${vorhanden ? `\n    Vorhandene Zeiten (OSM o. a.): ${vorhanden}` : ''}`);
     if (p.fehler) { console.log(`    ABRUF: ${p.fehler}`); continue; }
     console.log(`    Titel: ${kurz(p.meta.titel || '')} | Anschrift: ${zeilenMit(p.text, /(?<!\d)\d{5}\s+[A-ZÄÖÜ]/, 2).join(' / ')}`);
     if (feld === 'beschreibung') console.log(`    Meta: ${kurz(p.meta.beschreibung || '(keine)')}\n    OG: ${kurz(p.meta.og || '(keine)')}`);
-    if (feld === 'zeiten' || feld === 'zeitentext') for (const z of zeilenMit(p.text, /montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|feiertag|täglich|\buhr\b|geöffnet|öffnungszeit|geschlossen|ruhetag|vereinbarung|(?<![A-Za-zäöü])(Mo|Di|Mi|Do|Fr|Sa|So)\.?(?![A-Za-zäöü])/i, 28, 1)) console.log(`    | ${z}`);
+    if (feld === 'zeiten' || feld === 'zeitentext' || feld === 'zeitenosm') for (const z of zeilenMit(p.text, /montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|feiertag|täglich|\buhr\b|geöffnet|öffnungszeit|geschlossen|ruhetag|vereinbarung|(?<![A-Za-zäöü])(Mo|Di|Mi|Do|Fr|Sa|So)\.?(?![A-Za-zäöü])/i, 40, 1)) console.log(`    | ${z}`);
     if (feld === 'angebot') for (const k of wert) { console.log(`    [${KATEGORIEN[k]}]`); for (const z of zeilenMit(p.text, STAMM[k], 4)) console.log(`    | ${z}`); }
     if (feld === 'zahlung') for (const z of zeilenMit(p.text, /zahl|karte|bargeld|\bbar\b|\bec\b|girocard/i, 8)) console.log(`    | ${z}`);
   }
