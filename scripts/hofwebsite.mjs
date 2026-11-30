@@ -17,7 +17,7 @@ const OSM_TAG = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 const TAG_RE = '(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonnabends?|sonntags?|mo|di|mi|do|fr|sa|so)\\.?';
 const ZEIT_RE = '(?:2[0-4]|[01]?\\d)(?:[:.][0-5]\\d)?(?!\\d)';
 const SPANNE_RE = `${ZEIT_RE}\\s*(?:uhr\\s*)?(?:-|bis)\\s*${ZEIT_RE}`;
-const TAGSPEC_RE = `(?:täglich|${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?(?:\\s*(?:,|und|&|\\+|/)\\s*${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?)*)`;
+const TAGSPEC_RE = `(?:täglich|${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?(?:\\s*(?:,|und|u\\.|&|\\+|/)\\s*${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?)*)`;
 const REGEL = new RegExp(`(?<![a-zäöüß])(${TAGSPEC_RE})\\s*[:.]?\\s*(?:von\\s+)?((?:${SPANNE_RE}(?:\\s*uhr)?(?:\\s*(?:,|und|&|/|;)?\\s*(?=${ZEIT_RE}\\s*(?:uhr\\s*)?(?:-|bis))\\s*)?)+|geschlossen|ruhetag|zu(?![a-zäöüß]))`, 'gi');
 const MONATE = /[a-zäöüß-]*saison|(?<![a-zäöüß])(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember|saison|sommer|winter|ferien|erntezeit|spargelzeit|ostern|weihnachten|advent|feiertag\w*|heiligabend|silvester)(?![a-zäöüß])/i;
 
@@ -33,7 +33,7 @@ function tageAus(spec) {
   const s = spec.toLowerCase();
   if (s.startsWith('täglich')) return [0, 1, 2, 3, 4, 5, 6];
   const tage = new Set();
-  for (const teil of s.split(/\s*(?:,|und|&|\+|\/)\s*/)) {
+  for (const teil of s.split(/\s*(?:,|und|u\.|&|\+|\/)\s*/)) {
     const [a, b] = teil.split(/\s*(?:-|bis)\s*/);
     const ia = tagIndex(a), ib = b ? tagIndex(b) : ia;
     if (ia == null || ib == null) return null;

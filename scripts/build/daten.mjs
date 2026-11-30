@@ -158,7 +158,11 @@ const ergaenzungen = existsSync(join(ROOT, 'data', 'ergaenzungen.json'))
 let ergaenztAnzahl = 0;
 // Welche Angaben aus dem Website-Lauf der Build übernimmt. Eine Klasse, die bei der Stichprobe (website-stichprobe.yml)
 // über 5 % Fehler zeigt, lässt sich hier abschalten, ohne die Daten neu abzurufen.
-const WEBSITE_FELDER = { oeffnungszeiten: true, oeffnungszeiten_text: true, angebot: true, zahlung: true, beschreibung: true };
+// Stand 30.11.2026 (vierte Stichprobe, website-stichprobe.yml): Sortiment 0 Fehler bei 26 Höfen, Selbstbeschreibung 0 bei 20 → an.
+// Öffnungszeiten 3 von 22 falsch (Sonntag „nach Vereinbarung“ als geöffnet, „Di. u. Fr.“ nur als Freitag, zwei Läden auf einer
+// Seite), Freitext 2 von 13 (Zeiten des Gasthofs, angehängter Satzrest) → aus, bis die Regeln eine Stichprobe bestehen.
+// Bezahlarten: nur 3 Höfe in der Stichprobe, zu wenig für ein Urteil → aus.
+const WEBSITE_FELDER = { oeffnungszeiten: false, oeffnungszeiten_text: false, angebot: true, zahlung: false, beschreibung: true };
 // Merkt je Feld, woher die Angabe stammt (Quelle und Abrufdatum stehen auf der Hofseite)
 // hof: Die Quelle ist die eigene Website des Hofs (Website-Lauf) – auch wenn sie inzwischen auf eine andere Domain weiterleitet
 function ergaenztMerken(e, feld, quelle, stand, hof = true) {

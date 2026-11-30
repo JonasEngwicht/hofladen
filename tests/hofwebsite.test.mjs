@@ -189,7 +189,7 @@ test('Hofseiten nennen bei Angaben von der Website des Hofs die Herkunft mit Abr
     // jede ergänzte Angabe steht außerdem im Hinweis mit Link zur Quelle
     if (z || /angabe-quelle/.test(html)) assert.match(html.match(/<p class="hinweis">[\s\S]*?<\/p>/)?.[0] || '', /(Öffnungszeiten|Angebot|Beschreibung|Bezahlen)[^<;]* laut Website des Hofs, <a href="https?:/, pfad);
   }
-  assert.ok(zeiten > 50 && zitat >= 0 && angebot >= 0, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
+  assert.ok(zitat > 50 && angebot > 50 && zeiten >= 0, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
 });
 
 test('Befunde der ersten 40er-Stichprobe: Bewirtung, Zutaten, Vorbehalte, Danksagungen', () => {
@@ -257,4 +257,8 @@ test('Befunde der dritten Stichprobe: gleicher Name an anderem Ort, Milch als Ro
   const m = (c) => `<meta name="description" content="${c}">`;
   assert.equal(selbstbeschreibung(m('Wurth Obst und Spargelhof Obst aus Oberkirch Spargel aus Oberkirch Spargelzeit Obst aus Deutschland Hofladen Zusenhofen')), null);
   assert.equal(selbstbeschreibung(m('Schumachers Biohof, Katrepeler Landstraße 58, Bremen-Borgfeld, Telefon: 0421-20 07 911, Aufzucht von Kühen mit Kälbern')), null);
+});
+
+test('Befund der vierten Stichprobe: „Di. u. Fr.“ sind zwei Tage', () => {
+  assert.deepEqual(zeitenAusText('Öffnungszeiten:\nDi. u. Fr. 15:00 bis 18:00 Uhr\nSa. 08:00 bis 12:00 Uhr\nKontakt'), { oeffnungszeiten: 'Tu 15:00-18:00; Fr 15:00-18:00; Sa 08:00-12:00' });
 });

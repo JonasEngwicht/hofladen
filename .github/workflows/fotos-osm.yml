@@ -10,9 +10,6 @@ on:
         description: Nur zählen (nichts hochladen, nichts schreiben)
         type: boolean
         default: false
-  push: # nur für den Probelauf auf dem Branch, vor dem Merge wieder entfernt
-    branches: [inhalt-1-luecken]
-    paths: [.github/workflows/fotos-osm.yml]
   schedule:
     - cron: '41 5 2 * *' # monatlich am 2. um 05:41 UTC
 
@@ -20,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ github.ref == 'refs/heads/main' && 'daten' || format('fotos-{0}', github.ref_name) }}
+  group: ${{ github.ref == 'refs/heads/main' && 'daten' || format('daten-{0}', github.ref_name) }}
   cancel-in-progress: false
 
 jobs:

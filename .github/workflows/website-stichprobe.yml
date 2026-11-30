@@ -14,9 +14,6 @@ on:
       felder:
         description: Nur diese Felder prüfen (leer = alle; z. B. zeiten,zeitentext)
         default: ''
-  push: # nur für die erste Stichprobe auf dem Branch, vor dem Merge wieder entfernt
-    branches: [inhalt-1-luecken]
-    paths: [.github/workflows/website-stichprobe.yml, data/stichprobe-anstoss.txt]
 
 permissions:
   contents: read
@@ -31,7 +28,4 @@ jobs:
         with:
           node-version: 22
       - name: Stichprobe ziehen und Quellseiten abrufen
-        run: node scripts/website-stichprobe.mjs "${{ inputs.anzahl || '40' }}" "${{ inputs.startwert || '20261205' }}" "${{ inputs.felder }}" | grep -v '^Bereinigung'
-      - name: Zweite Stichprobe nur Öffnungszeiten (nur beim Probelauf auf dem Branch)
-        if: github.event_name == 'push'
-        run: node scripts/website-stichprobe.mjs 30 20261206 zeiten,zeitentext | grep -v '^Bereinigung'
+        run: node scripts/website-stichprobe.mjs "${{ inputs.anzahl || '40' }}" "${{ inputs.startwert || '20261130' }}" "${{ inputs.felder }}" | grep -v '^Bereinigung'
