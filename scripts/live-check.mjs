@@ -130,6 +130,42 @@ for (const [pfad, status, ziel] of FAELLE) {
   console.log(`${ok ? 'OK  ' : 'FEHL'} /quellen/ nennt Overture Maps`);
 }
 
+// Fotos aus Wikimedia Commons: Bild kommt vom eigenen Server, die Hofseite nennt Urheber und Lizenz
+// Angaben von der Website des Hofs: Selbstbeschreibung als Zitat mit Quelle und Abrufdatum
+{
+  const { readFileSync, existsSync } = await import('node:fs');
+  const roh = JSON.parse(readFileSync(new URL('../src/generated/eintraege.json', import.meta.url), 'utf8'));
+  const liste = Array.isArray(roh) ? roh : roh.eintraege;
+  const datei = new URL('../data/fotos-osm.json', import.meta.url);
+  const fotos = existsSync(datei) ? Object.entries(JSON.parse(readFileSync(datei, 'utf8'))) : [];
+  for (const [id, f] of fotos.slice(0, 2)) {
+    const b = await fetch(BASIS + f.datei);
+    const sid = id.replace(/^(.)[a-z]+\//, '$1');
+    const e = liste.find((z) => z[15] === sid);
+    const text = e ? await (await fetch(`${BASIS}/hof/${e[2]}/`)).text() : '';
+    const fig = text.match(/<figure class="hof-foto">[\s\S]*?<\/figure>/)?.[0] || '';
+    const ok = b.status === 200 && /image\/jpeg/.test(b.headers.get('content-type') || '') && fig.includes(f.datei) && fig.includes(f.lizenz) && fig.includes('Wikimedia Commons');
+    if (!ok) fehler++;
+    console.log(`${ok ? 'OK  ' : 'FEHL'} Foto ${f.datei} (${b.status}, ${b.headers.get('content-type')}) auf /hof/${e?.[2]}/ mit ${f.lizenz}`);
+  }
+  if (!fotos.length) console.log('     (noch keine Fotos aus OpenStreetMap)');
+  const erg = JSON.parse(readFileSync(new URL('../data/ergaenzungen.json', import.meta.url), 'utf8'));
+  let geprueft = 0;
+  for (const [id, z] of Object.entries(erg)) {
+    if (!z.beschreibung || !z.angebot?.length || geprueft >= 2) continue;
+    const sid = id.replace(/^(node|way|relation)\//, (m) => m[0]).replace(/^overture\//, 'o-').replace(/^foursquare\//, 'f-').replace(/^kvm\//, 'k-').replace(/^kommunal\//, 'g-');
+    const e = liste.find((x) => x[15] === sid);
+    if (!e) continue;
+    const text = await (await fetch(`${BASIS}/hof/${e[2]}/`)).text();
+    if (!/class="selbst"/.test(text)) continue; // der Hof hat eine eigene Beschreibung aus stärkerer Quelle
+    const ok = /So beschreibt sich der Hof selbst – laut <a href="https?:\/\/[^"]+"[^>]*>Website des Hofs<\/a>, Stand \d\d\.\d\d\.\d{4}/.test(text) && /laut Website des Hofs, <a href=/.test(text);
+    if (!ok) fehler++;
+    geprueft++;
+    console.log(`${ok ? 'OK  ' : 'FEHL'} Angaben von der Website des Hofs mit Quelle und Stand auf /hof/${e[2]}/`);
+  }
+  if (!geprueft) { fehler++; console.log('FEHL keine Hofseite mit Selbstbeschreibung von der Website gefunden'); }
+}
+
 if (!process.argv.includes('--ohne-pagespeed')) {
   console.log('\nPageSpeed Insights, mobil (Labordaten):');
   if (!process.env.PAGESPEED_API_KEY) console.log('  (ohne API-Schlüssel – Secret PAGESPEED_API_KEY fehlt, Kontingent ist oft erschöpft)');
