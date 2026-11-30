@@ -120,7 +120,7 @@ test('Öffnungszeiten von Websites: ganz oder gar nicht (Befunde aus dem ersten 
   // Tippfehler im Wochentag: früher fiel der Donnerstag stillschweigend weg
   const tipp = zeitenAusText('Öffnungszeiten Hofladen\nMontag: 10.00 - 13.00 Uhr\nDonnestag: 10.00 - 13.00 Uhr\nFreitag: 09.00 - 18.00 Uhr\nWir freuen uns auf Sie');
   assert.equal(tipp.oeffnungszeiten, undefined);
-  assert.equal(tipp.oeffnungszeiten_text, 'Montag: 10.00 - 13.00 Uhr; Donnestag: 10.00 - 13.00 Uhr; Freitag: 09.00 - 18.00 Uhr');
+  assert.equal(tipp.oeffnungszeiten_text, undefined, 'auch kein Freitext, wenn der Block nicht ganz erfasst ist');
   // angefangener Bereich mit unbekannter Abkürzung: früher nur „Fr“
   assert.equal(zeitenAusText('Öffnungszeiten:\nMontag: Ruhetag\nDie. - Fr.: 8.00 - 18.00 Uhr\nund Sa.: 8.00 - 14.00 Uhr').oeffnungszeiten, undefined);
   // Schrägstriche zwischen Tagen
@@ -165,10 +165,10 @@ test('data/ergaenzungen.json: jede Angabe hat Quelle und Abrufdatum; nur bekannt
     if (!felder.length) continue;
     assert.match(z.stand || '', /^\d{4}-\d{2}-\d{2}$/, `${id}: Abrufdatum`);
     assert.match(z.quelle || '', /^https?:\/\//, `${id}: Quelle`);
-    if (z.v >= 4) for (const f of felder) assert.match(z.quellen?.[f] || '', /^https?:\/\//, `${id}: Quelle für ${f}`);
+    if (z.v >= 5) for (const f of felder) assert.match(z.quellen?.[f] || '', /^https?:\/\//, `${id}: Quelle für ${f}`);
     for (const k of z.angebot || []) assert.ok(KATEGORIEN[k], `${id}: Kategorie ${k}`);
     for (const k of z.zahlung || []) assert.ok(['bar', 'girocard', 'kreditkarte', 'kontaktlos'].includes(k), `${id}: Bezahlart ${k}`);
-    if (z.oeffnungszeiten) assert.equal(z.methode === 'schema.org' && z.v >= 4, false, `${id}: keine schema.org-Zeiten`);
+    if (z.oeffnungszeiten) assert.equal(z.methode === 'schema.org' && z.v >= 5, false, `${id}: keine schema.org-Zeiten`);
     if (z.oeffnungszeiten_text) assert.ok(z.oeffnungszeiten_text.length <= 200, id);
     if (z.beschreibung) assert.ok(z.beschreibung.length <= 240, id);
   }
@@ -198,8 +198,41 @@ test('Befunde der ersten 40er-Stichprobe: Bewirtung, Zutaten, Vorbehalte, Danksa
   assert.deepEqual(sortimentAusText('In unserem Hofladen erhalten Sie Eier aus Freilandhaltung und Kartoffeln.').sort(), ['eier', 'kartoffeln']);
   const haby = zeitenAusText('Öffnungszeiten ...\nSolange jemand im Haus ist, ist unser Hofladen täglich von 10.00 - 18.00 Uhr geöffnet! Sicherheitshalber vorher kurz anrufen...\nTermine');
   assert.equal(haby.oeffnungszeiten, undefined);
-  assert.match(haby.oeffnungszeiten_text || '', /^Solange jemand im Haus ist/);
+  assert.equal(haby.oeffnungszeiten_text, undefined, 'kein Freitext aus Fließtext');
   const m = (c) => `<meta name="description" content="${c}">`;
   assert.equal(selbstbeschreibung(m('Viel Kunden begleitete uns am Eröffnungstag. Dafür bedanken wir uns, das Team und ich vom Gutzerla Dorfladen.')), null);
   assert.equal(selbstbeschreibung(m('Kaufen Sie Honig ?, Kerzen ? und andere Produkte des Bienenvolks ? direkt vom Imker oder informieren Sie sich')), null);
+});
+
+test('Befunde der zweiten Stichprobe: Freitext nur als geschlossener Block unter der Überschrift', () => {
+  assert.equal(zeitenText('Öffnungszeiten:\nMo - Sa von 9.00 -13.00 Uhr\nund\nDi - Fr auch 15.00 - 18.00 Uhr\nDruckversion |'), 'Mo - Sa von 9.00 -13.00 Uhr; und Di - Fr auch 15.00 - 18.00 Uhr');
+  assert.equal(zeitenText('Öffnungszeiten:\nMontag - Samstag von 13 - 18 Uhr\nSo finden Sie zu uns:\nExternen Inhalt laden'), 'Montag - Samstag von 13 - 18 Uhr');
+  assert.equal(zeitenText('Öffnungszeiten Mo.-Fr.: 8 Uhr - 18 Uhr, Sa.: 8 Uhr - 14 Uhr\nZenker Gemüsehof\ntäglich frisch, aus Ihrer Region'), 'Mo.-Fr.: 8 Uhr - 18 Uhr, Sa.: 8 Uhr - 14 Uhr');
+  assert.equal(zeitenText('Unsere Öffnungszeiten:\nDi. - So. 10 - 17 Uhr\nJuni und August täglich 9 - 18 Uhr\nHier finden Sie uns:'), 'Di. - So. 10 - 17 Uhr; Juni und August täglich 9 - 18 Uhr');
+  // Saison-Überschrift bleibt dran; folgt danach noch eine Zeitangabe (Feiertage mit Datum), gilt der Block als unvollständig
+  assert.equal(zeitenText('Öffnungszeiten\nNUR in der Spargelsaison\nMo.: 09:30 - 13:30 Uhr\nDi. - So.: 09:30 - 17:30 Uhr\nKontakt'), 'NUR in der Spargelsaison: Mo.: 09:30 - 13:30 Uhr; Di. - So.: 09:30 - 17:30 Uhr');
+  assert.equal(zeitenText('Öffnungszeiten\nNUR in der Spargelsaison\nMo.: 09:30 - 13:30 Uhr\nKarfreitag & 1. Mai\n09:30 - 13:30 Uhr'), null);
+  // Sätze aus dem Fließtext, Aktionen mit Datum, Verkaufsstellen fremder Geschäfte
+  assert.equal(zeitenText('Ja, der 24/7 Hofladen Eggers in Risum-Lindholm ist rund um die Uhr geöffnet, an jedem Tag im Jahr.'), null);
+  assert.deepEqual(zeitenAusText('Vom 2. bis 31. Oktober 2026 öffnet unsere Kürbiswelt!\nGeöffnet haben wir immer freitags bis sonntags von 10 bis 16 Uhr. Wir freuen uns'), {});
+  assert.deepEqual(zeitenAusText('Ab 04. Dezember 2026 täglich von 9:00-18:00 Uhr geöffnet: Weihnachtsbaumverkauf in Henstedt-Ulzburg'), {});
+  assert.deepEqual(zeitenAusText('Redder Straße 190, Datteln\nUnser Honig kann während der regulären Öffnungszeiten im Geschäft erworben werden.\nDonnerstag 13:30 - 17:30 Uhr\nZur Verkaufsstelle Zur Website'), { mehrereStandorte: true });
+});
+
+test('Befunde der zweiten Stichprobe: Portalseiten, Bistro-Karten, Automaten-Zahlung, Milch als Rohstoff', () => {
+  const m = (c, p = 'name="description"') => `<meta ${p} content="${c}">`;
+  assert.equal(selbstbeschreibung(m('[rev_slider alias=“Wine“][/rev_slider] Föhrer Inselkäse Aus eigener Herstellung Käse Marmelade Wurst Likör Auf den folgenden Seiten', 'property="og:description"')), null);
+  assert.equal(selbstbeschreibung(m('Regionale Produkte, Ferien auf dem Bauernhof und Lernort Bauernhof Betriebe – bei uns finden Sie das passende Angebot! &amp;#x1F49A;')), null);
+  assert.equal(selbstbeschreibung(m('Willkommen auf den digitalen Seiten der Ziegenkäserei Capriolenhof. Wenn Sie hier die Seite der Ziegenkäserei erwartet haben, sind sie', 'property="og:description"')), null, 'abgeschnittener Seitenanfang');
+  assert.deepEqual(sortimentAusText('', 'Ziegenkäse aus eigener Rohmilch auf dem Capriolenhof handwerklich erzeugt'), ['kaese']);
+  assert.deepEqual(sortimentAusText('Im Hofladen treffen täglich Fischer auf Koch und Köchin; es gibt Fischbrötchen und brühheißen Kaffee. Matjesfilet mit Zwiebeln und Brot'), []);
+  assert.deepEqual(zahlungAusText('Unser SB-Automat am Hof versorgt Sie rund um die Uhr. Die bequeme Zahlung per EC-Karte macht den Einkauf schnell.'), []);
+  assert.deepEqual(zahlungAusText('Bei uns im Hofladen kann auch mit EC-Karte bezahlt werden.'), ['girocard']);
+  // Unterseite eines Portals: Beschreibung und Sortiment des Portals gehören nicht dem Hof; fremde Firma ohne Hofbezug liefert nichts
+  const portal = `<title>Hofladen Geier in der GenussRegion</title><meta name="description" content="Regionale Produkte, Ferien auf dem Bauernhof und Lernort Bauernhof Betriebe – bei uns finden Sie das passende Angebot im Odenwald.">${FUELL}<p>Wir bieten Kartoffeln und Eier.</p><p>69427 Mudau</p>`;
+  const r = auswerten({ name: 'Kartoffelhof Geier', plz: '69427', typ: 'hofladen' }, [{ url: 'https://www.genussregion-nok.de/betriebe/details/Kartoffelhof-Geier', html: portal }]);
+  assert.equal(r.felder.beschreibung, undefined);
+  assert.equal(r.felder.angebot, undefined);
+  const firma = '<title>Seemann Landmaschinen</title><p>Motorsensen, Traktoren, Ersatzteile und Werkstattservice für Technik in Ihrer Region. Wir beraten Sie gern persönlich.</p><p>Öffnungszeiten</p><p>Mo - Fr 8.00-16.00 Uhr</p><p>17166 Teterow</p>';
+  assert.deepEqual(auswerten({ name: 'Seemann Bauernmarkt', plz: '17166', typ: 'hofladen' }, [{ url: 'https://www.seemann-landmaschinen.de/', html: firma }]).felder, {});
 });
