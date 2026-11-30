@@ -8,7 +8,7 @@ export const HASH_VERSION = 2;
 export const KERN_FELDER = ['titelSeite', 'titel', 'name', 'art', 'typ', 'adresse', 'strasse', 'plz', 'ortAnzeige', 'lat', 'lon', 'lageUngefaehr',
   'telefon', 'email', 'website', 'facebook', 'instagram', 'betreiber', 'oeffnungszeiten', 'oeffnungszeiten_text', 'kat', 'bio', 'verband',
   'zahlung', 'selbstbedienung', 'beschreibung', 'fotos', 'urlaub', 'saisonHinweis', 'gepflegt', 'geprueft', 'haltestelle', 'quelle', 'osm',
-  'quelleUrl', 'ergaenzt', 'letztePruefung', 'duenn'];
+  'quelleUrl', 'ergaenzt', 'letztePruefung', 'duenn', 'leer'];
 export function hofKern(e, extra = {}) {
   const kern = {};
   for (const f of KERN_FELDER) if (e[f] != null && e[f] !== '' && !(Array.isArray(e[f]) && !e[f].length)) kern[f] = e[f];

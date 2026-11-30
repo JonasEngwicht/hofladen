@@ -166,7 +166,7 @@ for (const e of eintraege) {
     })(),
     pfad: e.pfad,
     bild: e.fotos?.[0] || null,
-    noindex: e.duenn,
+    noindex: e.duenn || e.leer,
     klasse: 'hof',
     hashKern: hofKern(e, { ausstattung: ausstattung(e), konto: MIT_KONTO.has(e.sid), tipps: tippsHtml(e) }),
     jsonld: [ld, ...(e.termine || []).map(terminLd)],
@@ -259,7 +259,7 @@ for (const e of eintraege) {
 ${naehe.length ? `<section class="abschnitt"><h2>Weitere Hofläden in der Nähe</h2><div class="karten-reihe">${naehe.map(([d, x]) => karteHtml(kartenDaten(x, Math.round(d * 10) / 10))).join('')}</div></section>` : ''}
 ${ortListe(naheOrte(e.lat, e.lon, 6, new Set(o?.eigen ? [o] : [])), `Hofläden in Orten in der Nähe`)}
 <p class="abschnitt mehr-links">${umgebungsSeite && umgebungsSeite.pfad !== o?.pfad ? `<a class="mehr" href="${umgebungsSeite.pfad}">Hofläden in ${esc(umgebungsSeite.name)} und Umgebung${ICON.pfeil}</a>` : ''}${artTyp(e) ? (() => { const tk = typKreis(artTyp(e), k); return tk ? `<a class="mehr" href="${tk.pfad}">${tk.t.plural} ${esc(imKreis)}${ICON.pfeil}</a>` : `<a class="mehr" href="/${artTyp(e).slug}/#${k.landSlug}">${esc(PLURAL_ART[e.art] || e.art)} in ${esc(k.landName)}${ICON.pfeil}</a>`; })() : ''}${o?.eigen ? `<a class="mehr" href="${o.pfad}">${esc(ortUeberschrift(o))}${ICON.pfeil}</a>` : ''}<a class="mehr" href="${k.pfad}">Alle Hofläden ${esc(imKreis)}${ICON.pfeil}</a></p>`,
-  }), !e.duenn);
+  }), !e.duenn && !e.leer);
 }
 
 export { BETRIEB_EXPORT, MIT_KONTO, TAGE, TERMINE, ZAHLUNG_TEXT, bearbeiten, nachSid, terminHtml, terminLd, terminZeit, tippsHtml };

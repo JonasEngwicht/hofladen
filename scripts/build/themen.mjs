@@ -137,7 +137,7 @@ const SAISON_WISSEN = {
 };
 function saisonAuswahl(liste, n) {
   // gestreut über die Bundesländer, zuerst Einträge mit Öffnungszeiten, dünne Hofseiten zuletzt
-  const gut = (e) => (e.duenn ? 2 : 0) + (wocheVon(e) ? 0 : 1);
+  const gut = (e) => (e.duenn || e.leer ? 2 : 0) + (wocheVon(e) ? 0 : 1);
   const proLand = new Map();
   for (const e of [...liste].sort((a, b) => gut(a) - gut(b) || a.titelSeite.localeCompare(b.titelSeite, 'de') || a.pfad.localeCompare(b.pfad))) (proLand.get(e.k.land) || proLand.set(e.k.land, []).get(e.k.land)).push(e);
   const reihen = [...proLand.values()], aus = [];
@@ -672,15 +672,18 @@ if (MAERKTE.length) {
   }));
   for (const x of landInfo) {
     const gross = x.ks.filter((y) => y.ms.length >= MARKT_SEITE_AB), klein = x.ks.filter((y) => y.ms.length < MARKT_SEITE_AB);
+    // Alle Märkte des Landes in einem Kreis mit eigener Seite (Stadtstaaten): Landesseite wäre nur ein Verweis → noindex
+    const marktDoppelt = x.ks.length === 1 && gross.length === 1;
+    const marktInLand = x.l.kreise.some((k) => k.titel === x.l.name) && !marktDoppelt ? `im Land ${x.l.name}` : `in ${x.l.name}`; // Bremen: Land ≠ Stadt
     schreibe(x.pfad, seite({
-      titel: passend(`Wochenmärkte in ${x.l.name} – ${zahl(x.n)} Märkte nach Kreis`, `Wochenmärkte in ${x.l.name}`),
+      titel: passend(`Wochenmärkte ${marktInLand} – ${zahl(x.n)} Märkte nach Kreis`, `Wochenmärkte ${marktInLand}`),
       beschreibung: `${zahl(x.n)} Wochenmärkte und Bauernmärkte in ${x.l.name}: nach Kreis sortiert, mit Marktzeiten, Adresse und Route.`,
-      pfad: x.pfad, noindex: x.n < MIN_SEITE, krumen: [['Wochenmärkte', '/wochenmaerkte/'], [x.l.name, x.pfad]],
-      inhalt: `<section class="seitenkopf"><h1>Wochenmärkte in ${esc(x.l.name)}</h1><p>${zahl(x.n)} Märkte in ${plural(x.ks.length, 'Kreis', 'Kreisen')}. <a href="/${x.l.slug}/">Hofläden in ${esc(x.l.name)}</a></p></section>
+      pfad: x.pfad, noindex: x.n < MIN_SEITE || marktDoppelt, krumen: [['Wochenmärkte', '/wochenmaerkte/'], [x.l.name, x.pfad]],
+      inhalt: `<section class="seitenkopf"><h1>Wochenmärkte ${esc(marktInLand)}</h1><p>${zahl(x.n)} Märkte in ${plural(x.ks.length, 'Kreis', 'Kreisen')}. <a href="/${x.l.slug}/">Hofläden in ${esc(x.l.name)}</a></p></section>
 ${gross.length ? `<section class="abschnitt"><h2>Kreise mit mehreren Wochenmärkten</h2><ul class="kreis-liste">${gross.map((y) => `<li><a href="${marktPfad(y.k)}"><span>${esc(y.k.titel)}</span><span class="zahl">${zahl(y.ms.length)}</span></a></li>`).join('')}</ul></section>` : ''}
 ${klein.map((y) => `<section class="abschnitt"><h2>Wochenmärkte ${esc(y.k.im)}</h2><div class="karten-reihe">${y.ms.map((m) => marktKarte(m)).join('')}</div><p><a href="${y.k.pfad}">Hofläden ${esc(y.k.im)}</a></p></section>`).join('\n')}
 <section class="abschnitt">${osmHinweis}</section>`,
-    }), x.n >= MIN_SEITE);
+    }), x.n >= MIN_SEITE && !marktDoppelt);
     for (const { k, ms } of gross) {
       const hoefe = (proKreis.get(k.code) || []).slice(0, 6);
       const n = ms.length, z = ms.filter((m) => m.oeffnungszeiten).length;

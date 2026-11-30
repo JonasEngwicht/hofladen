@@ -104,7 +104,7 @@ if (process.env.LISTE_EXPORT) {
     oeffnungszeitenOsm: e.oeffnungszeiten || '', bio: e.bio ? 'ja' : '', angebot: e.kat.map((x) => KATEGORIEN[x]).join(', '),
     betreiber: e.betreiber || '', ergaenzt: e.ergaenzt ? e.ergaenzt.felder.join(', ') : '',
     quelle: e.osm ? `https://www.openstreetmap.org/${e.osm}` : (e.quelleUrl || 'manuell'), seite: cfg.domain + e.pfad,
-    indexiert: e.duenn ? 'nein' : 'ja', lat: e.lat, lon: e.lon,
+    indexiert: e.duenn || e.leer ? 'nein' : 'ja', lat: e.lat, lon: e.lon,
   }))));
   console.log(`Liste exportiert: ${process.env.LISTE_EXPORT}`);
 }
