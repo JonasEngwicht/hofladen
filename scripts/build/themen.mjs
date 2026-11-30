@@ -356,7 +356,7 @@ ${a.html}
   }
   schreibe('/ratgeber/', seite({
     titel: 'Ratgeber: Einkaufen direkt vom Hof | Hofladenliste',
-    beschreibung: 'Ratgeber rund um Hofladen, Milchtankstelle und Eierautomat: Rohmilch abkochen, Eier-Kennzeichnung, Bio-Siegel, Wintergemüse, Weihnachtsgans und mehr.',
+    beschreibung: `${RATGEBER.length} Ratgeber rund um Hofladen und Hofautomat: Rohmilch, Eier, Honig, Fleischpakete, Spargel, Erdbeeren, Äpfel, Kartoffeln und Bio-Siegel.`,
     pfad: '/ratgeber/', klasse: 'textseite', krumen: [['Ratgeber', '/ratgeber/']],
     jsonld: [itemList('Ratgeber', ratgeberSortiert(MONAT_JETZT).map((a) => [a.titel, `/ratgeber/${a.slug}/`]))],
     inhalt: `<section class="seitenkopf"><h1>Ratgeber: Einkaufen direkt vom Hof</h1><p>Praktisches Wissen für den Einkauf im Hofladen, an der Milchtankstelle und am Eierautomaten – von uns geschrieben, ohne bezahlte Beiträge.</p></section>
