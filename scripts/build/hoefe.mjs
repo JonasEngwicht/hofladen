@@ -8,11 +8,13 @@ import { titelBreite, TITEL_MAX } from '../pixel.mjs';
 import { TIPP_MERKMALE } from '../../src/betrieb.js';
 import { zeilen, uebersetze, parse } from '../../static/oh.js';
 import { KATEGORIEN, ICON, typIcon, karteHtml, statusHtml, produktIcon } from '../../static/karte.js';
-import { HALTE_ART, HEUTE, ROOT, ausstattung, betreiber, cfg, datumDe, eintraege, inDerNaehe, istRund, lizenzLink, osm, quellenHinweis, zeitenKurz } from './daten.mjs';
+import { ART_KAT, HALTE_ART, HEUTE, KAT_REGELN, ROOT, kreise, raster2, ausstattung, betreiber, cfg, datumDe, eintraege, inDerNaehe, istRund, lizenzLink, osm, quellenHinweis, zeitenKurz } from './daten.mjs';
 import { kartenDaten, kartenPanel, kurz, seite, telHref } from './html.mjs';
 import { hofKern } from '../seitenhash.mjs';
-import { zeitenSnippet, entfernt, PLURAL_ART, STAND_PLATZHALTER, gross, naechsteUmgebungsSeite, naheOrte, nennung, oeffnungsSpezifikation, ortListe, ortUeberschrift, passend, regionTeaser, schreibe, stand } from './grundlagen.mjs';
-import { SAISON_SEITEN, artTyp, monatsSpanne, typKreis } from './startseite.mjs';
+import { distanzKm } from '../lib.mjs';
+import { hauptprodukt, markttage, saisonAmHof, saisonStatus, waehleMarkt, waehleNachbarn } from '../hofbausteine.mjs';
+import { zeitenSnippet, entfernt, km, PLURAL_ART, STAND_PLATZHALTER, gross, naechsteUmgebungsSeite, naheOrte, nennung, oeffnungsSpezifikation, ortListe, ortUeberschrift, passend, regionTeaser, schreibe, stand } from './grundlagen.mjs';
+import { ANGEBOT, ANGEBOT_SEITEN, MAERKTE, MARKT_SEITE_AB, MONATSNAMEN, MONAT_JETZT, SAISON_SEITEN, artTyp, maerkteProKreis, marktPfad, monatsSpanne, typKreis } from './startseite.mjs';
 import { umgebungsSeite } from './regionen.mjs';
 
 // Erste Variante, die mit Marke passt, sonst die erste ohne Marke (null, wenn keine passt)
@@ -71,6 +73,32 @@ const vonHofWebsite = (e, feld) => e.ergaenzt?.quellen.find((q) => q.felder.incl
 const lautWebsite = (e, feld, vor = 'Laut') => { const q = vonHofWebsite(e, feld); return q ? `${vor} <a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">Website des Hofs</a>${q.stand ? `, Stand ${esc(datumDe(q.stand))}` : ''}` : ''; };
 const FELD_NAME = { website: 'Website', oeffnungszeiten: 'Öffnungszeiten', telefon: 'Telefon', email: 'E-Mail', facebook: 'Facebook', instagram: 'Instagram', strasse: 'Adresse', angebot: 'Angebot', zahlung: 'Bezahlen', beschreibung: 'Beschreibung' };
 const bearbeiten = (e, aktion) => `/mitmachen/?eintrag=${encodeURIComponent(e.sid)}&amp;aktion=${aktion}`;
+// ---------- Bausteine aus eigenen Daten (scripts/hofbausteine.mjs): Wochenmarkt, gleiches Angebot, Saison im Monat ----------
+// Sie hängen von Nachbarn und vom Monat ab und stehen deshalb nicht im Seitenhash (hofKern).
+const MARKT_RASTER = new Map(); // 0,2°-Raster wie raster2
+for (const m of MAERKTE) {
+  const w = m.oeffnungszeiten ? parse(m.oeffnungszeiten) : null;
+  m.tage = markttage(w);
+  const key = Math.floor(m.lat * 5) + ':' + Math.floor(m.lon * 5);
+  if (!MARKT_RASTER.has(key)) MARKT_RASTER.set(key, []);
+  MARKT_RASTER.get(key).push(m);
+}
+const umRaster = (raster, e, maxKm) => { // alles im Umkreis, nach Entfernung sortiert (±2 Zellen Breite, ±3 Zellen Länge decken 25 km)
+  const la = Math.floor(e.lat * 5), lo = Math.floor(e.lon * 5), kand = [];
+  for (let i = la - 2; i <= la + 2; i++) for (let j = lo - 3; j <= lo + 3; j++)
+    for (const x of raster.get(i + ':' + j) || []) { if (x === e) continue; const d = distanzKm(e.lat, e.lon, x.lat, x.lon); if (d <= maxKm) kand.push([d, x]); }
+  return kand.sort((a, b) => a[0] - b[0]);
+};
+const MARKT_MAX_KM = 15, ANGEBOT_MAX_KM = 25;
+const marktLink = (m) => { const mk = kreise.get(m.kreis); return `${(maerkteProKreis.get(m.kreis) || []).length >= MARKT_SEITE_AB ? marktPfad(mk) : `/wochenmaerkte/${mk.landSlug}/`}#${m.anker}`; };
+const KAT_ZAHL = new Map(); const KAT_LAND_ZAHL = new Map();
+for (const x of eintraege) for (const c of x.kat) { KAT_ZAHL.set(c, (KAT_ZAHL.get(c) || 0) + 1); const s = `${c}|${x.k.land}`; KAT_LAND_ZAHL.set(s, (KAT_LAND_ZAHL.get(s) || 0) + 1); }
+// Seite mit allen Höfen zum Produkt: im Bundesland (ab 5 Einträgen, wie in regionen.mjs), sonst bundesweit
+const angebotSeite = (kat, k) => kat === 'weihnachtsbaeume' ? ['/weihnachtsbaum-vom-hof/', 'Alle Höfe mit Weihnachtsbäumen']
+  : !ANGEBOT_SEITEN.includes(kat) ? null
+  : (KAT_LAND_ZAHL.get(`${kat}|${k.land}`) || 0) >= 5 ? [`/angebot/${kat}/${k.landSlug}/`, `Alle Höfe mit ${ANGEBOT[kat][1]} ${k.landName === 'Saarland' ? 'im' : 'in'} ${k.landName}`]
+  : [`/angebot/${kat}/`, `Alle Höfe mit ${ANGEBOT[kat][1]}`];
+const BAUSTEIN_ZAHL = { markt: 0, marktMitTagen: 0, angebot: 0, saison: 0, saisonSorte: 0, indexierbar: 0, irgendeiner: 0 };
 const TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 const ZAHLUNG_TEXT = { bar: 'Bargeld', girocard: 'Girocard (EC-Karte)', kreditkarte: 'Kreditkarte', kontaktlos: 'kontaktlos (Karte/Handy)', paypal: 'PayPal', ueberweisung: 'Überweisung' };
 for (const e of eintraege) {
@@ -113,6 +141,15 @@ for (const e of eintraege) {
   ].filter(Boolean);
   const imKreis = k.im;
   const artSatz = e.typ === 'hofladen' ? 'ein Hofladen' : e.art === 'Eierautomat' ? 'ein Eierautomat' : e.art === 'Milchtankstelle' ? 'eine Milchtankstelle' : `ein ${e.art}`;
+  // Nächster Wochenmarkt (OSM): Name, Entfernung, Markttage, Link auf die Marktseite
+  const markt = waehleMarkt(umRaster(MARKT_RASTER, e, MARKT_MAX_KM), { maxKm: MARKT_MAX_KM });
+  const marktZeile = markt ? (() => { const [d, m] = markt;
+    return `<div class="ganz"><dt>Wochenmarkt in der Nähe</dt><dd><a href="${marktLink(m)}">${esc(m.titel)}</a>${m.titel.includes(m.ortAnzeige) ? '' : ` in ${esc(m.ortAnzeige)}`}, ${entfernt(d)}${m.tage ? `. Markttage: ${esc(m.tage)}` : ''}.</dd></div>`; })() : '';
+  // Gleiches Angebot in der Nähe: die nächsten Höfe mit demselben Hauptprodukt, ohne die Karten unter „Weitere Hofläden in der Nähe“
+  const haupt = hauptprodukt(e, { artKat: ART_KAT, regeln: KAT_REGELN, haeufigkeit: KAT_ZAHL });
+  const gleiche = haupt ? waehleNachbarn(umRaster(raster2, e, ANGEBOT_MAX_KM).filter(([d, x]) => d > 0.05 && x.kat.includes(haupt)), { meiden: new Set(naehe.map(([, x]) => x)) }) : [];
+  const gleicheHtml = gleiche.length ? (() => { const alle = angebotSeite(haupt, k);
+    return `<section class="block gleiches-angebot"><h2>${esc(ANGEBOT[haupt][0])} in der Umgebung</h2><ul class="am-selben-hof">${gleiche.map(([d, x]) => `<li><a href="${x.pfad}">${typIcon(x.art)}<span>${esc(x.titelSeite)}</span></a><span class="leise">${esc(x.art)} in ${esc(x.ortAnzeige)}, ${km(d)}</span></li>`).join('')}</ul>${alle ? `<p class="leise"><a href="${alle[0]}">${esc(alle[1])}</a></p>` : ''}</section>`; })() : '';
   const naechsterHof = naehe.find(([, x]) => x.typ === 'hofladen');
   const ueber = [
     `${esc(e.titel)} ist ${artSatz} in ${esc(e.ortAnzeige)}${imKreis.endsWith(e.ortAnzeige) ? '' : ` ${esc(imKreis)}`}.`,
@@ -126,15 +163,26 @@ for (const e of eintraege) {
   const merkmale = [
     e.gepflegt?.art === 'uebernahme' && ['Vom Betrieb gepflegt', `Angaben vom Betrieb selbst, Stand ${datumDe(e.gepflegt.stand)}.`],
     e.bio && ['Bio', 'Laut Eintrag verkauft der Hof Bio-Produkte.'],
-    e.verband?.length && [e.verband.length > 1 ? 'Bio-Verbände' : 'Bio-Verband', `${esc(nennung(e.verband))} – so steht es im Eintrag. Das Siegel auf der Ware ist maßgeblich.`],
+    e.verband?.length && [e.verband.length > 1 ? 'Bio-Verbände' : 'Bio-Verband', `${nennung(e.verband)} – so steht es im Eintrag. Das Siegel auf der Ware ist maßgeblich.`],
     rund && ['Rund um die Uhr', e.typ === 'automat' ? 'Der Automat ist jederzeit zugänglich.' : 'Laut Öffnungszeiten jederzeit geöffnet.'],
     !rund && e.sonntag && ['Sonntags geöffnet', `Sonntag: ${(woche[6] || []).map(([a, b]) => `${uhr(a)}–${uhr(b)}`).join(', ')}`],
     e.typ === 'automat' ? ['Automat', `${e.art} mit Selbstbedienung.`] : e.selbstbedienung && ['Selbstbedienung', 'Einkauf in Selbstbedienung, meist mit Kasse des Vertrauens.'],
     e.zahlung && ['Bezahlen', e.zahlung.map((z) => ZAHLUNG_TEXT[z]).join(', ')],
     ausstattung(e).length && ['Vor Ort', ausstattung(e).join(', ')],
-    e.haltestelle && ['Bus & Bahn', `${HALTE_ART[e.haltestelle.art]}: Haltestelle „${esc(e.haltestelle.name)}“, etwa ${e.haltestelle.m < 100 ? 'unter 100' : e.haltestelle.m} m Luftlinie. Fahrplan und Fußweg bitte vorher prüfen.`],
+    e.haltestelle && ['Bus & Bahn', `${HALTE_ART[e.haltestelle.art]}: Haltestelle „${e.haltestelle.name}“, ${e.haltestelle.m < 100 ? 'unter 100' : `etwa ${e.haltestelle.m}`} m Luftlinie. Fahrplan und Fußweg bitte vorher prüfen.`],
   ].filter(Boolean);
   const saisonProdukte = SAISON_SEITEN.filter((sp) => sp.liste.includes(e));
+  // Saison am Hof: Sorten des laufenden Monats zu den Produktgruppen des Hofs (Obst, Gemüse, Kartoffeln), in denen er keine Sorte selbst nennt;
+  // genannte Sorten (saisonProdukte) bekommen ihren Stand im Monat in der eigenen Zeile.
+  // Gilt für den Monat beim Bauen; in einem anderen Monat blendet app.js die Angabe aus (data-saison-monat).
+  const saison = saisonAmHof(e.kat, SAISON_SEITEN, MONAT_JETZT, { eigene: new Set(saisonProdukte) });
+  const sorteLink = (sp) => sp.indexiert ? `<a href="${sp.pfad}">${esc(sp.name)}</a>` : esc(sp.name);
+  const saisonZeile = saison ? `<div class="ganz" data-saison-monat="${MONAT_JETZT}"><dt>Saison im ${MONATSNAMEN[MONAT_JETZT - 1]}</dt><dd>${[saison.frisch.length && `Frisch geerntet: ${saison.frisch.map(sorteLink).join(', ')}.`, saison.lager.length && `Aus dem Lager: ${saison.lager.map(sorteLink).join(', ')}.`].filter(Boolean).join(' ')} <span class="leise">Laut <a href="/saisonkalender/">Saisonkalender</a> für ${esc(nennung(['obst', 'gemuese', 'kartoffeln'].filter((g) => saison.gruppen.includes(g)).map((g) => KATEGORIEN[g])))} – was der Hof davon gerade hat, erfährst du vor Ort.</span></dd></div>` : '';
+  const sorteStand = (sp) => { const st = saisonStatus(sp.frisch, sp.lager, MONAT_JETZT); const m = MONATSNAMEN[MONAT_JETZT - 1];
+    return st ? `<span data-saison-monat="${MONAT_JETZT}"> · im ${m} ${st === 'frisch' ? 'frisch geerntet' : 'aus dem Lager'}</span>` : ''; };
+  BAUSTEIN_ZAHL.markt += markt ? 1 : 0; BAUSTEIN_ZAHL.marktMitTagen += markt?.[1].tage ? 1 : 0; BAUSTEIN_ZAHL.angebot += gleiche.length ? 1 : 0;
+  BAUSTEIN_ZAHL.saison += saison ? 1 : 0; BAUSTEIN_ZAHL.saisonSorte += saisonProdukte.some((sp) => saisonStatus(sp.frisch, sp.lager, MONAT_JETZT)) ? 1 : 0;
+  if (!e.duenn && !e.leer) { BAUSTEIN_ZAHL.indexierbar++; if (markt || gleiche.length || saison) BAUSTEIN_ZAHL.irgendeiner++; }
   // Keine FAQ auf Hofseiten (SEO-Plan B5): Alle Antworten wiederholten nur, was direkt darüber steht (Zeiten, Adresse, Angebot,
   // Höfe in der Nähe) – auf über 10.000 Seiten derselbe Baustein. FAQ gibt es auf Orts-, Kreis- und Themenseiten.
   const umgebungsSeite = naechsteUmgebungsSeite(e);
@@ -224,8 +272,9 @@ for (const e of eintraege) {
     ${e.foto ? `<section class="block"><h2>Foto</h2><figure class="hof-foto"><img src="${esc(e.foto.datei)}" width="${+e.foto.breite || 1200}" height="${+e.foto.hoehe || 900}" alt="${esc(e.titel)} in ${esc(e.ortAnzeige)}" loading="lazy" decoding="async"><figcaption>Foto: ${e.foto.urheber ? `${esc(e.foto.urheber)}, ` : ''}<a href="${esc(e.foto.lizenzUrl)}" rel="nofollow noopener license" target="_blank">${esc(e.foto.lizenz)}</a>, über <a href="${esc(e.foto.quelle)}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> (verkleinert). Das Bild ist in OpenStreetMap mit diesem Eintrag verknüpft.</figcaption></figure></section>` : ''}${e.termine?.length ? `<section class="block termine"><h2>Veranstaltungen</h2><ul class="termin-liste">${e.termine.map((v) => terminHtml(v, false)).join('')}</ul><p class="leise">Angabe des Betriebs · <a href="/veranstaltungen/">Alle Veranstaltungen</a></p></section>` : ''}
     ${e.urlaub?.length ? `<section class="block saison-hinweis urlaub"><h2>Betriebsferien</h2>${e.urlaub.map((u) => `<p><b>${esc(datumDe(u.von))} bis ${esc(datumDe(u.bis))}</b>${u.text ? ` – ${esc(u.text)}` : ''}</p>`).join('')}<p class="leise">Angabe des Betriebs</p></section>` : ''}
     ${e.saisonHinweis ? `<section class="block saison-hinweis"><h2>Aktuell und saisonal</h2><p>${esc(e.saisonHinweis)}</p><p class="leise">${e.vomBetrieb?.saison ? 'Angabe des Betriebs, ' : ''}Stand ${esc(datumDe(e.gepflegt?.stand || HEUTE))}</p></section>` : ''}
-    ${merkmale.length || saisonProdukte.length ? `<section class="block"><h2>Auf einen Blick</h2><dl class="merkmale">${merkmale.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}${saisonProdukte.map((sp) => `<div><dt><a href="${sp.pfad}">${esc(sp.name)}</a></dt><dd>${sp.frisch.length ? `Saison meist ${esc(monatsSpanne(sp.frisch))}` : 'im Angebot'}</dd></div>`).join('')}</dl></section>` : ''}
+    ${merkmale.length || saisonProdukte.length || marktZeile || saisonZeile ? `<section class="block"><h2>Auf einen Blick</h2><dl class="merkmale">${merkmale.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}${saisonProdukte.map((sp) => `<div><dt><a href="${sp.pfad}">${esc(sp.name)}</a></dt><dd>${sp.frisch.length ? `Saison meist ${esc(monatsSpanne(sp.frisch))}` : 'im Angebot'}${sorteStand(sp)}</dd></div>`).join('')}${saisonZeile}${marktZeile}</dl></section>` : ''}
     <section class="block"><h2>Über ${esc(e.titel)}</h2>${e.beschreibung ? (vonHofWebsite(e, 'beschreibung') ? `<blockquote class="selbst"><p>„${esc(e.beschreibung)}“</p><footer class="leise">${lautWebsite(e, 'beschreibung', 'So beschreibt sich der Hof selbst – laut')}.</footer></blockquote>` : `<p>${esc(e.beschreibung)}</p>`) : ''}<p>${ueber}</p>${regionTeaser(k)}</section>
+    ${gleicheHtml}
     ${e.ergaenzt ? `<p class="hinweis">${e.ergaenzt.quellen.map((q) => { const f = q.felder.map((x) => FELD_NAME[x]).join(', '); const link = `<a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">${esc(q.name || kurz(q.quelle).split('/')[0])}</a>`; const st = q.stand ? ` (Stand ${esc(datumDe(q.stand))})` : ''; return istHofWebsite(e, q) ? `${f} laut Website des Hofs, ${link}${st}` : `${f} ergänzt aus ${link}${q.lizenz ? ` (${lizenzLink(q.lizenz)})` : ''}${st}`; }).join('; ')}. Zeiten können sich saisonal ändern – im Zweifel vorher anrufen.</p>` : ''}
     ${tippsHtml(e)}
     ${MIT_KONTO.has(e.sid) ? `<section class="block nachricht" data-nachricht="${esc(e.sid)}"><h2>Nachricht an den Hof</h2>
@@ -268,4 +317,5 @@ ${ortListe(naheOrte(e.lat, e.lon, 6, new Set(o?.eigen ? [o] : [])), `Hofläden i
   }), !e.duenn && !e.leer);
 }
 
-export { BETRIEB_EXPORT, MIT_KONTO, TAGE, TERMINE, ZAHLUNG_TEXT, bearbeiten, nachSid, terminHtml, terminLd, terminZeit, tippsHtml };
+console.log(`Hofseiten-Bausteine: ${JSON.stringify(BAUSTEIN_ZAHL)}`);
+export { BAUSTEIN_ZAHL, BETRIEB_EXPORT, MIT_KONTO, TAGE, TERMINE, ZAHLUNG_TEXT, bearbeiten, nachSid, terminHtml, terminLd, terminZeit, tippsHtml };

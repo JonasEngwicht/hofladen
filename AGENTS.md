@@ -24,6 +24,7 @@ Keine npm-Abhängigkeiten: nur Node-Bordmittel (Node 22). Ausnahme: einige Abruf
 | `scripts/build/grundlagen.mjs` | Ausgabe, Texte aus Daten, Orte und Umkreise, Sitemap-Hilfen, `MIN_SEITE` |
 | `scripts/build/startseite.mjs` … `themen.mjs` | je eine Gruppe von Seitentypen (Start/Typen, Regionen, Höfe, Themen) |
 | `scripts/build/abschluss.mjs` | robots.txt, Sitemaps, Seitenarchiv, Daten für den Worker |
+| `scripts/hofbausteine.mjs` | Bausteine der Hofseiten aus eigenen Daten (nächster Wochenmarkt und „Saison im Monat“ in „Auf einen Blick“, Block „… vom Hof in der Umgebung“ mit den nächsten Höfen gleichen Hauptprodukts); hängen von Nachbarn und Monat ab und stehen **nicht** im Seitenhash |
 | `scripts/*.mjs` | Helfer (`lib`, `pixel`, `pflege`, `quellen`, `bereinigen`, `seitentexte`) und Import-/Pflegeskripte |
 | `src/worker.js` | Worker: Weiterleitungen (https, www, 301/410), Suche, APIs, Formulare, Verwaltung |
 | `src/betrieb.js`, `src/eintraege.js` | Betreiber-Bereich und Mails; Zugriff auf Eintragszeilen (Feldliste dort) |

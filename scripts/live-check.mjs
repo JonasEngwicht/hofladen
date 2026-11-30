@@ -164,6 +164,23 @@ for (const [pfad, status, ziel] of FAELLE) {
     console.log(`${ok ? 'OK  ' : 'FEHL'} Angaben von der Website des Hofs mit Quelle und Stand auf /hof/${e[2]}/`);
   }
   if (!geprueft) { fehler++; console.log('FEHL keine Hofseite mit Selbstbeschreibung von der Website gefunden'); }
+  // Bausteine aus eigenen Daten: Wochenmarkt in der Nähe (Link führt auf die Marktseite) und Höfe mit gleichem Angebot
+  let baustein = null;
+  for (const z of liste.slice(0, 400)) {
+    const lokal = new URL(`../public/hof/${z[2]}/index.html`, import.meta.url);
+    if (!existsSync(lokal)) continue;
+    const h = readFileSync(lokal, 'utf8');
+    if (h.includes('<dt>Wochenmarkt in der Nähe</dt>') && h.includes('class="block gleiches-angebot"')) { baustein = z[2]; break; }
+  }
+  if (baustein) {
+    const text = await (await fetch(`${BASIS}/hof/${baustein}/`)).text();
+    const markt = text.match(/<dt>Wochenmarkt in der Nähe<\/dt><dd><a href="([^"#]+)#([^"]+)">/);
+    const marktSeite = markt ? await (await fetch(BASIS + markt[1])).text() : '';
+    const gleiche = (text.match(/<section class="block gleiches-angebot">[\s\S]*?<\/section>/)?.[0].match(/<li><a href="\/hof\//g) || []).length;
+    const ok = !!markt && marktSeite.includes(`id="${markt[2]}"`) && gleiche >= 1 && gleiche <= 3;
+    if (!ok) fehler++;
+    console.log(`${ok ? 'OK  ' : 'FEHL'} Hofseiten-Bausteine auf /hof/${baustein}/: Wochenmarkt ${markt ? markt[1] + '#' + markt[2] : 'fehlt'}, ${gleiche} Höfe mit gleichem Angebot`);
+  } else { fehler++; console.log('FEHL keine Hofseite mit Wochenmarkt und gleichem Angebot gefunden'); }
 }
 
 if (!process.argv.includes('--ohne-pagespeed')) {

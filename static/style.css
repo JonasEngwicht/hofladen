@@ -478,6 +478,9 @@ html { overflow-x: clip; }
 .merkmale { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .8rem 1.4rem; margin: .6rem 0 0; }
 .merkmale dt { font-weight: 700; color: var(--fichte); }
 .merkmale dd { margin: .15rem 0 0; color: var(--tinte); }
+.merkmale .ganz { grid-column: 1 / -1; }
+.merkmale dd .leise { display: block; margin-top: .15rem; }
+.gleiches-angebot .am-selben-hof { margin-top: .6rem; }
 .aktualitaet { font-size: .88rem; color: var(--grau); margin-top: -.4rem; }
 .betreiber-box { background: #FFF6D6; border-color: #EBD9A0; }
 .betreiber-box .kk-knoepfe { margin-top: .8rem; }
