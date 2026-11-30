@@ -86,7 +86,10 @@ export function textZuOsm(text) {
 // Zweiter Bereich im selben Abschnitt (Café, Automat, Marktstand, Büro …): Zuordnung der Zeiten unsicher
 const ZWEITER_BEREICH = /caf[eé]|restaurant|biergarten|büro|automat|wochenm[aä]rkt|marktstand|imbiss|gastst|bistro|lieferservice|abholzeit|abholung|erreichbar|sprechzeit|bäckerei|metzgerei|tankstelle|werkstatt|besichtigung|führung|stall|hofcaf|selbstbedienung|sb-|beratung|bestell/i;
 const VORBEHALT = /solange|sofern|falls |wenn (?:jemand|wir)|in der regel|meist|vorher (?:kurz )?anrufen|anmeld|klingeln|nach bedarf|voraussichtlich|geplant|ab sofort|vorübergehend|urlaub|betriebsferien/i;
-const REST_TAG = /(?<![a-zäöüß])(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|sonn-|feiertag|werktag|wochentag|täglich)|(?<![A-Za-zäöüß])(?:Mo|Di|Die|Mi|Do|Fr|Sa|So)\.?(?![A-Za-zäöüß])/;
+// ausgeschriebene Tage in jeder Schreibweise („Mittwoch Nachmittag geschlossen“ – bis 1.12.2026 fehlte hier das i-Flag),
+// Abkürzungen nur groß geschrieben
+const REST_TAG_VOLL = /(?<![a-zäöüß])(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|sonn-|feiertag|werktag|wochentag|täglich)/i;
+const REST_TAG = { test: (z) => REST_TAG_VOLL.test(z) || /(?<![A-Za-zäöüß])(?:Mo|Di|Die|Mi|Do|Fr|Sa|So)\.?(?![A-Za-zäöüß])/.test(z) };
 // Strenge Umwandlung für Website-Text: nur wenn der ganze Abschnitt aufgeht. Bleibt neben den erkannten Regeln eine Uhrzeit,
 // ein Wochentag (auch Tippfehler wie „Donnestag: 10–13 Uhr“ fallen so auf) oder ein angefangener Bereich („Die. – Fr.“,
 // „Mo / Mi / Fr“ mit unbekanntem Teil) übrig, ist das Ergebnis unvollständig → { unsicher }. Nennt der Abschnitt einen zweiten
@@ -283,7 +286,7 @@ export function zeitenAusText(text, { nurLaden = false } = {}) {
 // Der Build übernimmt nur Zeiten, die nach der aktuellen Version geprüft sind.
 export const ZEITEN_VERSION = 1;
 // Vorbehalte im Umfeld der Zeiten: Termine, Saison, Ausnahmen, Unverbindliches
-const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag/i;
+const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag|rosenmontag|fasching|karneval|ändern|jahreszeit|nach nachfrage|google[- ]?business|aktuelle öffnungszeiten finden sie|(?:erdbeer|spargel|kirsch|beeren|kürbis|apfel|weihnachts|advents|oster|ernte)zeit|nur (?:während|in der|zur|im|bei)/i;
 // Anderer Betriebsteil oder anderer Ort im Umfeld: Zuordnung der Zeiten unsicher
 const BEREICH_STRENG = /marktschw|schwärmer|gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
 const DATUM_STRENG = /\d{1,2}\.\s?\d{1,2}\.|\d{1,2}\.\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)|(?<!\d)20\d\d(?!\d)/i;
@@ -299,10 +302,15 @@ export function zeitenBloecke(text) {
   const bloecke = [];
   for (const m of t.matchAll(REGEL)) {
     const b = bloecke[bloecke.length - 1];
-    if (b && m.index - b.ende <= 40) b.ende = m.index + m[0].length;
-    else bloecke.push({ anfang: m.index, ende: m.index + m[0].length });
+    if (b && m.index - b.ende <= 40) { b.rest += t.slice(b.ende, m.index) + ' ¦ '; b.ende = m.index + m[0].length; }
+    else bloecke.push({ anfang: m.index, ende: m.index + m[0].length, rest: '' });
   }
-  for (const b of bloecke) b.oh = textZuOsm(t.slice(b.anfang, b.ende));
+  // Zwischen den erkannten Regeln eines Blocks darf kein Tag, keine Tageszeit und keine Uhrzeit übrig bleiben
+  // („Mo – Fr 9–12, 13:30–18 Uhr, Mittwoch Nachmittag geschlossen“); direkt danach auch kein Tag ohne Uhrzeit
+  for (const b of bloecke) {
+    const nach = t.slice(b.ende, b.ende + 50).replace(FEIERTAG_OK, ' ');
+    b.oh = REST_TAG.test(b.rest) || /vormittag|nachmittag|mittags|abends|morgens/i.test(b.rest) || ZEILE_ZEIT.test(b.rest) || REST_TAG_VOLL.test(nach) || /vormittag|nachmittag/i.test(nach) ? null : textZuOsm(t.slice(b.anfang, b.ende));
+  }
   // lose Uhrzeiten außerhalb der Blöcke mit einem Wochentag in der Nähe
   const lose = [];
   for (const m of t.matchAll(new RegExp(ZEILE_ZEIT.source, 'gi'))) {
@@ -336,7 +344,7 @@ export function zeitenPruefen(oh, seiten) {
   for (const s of seiten) {
     const { t, bloecke } = zeitenBloecke(s.text);
     for (const b of bloecke) {
-      if (!passtZu(oh, b)) { gruende.add('mehrere'); continue; }
+      if (!passtZu(oh, b)) gruende.add('mehrere');
       // Wochentag ohne eigene Uhrzeit direkt vor dem Block (Tage und Zeiten in getrennten Spalten: „Montag: Dienstag: … Sonntag:
       // 8–19 Uhr 8–19 Uhr …“) – die Zuordnung der Zeiten zu den Tagen ist unklar
       if (!b.lose && TAG_STRENG.test(t.slice(Math.max(0, b.anfang - 40), b.anfang))) gruende.add('mehrere');
@@ -346,6 +354,8 @@ export function zeitenPruefen(oh, seiten) {
       if (/feiertag/i.test(ohneFeiertag)) gruende.add('vorbehalt');
       if (DATUM_STRENG.test(umfeld.replace(/(?:©|copyright)\s*(?:\d{4}\s*-\s*)?20\d\d/gi, ' '))) gruende.add('datum');
       if (BEREICH_STRENG.test(umfeld)) gruende.add('bereich');
+      // Vorlagen von Website-Baukästen („[Bitte Öffnungszeiten ergänzen, z. B. Mo-Fr 8:00-17:00 Uhr.]“)
+      if (/z\.\s?b\.|zum beispiel|beispiel|ergänzen|platzhalter|lorem|\[[^\]]{0,80}$/i.test(t.slice(Math.max(0, b.anfang - 60), b.ende + 20))) gruende.add('vorlage');
     }
   }
   return [...gruende];

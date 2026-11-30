@@ -196,16 +196,12 @@
    "telefon": "https://hofladen-feldmann.de/",
    "email": "https://hofladen-feldmann.de/",
    "beschreibung": "https://hofladen-feldmann.de/",
-   "angebot": "https://hofladen-feldmann.de/",
-   "oeffnungszeiten": "https://hofladen-feldmann.de/"
+   "angebot": "https://hofladen-feldmann.de/"
   },
   "quelle": "https://hofladen-feldmann.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Tu 09:00-12:00,15:00-18:00; Th-Fr 09:00-12:00,15:00-18:00; Sa 09:00-12:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "foursquare/167f561545e940e622eea023": {
   "telefon": "+497957438",
@@ -3730,16 +3726,12 @@
    "kartoffeln"
   ],
   "quellen": {
-   "angebot": "https://www.hof-averbeck.de/",
-   "oeffnungszeiten": "https://www.hof-averbeck.de/hofladen"
+   "angebot": "https://www.hof-averbeck.de/"
   },
   "quelle": "https://www.hof-averbeck.de/hofladen",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Sa 08:00-18:00; Su 09:00-12:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "kommunal/dzt-p_100051102": {
   "geprueft": "2026-11-30",
@@ -31637,16 +31629,11 @@
   "zv": 1
  },
  "node/4881382396": {
-  "quellen": {
-   "oeffnungszeiten": "https://www.obst-aus-kriftel.de/"
-  },
+  "quellen": {},
   "quelle": "https://www.obst-aus-kriftel.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Fr 08:00-18:30; Sa 08:00-13:00; Su 09:00-12:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/4882018564": {
   "geprueft": "2026-11-30",
@@ -37290,16 +37277,12 @@
   "quellen": {
    "telefon": "https://www.crynenhof.de/",
    "email": "https://www.crynenhof.de/",
-   "angebot": "https://www.crynenhof.de/",
-   "oeffnungszeiten": "https://www.crynenhof.de/"
+   "angebot": "https://www.crynenhof.de/"
   },
   "quelle": "https://www.crynenhof.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Tu-Fr 09:00-18:00; Sa 09:00-16:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/6357759980": {
   "telefon": "08851-492",
@@ -37771,16 +37754,12 @@
   ],
   "quellen": {
    "email": "http://kitznhof.de/impressum/",
-   "angebot": "http://kitznhof.de/",
-   "oeffnungszeiten": "http://kitznhof.de/"
+   "angebot": "http://kitznhof.de/"
   },
   "quelle": "http://kitznhof.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Su 07:00-20:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/6433882295": {
   "email": "info@derquittenladen.de",
@@ -40930,16 +40909,12 @@
   "email": "info@magdalenenhof.info",
   "quellen": {
    "telefon": "http://magdalenenhof.info/",
-   "email": "http://magdalenenhof.info/",
-   "oeffnungszeiten": "http://magdalenenhof.info/"
+   "email": "http://magdalenenhof.info/"
   },
   "quelle": "http://magdalenenhof.info/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Fr 09:00-12:00,13:30-18:00; Sa 09:00-13:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/7333076786": {
   "geprueft": "2026-11-30",
@@ -45719,16 +45694,12 @@
    "gemuese"
   ],
   "quellen": {
-   "angebot": "https://www.biolandhof-agena.de/regional-kaufen/hofladen/",
-   "oeffnungszeiten": "https://www.biolandhof-agena.de/regional-kaufen/hofladen/"
+   "angebot": "https://www.biolandhof-agena.de/regional-kaufen/hofladen/"
   },
   "quelle": "https://www.biolandhof-agena.de/regional-kaufen/hofladen/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "We-Th 08:00-17:00; Fr 08:00-13:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/8511370888": {
   "geprueft": "2026-11-30",
@@ -50326,16 +50297,12 @@
    "marmelade"
   ],
   "quellen": {
-   "angebot": "https://www.omas-spezialitaeten.de/",
-   "oeffnungszeiten": "https://www.omas-spezialitaeten.de/kontakt/"
+   "angebot": "https://www.omas-spezialitaeten.de/"
   },
   "quelle": "https://www.omas-spezialitaeten.de/kontakt/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Sa 09:30-19:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/9430311610": {
   "geprueft": "2026-11-30",
@@ -52248,16 +52215,12 @@
    "telefon": "https://www.kornblume-kirberg.de/",
    "email": "https://www.kornblume-kirberg.de/",
    "beschreibung": "https://www.kornblume-kirberg.de/",
-   "angebot": "https://www.kornblume-kirberg.de/",
-   "oeffnungszeiten": "https://www.kornblume-kirberg.de/kontakt.html"
+   "angebot": "https://www.kornblume-kirberg.de/"
   },
   "quelle": "https://www.kornblume-kirberg.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo 09:00-12:00; Tu 09:00-18:00; We-Th 09:00-12:00,15:00-18:00; Fr 09:00-18:00; Sa 09:00-12:30",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/9915249995": {
   "geprueft": "2026-11-30",
@@ -61196,16 +61159,12 @@
   "quellen": {
    "email": "https://margarethes-hofladen.de/",
    "beschreibung": "https://margarethes-hofladen.de/",
-   "angebot": "https://margarethes-hofladen.de/produkte/",
-   "oeffnungszeiten": "https://margarethes-hofladen.de/"
+   "angebot": "https://margarethes-hofladen.de/produkte/"
   },
   "quelle": "https://margarethes-hofladen.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Tu-Fr 10:00-13:00,15:00-17:00; Sa 10:00-13:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "overture/b2abb307-b76f-4161-a24a-e8954c6a69fe": {
   "email": "info@biohof-nagel.de",
@@ -62330,16 +62289,12 @@
    "brot"
   ],
   "quellen": {
-   "angebot": "https://www.boehmer-hof.de/unsere-produkte/",
-   "oeffnungszeiten": "https://www.boehmer-hof.de/hofladen/"
+   "angebot": "https://www.boehmer-hof.de/unsere-produkte/"
   },
   "quelle": "https://www.boehmer-hof.de/hofladen/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "We 14:00-17:00; Fr 13:00-17:00; Sa 08:00-12:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "overture/c82a9a80-1569-468c-8d21-19abf5376975": {
   "email": "sodirekt@schneiders-obsthof.de",
@@ -64865,16 +64820,12 @@
   ],
   "quellen": {
    "email": "https://hofladen-leithmann.de/kontakt/",
-   "angebot": "https://hofladen-leithmann.de/",
-   "oeffnungszeiten": "https://hofladen-leithmann.de/"
+   "angebot": "https://hofladen-leithmann.de/"
   },
   "quelle": "https://hofladen-leithmann.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Th 09:00-14:00; Fr 09:00-18:00; Sa 09:00-14:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "overture/f7b6717c-ec71-489a-ad9c-fb9b742ebb22": {
   "beschreibung": "Geht zurück auf den ökologischen und transparenten Ursprung des Handwerks. Wir erzeugen im Einklang von Mensch und Natur, Respekt vor Tier und Pflanz…",
@@ -71345,16 +71296,12 @@
  "way/342388614": {
   "email": "akoeber@gmx.de",
   "quellen": {
-   "email": "http://www.koebermuehle.de/",
-   "oeffnungszeiten": "http://www.koebermuehle.de/"
+   "email": "http://www.koebermuehle.de/"
   },
   "quelle": "http://www.koebermuehle.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Tu 09:00-12:30; Th-Fr 09:00-12:30,15:00-18:00; Sa 09:00-13:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "way/344485529": {
   "geprueft": "2026-11-30",
@@ -73536,16 +73483,12 @@
  "way/588219634": {
   "email": "info@lindermuehle.de",
   "quellen": {
-   "email": "https://lindermuehle.de/impressum",
-   "oeffnungszeiten": "https://lindermuehle.de/anfahrt-kontakt"
+   "email": "https://lindermuehle.de/impressum"
   },
   "quelle": "https://lindermuehle.de/anfahrt-kontakt",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Fr 08:00-17:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "way/58885699": {
   "angebot": [

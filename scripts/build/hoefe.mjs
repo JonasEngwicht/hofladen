@@ -220,7 +220,7 @@ for (const e of eintraege) {
     <section class="kontaktkarte" aria-labelledby="kk-titel">
       <h2 id="kk-titel">Kontakt &amp; Zeiten</h2>
       <h3 class="kk-unter">Öffnungszeiten${amSelbenHof.length ? ` ${e.typ === 'hofladen' ? 'Hofladen' : esc(e.art)}` : ''}</h3>
-      ${ohTabelle}${(e.oeffnungszeiten || e.oeffnungszeiten_text) && vonHofWebsite(e, 'oeffnungszeiten') ? `<p class="leise angabe-quelle">${lautWebsite(e, 'oeffnungszeiten')} – die Zeiten stammen von der Website des Hofs und können sich ändern, im Zweifel vorher anrufen.</p>` : ''}
+      ${ohTabelle}${(e.oeffnungszeiten || e.oeffnungszeiten_text) && vonHofWebsite(e, 'oeffnungszeiten') ? `<p class="leise angabe-quelle">${lautWebsite(e, 'oeffnungszeiten')}. Diese Zeiten können sich ändern – im Zweifel vorher anrufen.</p>` : ''}
       ${e.typ === 'hofladen' && istRund(woche) && amSelbenHof.some(([, x]) => x.typ === 'automat') ? `<p class="leise zeiten-hinweis">Laut OpenStreetMap ist der Hofladen rund um die Uhr geöffnet. Am selben Hof steht ein Automat – vermutlich gelten diese Zeiten für den Automaten. Kennst du die Ladenzeiten? <a href="${bearbeiten(e, 'ergaenzen')}&amp;fokus=zeiten">Bitte ergänzen</a>.</p>` : ''}
       ${amSelbenHof.length ? `<h3 class="kk-unter">${e.typ === 'automat' && amSelbenHof.every(([, x]) => x.typ === 'automat') ? 'Am selben Standort' : 'Am selben Hof'}</h3><ul class="am-selben-hof">${amSelbenHof.map(([, x]) => `<li><a href="${x.pfad}">${typIcon(x.art)}<span>${esc(x.titelSeite)}</span></a><span class="leise">${esc(x.typ === 'hofladen' ? 'Hofladen' : x.art)}: ${esc(zeitenKurz(x))}</span></li>`).join('')}</ul>` : ''}
       <p class="kk-knoepfe">
