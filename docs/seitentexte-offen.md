@@ -83,71 +83,45 @@ Neu erzeugen: `SEITENTEXTE_OFFEN=1 node scripts/build.mjs` (danach `git checkout
 | [Regiomaten im Landkreis Karlsruhe](https://hofladenliste.de/baden-wuerttemberg/landkreis-karlsruhe/regiomaten/) | Regiomaten | 21 | `/baden-wuerttemberg/landkreis-karlsruhe/regiomaten/` |
 | [Regiomaten im Landkreis Ravensburg](https://hofladenliste.de/baden-wuerttemberg/ravensburg/regiomaten/) | Regiomaten | 21 | `/baden-wuerttemberg/ravensburg/regiomaten/` |
 | [Regiomaten im Rems-Murr-Kreis](https://hofladenliste.de/baden-wuerttemberg/rems-murr-kreis/regiomaten/) | Regiomaten | 21 | `/baden-wuerttemberg/rems-murr-kreis/regiomaten/` |
-| [Hofläden im Landkreis Dillingen an der Donau](https://hofladenliste.de/bayern/dillingen-an-der-donau/) | Kreis | 21 | `/bayern/dillingen-an-der-donau/` |
 | [Hofladen-Automaten im Landkreis Forchheim](https://hofladenliste.de/bayern/forchheim/hofladen-automaten/) | Hofladen-Automaten | 21 | `/bayern/forchheim/hofladen-automaten/` |
-| [Hofläden im Landkreis Bayreuth](https://hofladenliste.de/bayern/landkreis-bayreuth/) | Kreis | 21 | `/bayern/landkreis-bayreuth/` |
 | [Hofladen-Automaten im Landkreis Lindau](https://hofladenliste.de/bayern/lindau/hofladen-automaten/) | Hofladen-Automaten | 21 | `/bayern/lindau/hofladen-automaten/` |
-| [Hofläden im Landkreis Mühldorf am Inn](https://hofladenliste.de/bayern/muehldorf-am-inn/) | Kreis | 21 | `/bayern/muehldorf-am-inn/` |
 | [Hofladen-Automaten im Landkreis Neu-Ulm](https://hofladenliste.de/bayern/neu-ulm/hofladen-automaten/) | Hofladen-Automaten | 21 | `/bayern/neu-ulm/hofladen-automaten/` |
 | [Hofladen-Automaten im Landkreis Marburg-Biedenkopf](https://hofladenliste.de/hessen/marburg-biedenkopf/hofladen-automaten/) | Hofladen-Automaten | 21 | `/hessen/marburg-biedenkopf/hofladen-automaten/` |
-| [Hofläden im Landkreis Grafschaft Bentheim](https://hofladenliste.de/niedersachsen/grafschaft-bentheim/) | Kreis | 21 | `/niedersachsen/grafschaft-bentheim/` |
-| [Hofläden im Kreis Höxter](https://hofladenliste.de/nordrhein-westfalen/hoexter/) | Kreis | 21 | `/nordrhein-westfalen/hoexter/` |
-| [Hofläden im Landkreis Bernkastel-Wittlich](https://hofladenliste.de/rheinland-pfalz/bernkastel-wittlich/) | Kreis | 21 | `/rheinland-pfalz/bernkastel-wittlich/` |
-| [Hofläden im Landkreis Jerichower Land](https://hofladenliste.de/sachsen-anhalt/jerichower-land/) | Kreis | 21 | `/sachsen-anhalt/jerichower-land/` |
-| [Hofläden im Landkreis Weimarer Land](https://hofladenliste.de/thueringen/weimarer-land/) | Kreis | 21 | `/thueringen/weimarer-land/` |
 | [Hofladen-Automaten im Landkreis Biberach](https://hofladenliste.de/baden-wuerttemberg/biberach/hofladen-automaten/) | Hofladen-Automaten | 20 | `/baden-wuerttemberg/biberach/hofladen-automaten/` |
 | [Hofladen-Automaten im Schwarzwald-Baar-Kreis](https://hofladenliste.de/baden-wuerttemberg/schwarzwald-baar-kreis/hofladen-automaten/) | Hofladen-Automaten | 20 | `/baden-wuerttemberg/schwarzwald-baar-kreis/hofladen-automaten/` |
 | [Hofladen-Automaten im Landkreis Deggendorf](https://hofladenliste.de/bayern/deggendorf/hofladen-automaten/) | Hofladen-Automaten | 20 | `/bayern/deggendorf/hofladen-automaten/` |
 | [Hofladen-Automaten im Landkreis Miltenberg](https://hofladenliste.de/bayern/miltenberg/hofladen-automaten/) | Hofladen-Automaten | 20 | `/bayern/miltenberg/hofladen-automaten/` |
 | [Regiomaten im Landkreis Ostallgäu](https://hofladenliste.de/bayern/ostallgaeu/regiomaten/) | Regiomaten | 20 | `/bayern/ostallgaeu/regiomaten/` |
 | [Hofladen-Automaten im Landkreis Weilheim-Schongau](https://hofladenliste.de/bayern/weilheim-schongau/hofladen-automaten/) | Hofladen-Automaten | 20 | `/bayern/weilheim-schongau/hofladen-automaten/` |
-| [Hofläden im Landkreis Ostprignitz-Ruppin](https://hofladenliste.de/brandenburg/ostprignitz-ruppin/) | Kreis | 20 | `/brandenburg/ostprignitz-ruppin/` |
-| [Hofläden im Landkreis Limburg-Weilburg](https://hofladenliste.de/hessen/limburg-weilburg/) | Kreis | 20 | `/hessen/limburg-weilburg/` |
-| [Hofläden im Landkreis Hameln-Pyrmont](https://hofladenliste.de/niedersachsen/hameln-pyrmont/) | Kreis | 20 | `/niedersachsen/hameln-pyrmont/` |
-| [Hofläden im Landkreis Helmstedt](https://hofladenliste.de/niedersachsen/helmstedt/) | Kreis | 20 | `/niedersachsen/helmstedt/` |
 | [Hofladen-Automaten im Kreis Borken](https://hofladenliste.de/nordrhein-westfalen/borken/hofladen-automaten/) | Hofladen-Automaten | 20 | `/nordrhein-westfalen/borken/hofladen-automaten/` |
 | [Regiomaten im Kreis Heinsberg](https://hofladenliste.de/nordrhein-westfalen/heinsberg/regiomaten/) | Regiomaten | 20 | `/nordrhein-westfalen/heinsberg/regiomaten/` |
 | [Hofladen-Automaten im Rhein-Sieg-Kreis](https://hofladenliste.de/nordrhein-westfalen/rhein-sieg-kreis/hofladen-automaten/) | Hofladen-Automaten | 20 | `/nordrhein-westfalen/rhein-sieg-kreis/hofladen-automaten/` |
-| [Hofläden im Landkreis Freudenstadt](https://hofladenliste.de/baden-wuerttemberg/freudenstadt/) | Kreis | 19 | `/baden-wuerttemberg/freudenstadt/` |
 | [Hofladen-Automaten im Landkreis Konstanz](https://hofladenliste.de/baden-wuerttemberg/konstanz/hofladen-automaten/) | Hofladen-Automaten | 19 | `/baden-wuerttemberg/konstanz/hofladen-automaten/` |
 | [Bio-Hofläden im Landkreis Sigmaringen](https://hofladenliste.de/baden-wuerttemberg/sigmaringen/bio-hofladen/) | Bio-Hofläden | 19 | `/baden-wuerttemberg/sigmaringen/bio-hofladen/` |
 | [Regiomaten in Stuttgart](https://hofladenliste.de/baden-wuerttemberg/stuttgart/regiomaten/) | Regiomaten | 19 | `/baden-wuerttemberg/stuttgart/regiomaten/` |
-| [Hofläden im Landkreis Tuttlingen](https://hofladenliste.de/baden-wuerttemberg/tuttlingen/) | Kreis | 19 | `/baden-wuerttemberg/tuttlingen/` |
 | [Hofladen-Automaten im Landkreis Waldshut](https://hofladenliste.de/baden-wuerttemberg/waldshut/hofladen-automaten/) | Hofladen-Automaten | 19 | `/baden-wuerttemberg/waldshut/hofladen-automaten/` |
 | [Regiomaten im Landkreis Aichach-Friedberg](https://hofladenliste.de/bayern/aichach-friedberg/regiomaten/) | Regiomaten | 19 | `/bayern/aichach-friedberg/regiomaten/` |
-| [Hofläden im Landkreis Amberg-Sulzbach](https://hofladenliste.de/bayern/amberg-sulzbach/) | Kreis | 19 | `/bayern/amberg-sulzbach/` |
 | [Hofladen-Automaten im Landkreis Erlangen-Höchstadt](https://hofladenliste.de/bayern/erlangen-hoechstadt/hofladen-automaten/) | Hofladen-Automaten | 19 | `/bayern/erlangen-hoechstadt/hofladen-automaten/` |
 | [Hofladen-Automaten im Landkreis Landshut](https://hofladenliste.de/bayern/landkreis-landshut/hofladen-automaten/) | Hofladen-Automaten | 19 | `/bayern/landkreis-landshut/hofladen-automaten/` |
-| [Hofläden im Landkreis Neustadt an der Waldnaab](https://hofladenliste.de/bayern/neustadt-an-der-waldnaab/) | Kreis | 19 | `/bayern/neustadt-an-der-waldnaab/` |
 | [Regiomaten im Landkreis Kassel](https://hofladenliste.de/hessen/landkreis-kassel/regiomaten/) | Regiomaten | 19 | `/hessen/landkreis-kassel/regiomaten/` |
 | [Hofladen-Automaten im Landkreis Rostock](https://hofladenliste.de/mecklenburg-vorpommern/landkreis-rostock/hofladen-automaten/) | Hofladen-Automaten | 19 | `/mecklenburg-vorpommern/landkreis-rostock/hofladen-automaten/` |
 | [Hofladen-Automaten im Landkreis Mecklenburgische Seenplatte](https://hofladenliste.de/mecklenburg-vorpommern/mecklenburgische-seenplatte/hofladen-automaten/) | Hofladen-Automaten | 19 | `/mecklenburg-vorpommern/mecklenburgische-seenplatte/hofladen-automaten/` |
-| [Hofläden im Landkreis Goslar](https://hofladenliste.de/niedersachsen/goslar/) | Kreis | 19 | `/niedersachsen/goslar/` |
 | [Hofladen-Automaten im Kreis Gütersloh](https://hofladenliste.de/nordrhein-westfalen/guetersloh/hofladen-automaten/) | Hofladen-Automaten | 19 | `/nordrhein-westfalen/guetersloh/hofladen-automaten/` |
 | [Hofladen-Automaten im Rheinisch-Bergischer Kreis](https://hofladenliste.de/nordrhein-westfalen/rheinisch-bergischer-kreis/hofladen-automaten/) | Hofladen-Automaten | 19 | `/nordrhein-westfalen/rheinisch-bergischer-kreis/hofladen-automaten/` |
-| [Hofläden im Landkreis Cochem-Zell](https://hofladenliste.de/rheinland-pfalz/cochem-zell/) | Kreis | 19 | `/rheinland-pfalz/cochem-zell/` |
-| [Hofläden im Landkreis Neuwied](https://hofladenliste.de/rheinland-pfalz/neuwied/) | Kreis | 19 | `/rheinland-pfalz/neuwied/` |
-| [Hofläden im Westerwaldkreis](https://hofladenliste.de/rheinland-pfalz/westerwaldkreis/) | Kreis | 19 | `/rheinland-pfalz/westerwaldkreis/` |
 | [Imkereien im Erzgebirgskreis](https://hofladenliste.de/sachsen/erzgebirgskreis/imker/) | Imkereien | 19 | `/sachsen/erzgebirgskreis/imker/` |
 | [Bio-Hofläden im Kreis Schleswig-Flensburg](https://hofladenliste.de/schleswig-holstein/schleswig-flensburg/bio-hofladen/) | Bio-Hofläden | 19 | `/schleswig-holstein/schleswig-flensburg/bio-hofladen/` |
 | [Hofladen-Automaten im Kreis Segeberg](https://hofladenliste.de/schleswig-holstein/segeberg/hofladen-automaten/) | Hofladen-Automaten | 19 | `/schleswig-holstein/segeberg/hofladen-automaten/` |
-| [Hofläden im Landkreis Eichsfeld](https://hofladenliste.de/thueringen/eichsfeld/) | Kreis | 19 | `/thueringen/eichsfeld/` |
 | [Bio-Hofläden im Landkreis Böblingen](https://hofladenliste.de/baden-wuerttemberg/boeblingen/bio-hofladen/) | Bio-Hofläden | 18 | `/baden-wuerttemberg/boeblingen/bio-hofladen/` |
-| [Hofläden im Landkreis Cham](https://hofladenliste.de/bayern/cham/) | Kreis | 18 | `/bayern/cham/` |
 | [Imkereien im Landkreis Deggendorf](https://hofladenliste.de/bayern/deggendorf/imker/) | Imkereien | 18 | `/bayern/deggendorf/imker/` |
 | [Regiomaten im Landkreis Forchheim](https://hofladenliste.de/bayern/forchheim/regiomaten/) | Regiomaten | 18 | `/bayern/forchheim/regiomaten/` |
-| [Hofläden im Landkreis Bamberg](https://hofladenliste.de/bayern/landkreis-bamberg/) | Kreis | 18 | `/bayern/landkreis-bamberg/` |
 | [Regiomaten im Landkreis Miltenberg](https://hofladenliste.de/bayern/miltenberg/regiomaten/) | Regiomaten | 18 | `/bayern/miltenberg/regiomaten/` |
 | [Hofladen-Automaten in Hamburg](https://hofladenliste.de/hamburg/hamburg/hofladen-automaten/) | Hofladen-Automaten | 18 | `/hamburg/hamburg/hofladen-automaten/` |
 | [Hofladen-Automaten im Landkreis Bergstraße](https://hofladenliste.de/hessen/bergstrasse/hofladen-automaten/) | Hofladen-Automaten | 18 | `/hessen/bergstrasse/hofladen-automaten/` |
 | [Regiomaten im Wetteraukreis](https://hofladenliste.de/hessen/wetteraukreis/regiomaten/) | Regiomaten | 18 | `/hessen/wetteraukreis/regiomaten/` |
 | [Regiomaten im Heidekreis](https://hofladenliste.de/niedersachsen/heidekreis/regiomaten/) | Regiomaten | 18 | `/niedersachsen/heidekreis/regiomaten/` |
-| [Hofläden im Landkreis Wesermarsch](https://hofladenliste.de/niedersachsen/wesermarsch/) | Kreis | 18 | `/niedersachsen/wesermarsch/` |
 | [Hofladen-Automaten im Hochsauerlandkreis](https://hofladenliste.de/nordrhein-westfalen/hochsauerlandkreis/hofladen-automaten/) | Hofladen-Automaten | 18 | `/nordrhein-westfalen/hochsauerlandkreis/hofladen-automaten/` |
 | [Hofladen-Automaten im Kreis Kleve](https://hofladenliste.de/nordrhein-westfalen/kleve/hofladen-automaten/) | Hofladen-Automaten | 18 | `/nordrhein-westfalen/kleve/hofladen-automaten/` |
 | [Regiomaten im Kreis Steinfurt](https://hofladenliste.de/nordrhein-westfalen/steinfurt/regiomaten/) | Regiomaten | 18 | `/nordrhein-westfalen/steinfurt/regiomaten/` |
-| [Hofläden im Landkreis Bad Kreuznach](https://hofladenliste.de/rheinland-pfalz/bad-kreuznach/) | Kreis | 18 | `/rheinland-pfalz/bad-kreuznach/` |
-| [Hofläden im Landkreis Harz](https://hofladenliste.de/sachsen-anhalt/harz/) | Kreis | 18 | `/sachsen-anhalt/harz/` |
 | [Hofladen-Automaten im Landkreis Sächsische Schweiz](https://hofladenliste.de/sachsen/saechsische-schweiz/hofladen-automaten/) | Hofladen-Automaten | 18 | `/sachsen/saechsische-schweiz/hofladen-automaten/` |
 | [Hofladen-Automaten im Kreis Ostholstein](https://hofladenliste.de/schleswig-holstein/ostholstein/hofladen-automaten/) | Hofladen-Automaten | 18 | `/schleswig-holstein/ostholstein/hofladen-automaten/` |
 | [Hofladen-Automaten im Kreis Rendsburg-Eckernförde](https://hofladenliste.de/schleswig-holstein/rendsburg-eckernfoerde/hofladen-automaten/) | Hofladen-Automaten | 18 | `/schleswig-holstein/rendsburg-eckernfoerde/hofladen-automaten/` |
@@ -155,3 +129,29 @@ Neu erzeugen: `SEITENTEXTE_OFFEN=1 node scripts/build.mjs` (danach `git checkout
 | [Hofladen-Automaten im Landkreis Calw](https://hofladenliste.de/baden-wuerttemberg/calw/hofladen-automaten/) | Hofladen-Automaten | 17 | `/baden-wuerttemberg/calw/hofladen-automaten/` |
 | [Regiomaten im Enzkreis](https://hofladenliste.de/baden-wuerttemberg/enzkreis/regiomaten/) | Regiomaten | 17 | `/baden-wuerttemberg/enzkreis/regiomaten/` |
 | [Hofladen-Automaten im Landkreis Dachau](https://hofladenliste.de/bayern/dachau/hofladen-automaten/) | Hofladen-Automaten | 17 | `/bayern/dachau/hofladen-automaten/` |
+| [Regiomaten im Landkreis Deggendorf](https://hofladenliste.de/bayern/deggendorf/regiomaten/) | Regiomaten | 17 | `/bayern/deggendorf/regiomaten/` |
+| [Hofladen-Automaten im Landkreis Garmisch-Partenkirchen](https://hofladenliste.de/bayern/garmisch-partenkirchen/hofladen-automaten/) | Hofladen-Automaten | 17 | `/bayern/garmisch-partenkirchen/hofladen-automaten/` |
+| [Imkereien im Landkreis Havelland](https://hofladenliste.de/brandenburg/havelland/imker/) | Imkereien | 17 | `/brandenburg/havelland/imker/` |
+| [Bio-Hofläden im Landkreis Osnabrück](https://hofladenliste.de/niedersachsen/landkreis-osnabrueck/bio-hofladen/) | Bio-Hofläden | 17 | `/niedersachsen/landkreis-osnabrueck/bio-hofladen/` |
+| [Regiomaten im Landkreis Rotenburg (Wümme)](https://hofladenliste.de/niedersachsen/rotenburg-wuemme/regiomaten/) | Regiomaten | 17 | `/niedersachsen/rotenburg-wuemme/regiomaten/` |
+| [Hofladen-Automaten im Kreis Recklinghausen](https://hofladenliste.de/nordrhein-westfalen/recklinghausen/hofladen-automaten/) | Hofladen-Automaten | 17 | `/nordrhein-westfalen/recklinghausen/hofladen-automaten/` |
+| [Hofladen-Automaten im Landkreis Trier-Saarburg](https://hofladenliste.de/rheinland-pfalz/trier-saarburg/hofladen-automaten/) | Hofladen-Automaten | 17 | `/rheinland-pfalz/trier-saarburg/hofladen-automaten/` |
+| [Imkereien im Landkreis Sächsische Schweiz](https://hofladenliste.de/sachsen/saechsische-schweiz/imker/) | Imkereien | 17 | `/sachsen/saechsische-schweiz/imker/` |
+| [Hofladen-Automaten im Kreis Nordfriesland](https://hofladenliste.de/schleswig-holstein/nordfriesland/hofladen-automaten/) | Hofladen-Automaten | 17 | `/schleswig-holstein/nordfriesland/hofladen-automaten/` |
+| [Regiomaten im Landkreis Biberach](https://hofladenliste.de/baden-wuerttemberg/biberach/regiomaten/) | Regiomaten | 16 | `/baden-wuerttemberg/biberach/regiomaten/` |
+| [Regiomaten im Landkreis Emmendingen](https://hofladenliste.de/baden-wuerttemberg/emmendingen/regiomaten/) | Regiomaten | 16 | `/baden-wuerttemberg/emmendingen/regiomaten/` |
+| [Hofladen-Automaten im Neckar-Odenwald-Kreis](https://hofladenliste.de/baden-wuerttemberg/neckar-odenwald-kreis/hofladen-automaten/) | Hofladen-Automaten | 16 | `/baden-wuerttemberg/neckar-odenwald-kreis/hofladen-automaten/` |
+| [Regiomaten im Landkreis Schwäbisch Hall](https://hofladenliste.de/baden-wuerttemberg/schwaebisch-hall/regiomaten/) | Regiomaten | 16 | `/baden-wuerttemberg/schwaebisch-hall/regiomaten/` |
+| [Regiomaten im Landkreis Ebersberg](https://hofladenliste.de/bayern/ebersberg/regiomaten/) | Regiomaten | 16 | `/bayern/ebersberg/regiomaten/` |
+| [Bio-Hofläden im Landkreis Freising](https://hofladenliste.de/bayern/freising/bio-hofladen/) | Bio-Hofläden | 16 | `/bayern/freising/bio-hofladen/` |
+| [Hofladen-Automaten im Landkreis Fürstenfeldbruck](https://hofladenliste.de/bayern/fuerstenfeldbruck/hofladen-automaten/) | Hofladen-Automaten | 16 | `/bayern/fuerstenfeldbruck/hofladen-automaten/` |
+| [Regiomaten im Landkreis Rosenheim](https://hofladenliste.de/bayern/landkreis-rosenheim/regiomaten/) | Regiomaten | 16 | `/bayern/landkreis-rosenheim/regiomaten/` |
+| [Regiomaten im Landkreis Lindau](https://hofladenliste.de/bayern/lindau/regiomaten/) | Regiomaten | 16 | `/bayern/lindau/regiomaten/` |
+| [Hofladen-Automaten im Landkreis Roth](https://hofladenliste.de/bayern/roth/hofladen-automaten/) | Hofladen-Automaten | 16 | `/bayern/roth/hofladen-automaten/` |
+| [Imkereien in Berlin](https://hofladenliste.de/berlin/berlin/imker/) | Imkereien | 16 | `/berlin/berlin/imker/` |
+| [Regiomaten in Hamburg](https://hofladenliste.de/hamburg/hamburg/regiomaten/) | Regiomaten | 16 | `/hamburg/hamburg/regiomaten/` |
+| [Hofladen-Automaten im Schwalm-Eder-Kreis](https://hofladenliste.de/hessen/schwalm-eder-kreis/hofladen-automaten/) | Hofladen-Automaten | 16 | `/hessen/schwalm-eder-kreis/hofladen-automaten/` |
+| [Hofladen-Automaten im Landkreis Ammerland](https://hofladenliste.de/niedersachsen/ammerland/hofladen-automaten/) | Hofladen-Automaten | 16 | `/niedersachsen/ammerland/hofladen-automaten/` |
+| [Regiomaten im Landkreis Emsland](https://hofladenliste.de/niedersachsen/emsland/regiomaten/) | Regiomaten | 16 | `/niedersachsen/emsland/regiomaten/` |
+| [Hofladen-Automaten im Landkreis Göttingen](https://hofladenliste.de/niedersachsen/goettingen/hofladen-automaten/) | Hofladen-Automaten | 16 | `/niedersachsen/goettingen/hofladen-automaten/` |
+| [Hofladen-Automaten im Landkreis Osnabrück](https://hofladenliste.de/niedersachsen/landkreis-osnabrueck/hofladen-automaten/) | Hofladen-Automaten | 16 | `/niedersachsen/landkreis-osnabrueck/hofladen-automaten/` |
