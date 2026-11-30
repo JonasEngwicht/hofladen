@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { QUELLEN } from '../quellen.mjs';
 import { esc } from '../../static/helfer.js';
 import { titelBreite, TITEL_MAX } from '../pixel.mjs';
-import { TIPP_MERKMALE } from '../../src/betrieb.js';
+import { tippsHtml as tippsBereich, tippsKern } from '../tipps.mjs';
 import { zeilen, uebersetze, parse } from '../../static/oh.js';
 import { KATEGORIEN, ICON, typIcon, karteHtml, statusHtml, produktIcon } from '../../static/karte.js';
 import { ART_KAT, HALTE_ART, HEUTE, KAT_REGELN, ROOT, kreise, raster2, ausstattung, betreiber, cfg, datumDe, eintraege, inDerNaehe, istRund, lizenzLink, osm, quellenHinweis, zeitenKurz } from './daten.mjs';
@@ -32,26 +32,8 @@ const nachSid = new Map(eintraege.map((e) => [e.sid, e]));
 const MIT_KONTO = new Set(BETRIEB_EXPORT.hoefeMitKonto || []);
 // Freigegebene Tipps von Besuchern je Hof
 for (const t of BETRIEB_EXPORT.tipps || []) { const e = nachSid.get(t.sid); if (e) (e.tipps ??= []).push(t); }
-const tippsHtml = (e) => {
-  const ts = e.tipps || [];
-  const zahl_ = {};
-  for (const t of ts) for (const m of String(t.merkmale || '').split(',').filter((x) => TIPP_MERKMALE[x])) zahl_[m] = (zahl_[m] || 0) + 1;
-  const texte = ts.filter((t) => t.text).slice(-5).reverse();
-  return `<section class="block tipps" data-tipps="${esc(e.sid)}"><h2>Was Besucher sagen</h2>
-    ${Object.keys(zahl_).length ? `<p class="tipp-chips">${Object.entries(zahl_).sort((a, b) => b[1] - a[1]).map(([m, n]) => `<span>👍 ${esc(TIPP_MERKMALE[m])}${n > 1 ? ` <b>${n}</b>` : ''}</span>`).join('')}</p>` : ''}
-    ${texte.length ? `<ul class="tipp-texte">${texte.map((t) => `<li><p>${esc(t.text)}</p><p class="leise">${t.name ? `${esc(t.name)}, ` : ''}${esc(datumDe((t.geaendert || '').slice(0, 10)))}</p></li>`).join('')}</ul>` : ''}
-    ${ts.length ? '' : '<p class="leise">Noch keine Tipps. Warst du schon dort?</p>'}
-    <p><button type="button" class="knopf knopf-hell" data-tipp-oeffnen>Tipp geben</button></p>
-    <form class="betrieb-form" data-tipp-form hidden>
-      <fieldset class="breit"><legend>Was war gut? (bis zu 3)</legend><p class="tipp-auswahl">${Object.entries(TIPP_MERKMALE).map(([k, t]) => `<label><input type="checkbox" name="merkmale" value="${k}"> ${esc(t)}</label>`).join('')}</p></fieldset>
-      <label class="breit">Kurzer Tipp (optional) <textarea name="text" maxlength="280" rows="2" placeholder="z. B. Samstags gibt es frisches Brot vom Nachbarhof."></textarea></label>
-      <label>Vorname (optional) <input name="name" maxlength="40" autocomplete="given-name"></label>
-      <label>E-Mail für den Bestätigungslink <input name="email" type="email" required autocomplete="email"></label>
-      <div class="breit" data-turnstile></div>
-      <button type="submit" class="knopf">Tipp abschicken</button>
-      <p class="leise" data-status aria-live="polite">Wir prüfen jeden Tipp, bevor er erscheint. Die E-Mail-Adresse wird nicht veröffentlicht. Beim Öffnen lädt Cloudflare Turnstile (Spam-Schutz).</p>
-    </form></section>`;
-};
+// Darstellung in scripts/tipps.mjs: ohne Tipps eine Zeile unten, mit Tipps der volle Bereich weiter oben (vor „Über …“)
+const tippsHtml = (e) => tippsBereich(e, datumDe);
 const TERMINE = BETRIEB_EXPORT.veranstaltungen.map((v) => ({ ...v, e: nachSid.get(v.sid) }))
   .filter((v) => v.e && (v.ende || v.beginn).slice(0, 10) >= HEUTE).sort((a, b) => a.beginn.localeCompare(b.beginn));
 const terminZeit = (v) => {
@@ -222,7 +204,7 @@ for (const e of eintraege) {
     bild: e.fotos?.[0] || e.foto?.datei || null,
     noindex: e.duenn || e.leer,
     klasse: 'hof',
-    hashKern: hofKern(e, { ausstattung: ausstattung(e), konto: MIT_KONTO.has(e.sid), tipps: tippsHtml(e) }),
+    hashKern: hofKern(e, { ausstattung: ausstattung(e), konto: MIT_KONTO.has(e.sid), tipps: tippsKern(e, datumDe) }),
     jsonld: [ld, ...(e.termine || []).map(terminLd)],
     krumen: [[k.landName, `/${k.landSlug}/`], [k.titel, k.pfad], ...(o?.eigen ? [[o.ort, o.pfad]] : []), [e.titel, e.pfad]],
     inhalt: `
@@ -273,10 +255,11 @@ for (const e of eintraege) {
     ${e.urlaub?.length ? `<section class="block saison-hinweis urlaub"><h2>Betriebsferien</h2>${e.urlaub.map((u) => `<p><b>${esc(datumDe(u.von))} bis ${esc(datumDe(u.bis))}</b>${u.text ? ` – ${esc(u.text)}` : ''}</p>`).join('')}<p class="leise">Angabe des Betriebs</p></section>` : ''}
     ${e.saisonHinweis ? `<section class="block saison-hinweis"><h2>Aktuell und saisonal</h2><p>${esc(e.saisonHinweis)}</p><p class="leise">${e.vomBetrieb?.saison ? 'Angabe des Betriebs, ' : ''}Stand ${esc(datumDe(e.gepflegt?.stand || HEUTE))}</p></section>` : ''}
     ${merkmale.length || saisonProdukte.length || marktZeile || saisonZeile ? `<section class="block"><h2>Auf einen Blick</h2><dl class="merkmale">${merkmale.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}${saisonProdukte.map((sp) => `<div><dt><a href="${sp.pfad}">${esc(sp.name)}</a></dt><dd>${sp.frisch.length ? `Saison meist ${esc(monatsSpanne(sp.frisch))}` : 'im Angebot'}${sorteStand(sp)}</dd></div>`).join('')}${saisonZeile}${marktZeile}</dl></section>` : ''}
+    ${e.tipps?.length ? tippsHtml(e) : ''}
     <section class="block"><h2>Über ${esc(e.titel)}</h2>${e.beschreibung ? (vonHofWebsite(e, 'beschreibung') ? `<blockquote class="selbst"><p>„${esc(e.beschreibung)}“</p><footer class="leise">${lautWebsite(e, 'beschreibung', 'So beschreibt sich der Hof selbst – laut')}.</footer></blockquote>` : `<p>${esc(e.beschreibung)}</p>`) : ''}<p>${ueber}</p>${regionTeaser(k)}</section>
     ${gleicheHtml}
     ${e.ergaenzt ? `<p class="hinweis">${e.ergaenzt.quellen.map((q) => { const f = q.felder.map((x) => FELD_NAME[x]).join(', '); const link = `<a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">${esc(q.name || kurz(q.quelle).split('/')[0])}</a>`; const st = q.stand ? ` (Stand ${esc(datumDe(q.stand))})` : ''; return istHofWebsite(e, q) ? `${f} laut Website des Hofs, ${link}${st}` : `${f} ergänzt aus ${link}${q.lizenz ? ` (${lizenzLink(q.lizenz)})` : ''}${st}`; }).join('; ')}. Zeiten können sich saisonal ändern – im Zweifel vorher anrufen.</p>` : ''}
-    ${tippsHtml(e)}
+    ${e.tipps?.length ? '' : tippsHtml(e)}
     ${MIT_KONTO.has(e.sid) ? `<section class="block nachricht" data-nachricht="${esc(e.sid)}"><h2>Nachricht an den Hof</h2>
       <p>Frag nach Angebot, Vorbestellung oder Öffnungszeiten. Die Nachricht geht direkt an den Betrieb, seine E-Mail-Adresse bleibt verborgen. Die Antwort kommt an deine Adresse.</p>
       <p><button type="button" class="knopf" data-nachricht-oeffnen>Nachricht schreiben</button></p>

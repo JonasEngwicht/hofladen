@@ -183,6 +183,15 @@ for (const [pfad, status, ziel] of FAELLE) {
     if (!ok) fehler++;
     console.log(`${ok ? 'OK  ' : 'FEHL'} Hofseiten-Bausteine auf /hof/${baustein}/: Wochenmarkt ${markt ? markt[1] + '#' + markt[2] : 'fehlt'}, ${gleiche} Höfe mit gleichem Angebot`);
   } else { fehler++; console.log('FEHL keine Hofseite mit Wochenmarkt und gleichem Angebot gefunden'); }
+  // Tipps: kein leerer Kasten mehr; ohne Tipps eine Zeile mit Formular hinter dem Anker #tipp, der volle Bereich nur mit Tipps
+  {
+    const text = await (await fetch(`${BASIS}/hof/kittlers-hofladen-riesa/`)).text();
+    const mitTipps = text.includes('class="tipp-texte"') || text.includes('class="tipp-chips"');
+    const ok = !text.includes('Noch keine Tipps') && (text.match(/ id="tipp"/g) || []).length === 1 && /<form class="betrieb-form tipp-form" data-tipp-form hidden>/.test(text)
+      && text.includes('<h2>Was Besucher sagen</h2>') === mitTipps && !/aggregateRating/.test(text);
+    if (!ok) fehler++;
+    console.log(`${ok ? 'OK  ' : 'FEHL'} Tipps auf /hof/kittlers-hofladen-riesa/: ${mitTipps ? 'Bereich mit Tipps' : 'Zeile „Schreib einen Tipp“'} mit Formular hinter #tipp, kein leerer Kasten`);
+  }
 }
 
 if (!process.argv.includes('--ohne-pagespeed')) {

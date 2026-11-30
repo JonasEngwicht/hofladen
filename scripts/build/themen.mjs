@@ -278,12 +278,12 @@ const AUSHANG_LEISTE = `<div class="aushang-leiste"><div class="segment" role="r
 schreibe('/betrieb/aushang/', seite({
   titel: 'Aushang mit QR-Code drucken | Hofladenliste', pfad: '/betrieb/aushang/', noindex: true, klasse: 'aushang-seite', kopfSuche: false, krumen: [['Für Betriebe', '/betrieb/'], ['Aushang', '/betrieb/aushang/']],
   beschreibung: 'Aushang für deinen Hofladen zum Ausdrucken: Öffnungszeiten, Angebot und QR-Code zum Eintrag auf Hofladenliste, als A4 oder A5.',
-  inhalt: `<section class="abschnitt kein-druck"><h1>Aushang für deinen Hof</h1><p>Häng ihn an die Tür oder neben die Kasse. Der QR-Code führt zu deinem Eintrag – dort stehen Öffnungszeiten und Angebot immer aktuell.</p>${AUSHANG_LEISTE}<p class="leise" data-aushang-status>Wird geladen …</p></section>
+  inhalt: `<section class="abschnitt kein-druck"><h1>Aushang für deinen Hof</h1><p>Häng ihn an die Tür oder neben die Kasse. Der QR-Code führt zu deinem Eintrag, direkt zum Feld für einen Tipp: So sagen deine Kundinnen und Kunden mit zwei Sätzen, was ihnen bei dir gefällt. Öffnungszeiten und Angebot stehen dort immer aktuell.</p>${AUSHANG_LEISTE}<p class="leise" data-aushang-status>Wird geladen …</p></section>
 <article class="aushang" data-aushang="hof" hidden>
   <p class="aushang-marke">${LOGO}<span>Hofladenliste</span></p>
   <h2 class="aushang-name" data-hof-name></h2><p class="aushang-art" data-hof-art></p>
   <div class="aushang-spalten"><div><div data-hof-zeiten></div><div data-hof-angebot></div><p data-hof-telefon></p></div>
-    <figure class="aushang-qr"><div data-qr></div><figcaption><b>Öffnungszeiten &amp; Angebot immer aktuell</b><span data-qr-url></span></figcaption></figure></div>
+    <figure class="aushang-qr"><div data-qr></div><figcaption><b>Wie war’s bei uns? Schreib einen Tipp</b><span>Öffnungszeiten &amp; Angebot stehen dort immer aktuell</span><span data-qr-url></span></figcaption></figure></div>
   <p class="aushang-fuss">Hofläden, Milchtankstellen und Hofautomaten in ganz Deutschland: hofladenliste.de</p>
 </article>`,
 }), false);
@@ -419,7 +419,7 @@ ${KACHELN ? '<p>Die Karten liefern wir von unserem eigenen Server aus (Kartendat
 <h2>Saison-Benachrichtigung</h2>
 <p>Für die Saison-Benachrichtigung speichern wir deine E-Mail-Adresse, Postleitzahl, Umkreis und die gewählten Produkte, bis du dich abmeldest (Art. 6 Abs. 1 lit. a DSGVO, Einwilligung per Bestätigungslink). Beim Abmelden löschen wir die E-Mail-Adresse. Versand über Resend.</p>
 <h2>Tipps von Besuchern</h2>
-<p>Tipps und „Daumen hoch“ zu einem Hof bestätigst du über einen Link per E-Mail (Versand über Resend). Wir speichern Merkmale, Text, den optionalen Vornamen und eine Prüfsumme der E-Mail-Adresse gegen Mehrfachabgaben, nicht die Adresse selbst. Veröffentlicht werden Merkmale, Text, Vorname und Datum, erst nach unserer Prüfung. Auch hier lädt Cloudflare Turnstile erst, wenn du „Tipp geben“ wählst.</p>
+<p>Einen Tipp zu einem Hof schreibst du ohne Anmeldung und ohne E-Mail-Adresse. Wir speichern den Text, die freiwillig gewählten Merkmale, den freiwilligen Vornamen und das Datum. Gegen Mehrfachabgaben zählen wir für den laufenden Tag eine Prüfsumme der IP-Adresse, nicht die Adresse selbst. Veröffentlicht werden Text, Merkmale, Vorname und Datum, erst nach unserer Prüfung. Cloudflare Turnstile lädt erst, wenn du „Schreib einen Tipp“ wählst oder in das Textfeld tippst. Für Tipps, die noch mit E-Mail-Bestätigung abgegeben wurden, speichern wir eine Prüfsumme der E-Mail-Adresse, nicht die Adresse.</p>
 <h2>Nachricht an den Hof (Cloudflare Turnstile)</h2>
 <p>Bei Höfen, die ihren Eintrag selbst pflegen, kannst du über ein Formular eine Nachricht schicken. Erst wenn du „Nachricht schreiben“ wählst, lädt dein Browser Cloudflare Turnstile (Cloudflare, Inc.) zum Schutz vor Spam; dabei werden technische Daten wie IP-Adresse und Browsermerkmale an Cloudflare übertragen (Art. 6 Abs. 1 lit. f DSGVO). Name, E-Mail-Adresse und Text leiten wir per E-Mail (Resend) an den Betrieb weiter und speichern sie nicht.</p>
 <h2>Merkliste</h2>

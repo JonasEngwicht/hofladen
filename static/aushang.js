@@ -37,7 +37,8 @@ export async function aushang() {
     : e.oeffnungszeitenText ? `<h2>Öffnungszeiten</h2><p>${esc(e.oeffnungszeitenText)}</p>` : '';
   $('[data-hof-angebot]', blatt).innerHTML = e.angebot?.length ? `<h2>Bei uns gibt es</h2><p class="aushang-chips">${e.angebot.map((k) => `<span>${esc(KATEGORIEN[k] || k)}</span>`).join('')}</p>` : '';
   $('[data-hof-telefon]', blatt).textContent = e.telefon ? `Telefon ${e.telefon}` : '';
-  $('[data-qr]', blatt).innerHTML = qrSvg(`${url}?utm_source=aushang&utm_medium=qr`);
+  // Der Anker #tipp öffnet auf der Hofseite gleich das Tipp-Formular (static/app.js)
+  $('[data-qr]', blatt).innerHTML = qrSvg(`${url}?utm_source=aushang&utm_medium=qr#tipp`);
   $('[data-qr-url]', blatt).textContent = url.replace('https://', '');
   status.textContent = '';
   blatt.hidden = false;

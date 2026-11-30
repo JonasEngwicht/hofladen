@@ -344,3 +344,32 @@ test('Produkt-Land-Seiten gibt es erst ab 5 Einträgen', () => {
   }
   assert.ok(n > 150, `${n} Produkt-Land-Seiten`);
 });
+
+test('Tipps: kein leerer Kasten auf Hofseiten, eine Zeile mit Formular hinter dem Anker #tipp, keine Bewertungs-Daten', () => {
+  const fehler = [];
+  let hoefe = 0;
+  for (const [p, s] of info) {
+    if (!p.startsWith('/hof/')) continue;
+    hoefe++;
+    const h = s.html;
+    const mitTipps = h.includes('class="tipp-texte"') || h.includes('class="tipp-chips"');
+    if (/Noch keine Tipps/.test(h)) fehler.push(`${p}: leerer Kasten`);
+    if (h.includes('<h2>Was Besucher sagen</h2>') !== mitTipps) fehler.push(`${p}: Überschrift nur mit Tipps`);
+    if ((h.match(/ id="tipp"/g) || []).length !== 1 || (h.match(/data-tipp-form hidden/g) || []).length !== 1) fehler.push(`${p}: Anker oder Formular`);
+    if (!mitTipps && !/<section class="tipps tipp-zeile" id="tipp" data-tipps="[^"]+">\s*<p class="tipp-einladung" data-tipp-einladung>Warst du hier\? <button type="button" class="link" data-tipp-oeffnen>Schreib einen Tipp<\/button>/.test(h)) fehler.push(`${p}: Zeile fehlt`);
+    if (mitTipps && h.indexOf('<h2>Was Besucher sagen</h2>') > h.indexOf('<h2>Über ')) fehler.push(`${p}: Tipps stehen nicht vor „Über …“`);
+    if (/aggregateRating|"Review"|reviewRating|ratingValue/.test(h)) fehler.push(`${p}: Bewertungs-Daten`);
+  }
+  assert.ok(hoefe > 10000);
+  assert.deepEqual(fehler.slice(0, 10), []);
+  // Formular: ein Pflicht-Textfeld und Turnstile, keine E-Mail-Adresse
+  const form = info.get('/hof/kittlers-hofladen-riesa/').html.match(/<form class="betrieb-form tipp-form"[\s\S]*?<\/form>/)[0];
+  assert.match(form, /<textarea name="text"[^>]*required/);
+  assert.match(form, /data-turnstile/);
+  assert.doesNotMatch(form, /type="email"|name="email"/);
+  assert.equal((form.match(/ required/g) || []).length, 1, 'nur das Textfeld ist Pflicht');
+  // Aushang: QR-Code führt per Anker zum Tipp-Formular; app.js öffnet es dort
+  assert.match(readFileSync(new URL('../static/aushang.js', import.meta.url), 'utf8'), /qrSvg\(`\$\{url\}\?utm_source=aushang&utm_medium=qr#tipp`\)/);
+  assert.match(readFileSync(new URL('../static/app.js', import.meta.url), 'utf8'), /location\.hash === '#tipp'/);
+  assert.match(info.get('/betrieb/aushang/').html, /Schreib einen Tipp/);
+});
