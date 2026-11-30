@@ -242,7 +242,7 @@ test('PWA: Manifest mit Kurzbefehlen, Service Worker und Offline-Seite', () => {
 
 test('Ratgeber: Artikel mit Article-JSON-LD, verlinkt von passenden Seiten, keine toten Links', () => {
   const artikel = [...info.keys()].filter((p) => /^\/ratgeber\/[a-z-]+\/$/.test(p));
-  assert.ok(artikel.length >= 8);
+  assert.ok(artikel.length >= 20, `nur ${artikel.length} Ratgeber-Artikel`);
   for (const p of artikel) {
     const h = info.get(p).html;
     assert.match(h, /"@type":"Article"/, p);
@@ -277,8 +277,17 @@ test('Ratgeber: Saison-Artikel stehen vorn („Jetzt aktuell“), Startseite zei
   const dez = ratgeberSortiert(12);
   assert.equal(dez.length, RATGEBER.length);
   assert.ok(istAktuell(dez[0], 12) && dez.findIndex((a) => !istAktuell(a, 12)) === dez.filter((a) => istAktuell(a, 12)).length, 'aktuelle Artikel zuerst');
-  assert.equal(ratgeberSortiert(5)[0].slug, 'spargelzeit');
-  assert.ok(ratgeberSortiert(7).every((a, i) => a === RATGEBER[i]), 'ohne Saison-Artikel bleibt die Reihenfolge der Datei');
+  const mai = ratgeberSortiert(5);
+  assert.ok(mai.slice(0, mai.filter((a) => istAktuell(a, 5)).length).some((a) => a.slug === 'spargelzeit'), 'Spargel im Mai vorn');
+  assert.ok(mai.slice(0, 3).some((a) => a.slug === 'erdbeeren-selbst-pfluecken'), 'Erdbeeren im Mai unter den ersten drei');
+  for (let m = 1; m <= 12; m++) {
+    const rest = ratgeberSortiert(m).filter((a) => !istAktuell(a, m));
+    assert.deepEqual(rest.map((a) => a.slug), RATGEBER.filter((a) => !istAktuell(a, m)).map((a) => a.slug), `Monat ${m}: übrige Artikel in der Reihenfolge der Datei`);
+  }
+  // einen Monat vor Saisonbeginn schon „Jetzt aktuell“
+  const ab = (slug) => RATGEBER.find((a) => a.slug === slug).monate;
+  assert.ok(ab('spargelzeit').includes(3) && ab('erdbeeren-selbst-pfluecken').includes(4) && ab('kirschen-beeren-steinobst').includes(5) && ab('apfelernte-und-streuobst').includes(8));
+  assert.equal(new Set(RATGEBER.map((a) => a.slug)).size, RATGEBER.length, 'Slugs eindeutig');
   for (const a of RATGEBER) {
     assert.ok(!a.icon || ARTIKEL_ICON[a.icon], `${a.slug}: Icon ${a.icon} unbekannt`);
     assert.ok(!a.monate || a.monate.every((m) => m >= 1 && m <= 12), `${a.slug}: Monate`);
@@ -288,7 +297,16 @@ test('Ratgeber: Saison-Artikel stehen vorn („Jetzt aktuell“), Startseite zei
     assert.match(s.html, /<header class="hof-kopf artikel-kopf">/, a.slug);
     assert.match(s.html, /Minuten Lesezeit/, a.slug);
     if (a.kurzgesagt) assert.match(s.html, /<aside class="kurzgesagt"/, a.slug);
+    // Artikel ab 30.11.2026 (und überarbeitete): 350 bis 550 Wörter, Kurzfassung, Tabelle oder Liste, mindestens vier Links, eigenes Symbol im Kopf
+    if ((a.geaendert || a.datum) >= '2026-11-30') {
+      const woerter = a.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      assert.ok(woerter >= 350 && woerter <= 550, `${a.slug}: ${woerter} Wörter`);
+      assert.ok(a.kurzgesagt?.length >= 2 && a.links.length >= 4 && /<table>|<ul>/.test(a.html) && a.icon, `${a.slug}: Kurzfassung, Links, Tabelle/Liste, Symbol`);
+      assert.ok(s.html.includes(`<p class="hof-art">${ARTIKEL_ICON[a.icon]}`), `${a.slug}: Symbol im Kopf`);
+      for (const [l] of a.html.matchAll(/href="(\/[^"]*)"/g)) assert.ok(info.has(l.slice(6, -1)), `${a.slug} → ${l}`);
+    }
   }
+  assert.ok(RATGEBER.filter((a) => a.datum === '2026-11-30').length >= 9, 'neun neue Artikel');
   const start = info.get('/').html;
   const teaser = start.slice(start.indexOf('class="abschnitt ratgeber-start"'));
   assert.equal((teaser.slice(0, teaser.indexOf('</section>')).match(/href="\/ratgeber\/[a-z-]+\/"/g) || []).length, 3);
@@ -296,6 +314,10 @@ test('Ratgeber: Saison-Artikel stehen vorn („Jetzt aktuell“), Startseite zei
   assert.match(info.get('/angebot/gefluegel/').html, /href="\/ratgeber\/weihnachtsgans-vom-hof\/"/);
   assert.match(info.get('/angebot/gemuese/').html, /href="\/ratgeber\/wintergemuese-vom-hof\/"/);
   assert.match(info.get('/angebot/honig/').html, /href="\/ratgeber\/geschenke-aus-dem-hofladen\/"/);
+  // ebenso die Artikel vom 30.11.2026
+  for (const [seite, slug] of [['/imker/', 'honig-vom-imker'], ['/regiomat/', 'regiomat-und-hofautomat'], ['/selbstpfluecken/', 'erdbeeren-selbst-pfluecken'], ['/angebot/kartoffeln/', 'kartoffeln-vom-hof'], ['/angebot/fleisch/', 'fleisch-direkt-vom-hof'], ['/angebot/blumen/', 'blumen-selbst-schneiden-und-selbsternte'], ['/saisonkalender/aepfel/', 'apfelernte-und-streuobst'], ['/saisonkalender/kirschen/', 'kirschen-beeren-steinobst'], ['/angebot/eier/', 'ostern-eier-und-lamm-vom-hof']]) {
+    assert.ok(info.get(seite).html.includes(`href="/ratgeber/${slug}/"`), `${seite} verlinkt ${slug}`);
+  }
 });
 
 test('Stadtstaaten: Landesseite, die nur auf eine Stadtseite verweist, ist noindex (SEO-Plan B3)', () => {
