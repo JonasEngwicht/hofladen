@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | Daten aktualisieren | Mo und Do nachts, bei Änderungen am Import | OSM-Daten holen, `data/osm-eintraege.json` und `data/seiten-stand.json` committen, Deploy |
 | Offene Quellen aktualisieren | monatlich am 26., von Hand | Overture Maps, Foursquare Open Source Places (Secret `HUGGINGFACE_KEY`), Karte von morgen und offene Verwaltungsdaten laden (`scripts/fetch-*`), unsichere Kandidaten über die Website des Hofs prüfen (`scripts/websites-pruefen.mjs`), auswählen und abgleichen (`scripts/import-quellen.mjs`): `data/offene-quellen.json`, `data/website-pruefung.json`, Deploy |
-| Website-Öffnungszeiten | monatlich | Öffnungszeiten von den Websites der Höfe ergänzen (`data/ergaenzungen.json`) |
+| Angaben von Hof-Websites | monatlich am 1. | Öffnungszeiten (OSM-Format oder Freitext), Sortiment, Bezahlarten, Selbstbeschreibung und Kontakt von den eigenen Websites der Höfe (`data/ergaenzungen.json`, je Feld mit Quelle und Abrufdatum). Geprüfte Websites erst nach 90 Tagen wieder; ein Lauf hört nach 270 Minuten auf, der Rest folgt im nächsten. Regeln: `scripts/hofwebsite.mjs` |
+| Fotos aus OpenStreetMap | monatlich am 2. | OSM-Angaben `image`/`wikimedia_commons`: einzelne Commons-Dateien mit CC0, CC BY oder CC BY-SA verkleinert in den R2-Bucket (`bilder/`), Urheber und Lizenz in `data/fotos-osm.json` (braucht `ADMIN_TOKEN`) |
 | Betreiberdaten übernehmen | täglich | freigegebene Meldungen aus `/verwaltung/` nach `data/betreiber.json` und `data/fotos/`, Deploy |
 | Nur deployen | von Hand | Cloudflare-Build auslösen |
 | Live-Prüfung | nach jedem Deploy | Statuscodes, Weiterleitungen, PageSpeed (mobil) |

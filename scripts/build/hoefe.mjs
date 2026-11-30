@@ -64,6 +64,12 @@ const terminLd = (v) => ({ '@context': 'https://schema.org', '@type': 'Event', n
   organizer: { '@type': 'Organization', name: v.e.titelSeite, url: cfg.domain + v.e.pfad } });
 const terminHtml = (v, mitHof = true) => `<li class="termin" id="termin-${v.id}"><p class="termin-zeit">${esc(terminZeit(v))}</p><h3>${esc(v.titel)}</h3>${mitHof ? `<p><a href="${v.e.pfad}">${esc(v.e.titelSeite)}</a> · ${esc(v.e.ortAnzeige)}, ${esc(v.e.k.landName)}</p>` : ''}${v.beschreibung ? `<p>${esc(v.beschreibung)}</p>` : ''}</li>`;
 for (const v of TERMINE) (v.e.termine ??= []).push(v);
+// Stammt eine ergänzte Angabe von der eigenen Website des Hofs? Dann steht das mit Abrufdatum direkt bei der Angabe.
+const hostVon = (u) => { try { return new URL(/^https?:/i.test(u) ? u : `https://${u}`).host.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+const istHofWebsite = (e, q) => !!q.hof || (!q.name && !q.lizenz && !!e.website && hostVon(q.quelle) === hostVon(e.website));
+const vonHofWebsite = (e, feld) => e.ergaenzt?.quellen.find((q) => q.felder.includes(feld) && istHofWebsite(e, q)) || null;
+const lautWebsite = (e, feld, vor = 'Laut') => { const q = vonHofWebsite(e, feld); return q ? `${vor} <a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">Website des Hofs</a>${q.stand ? `, Stand ${esc(datumDe(q.stand))}` : ''}` : ''; };
+const FELD_NAME = { website: 'Website', oeffnungszeiten: 'Öffnungszeiten', telefon: 'Telefon', email: 'E-Mail', facebook: 'Facebook', instagram: 'Instagram', strasse: 'Adresse', angebot: 'Angebot', zahlung: 'Bezahlen', beschreibung: 'Beschreibung' };
 const bearbeiten = (e, aktion) => `/mitmachen/?eintrag=${encodeURIComponent(e.sid)}&amp;aktion=${aktion}`;
 const TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
 const ZAHLUNG_TEXT = { bar: 'Bargeld', girocard: 'Girocard (EC-Karte)', kreditkarte: 'Kreditkarte', kontaktlos: 'kontaktlos (Karte/Handy)', paypal: 'PayPal', ueberweisung: 'Überweisung' };
@@ -82,7 +88,7 @@ for (const e of eintraege) {
   const woche = e.oeffnungszeiten ? parse(e.oeffnungszeiten) : null;
   if (woche && woche.some((iv) => iv.length)) ld.openingHoursSpecification = oeffnungsSpezifikation(woche);
   ld['@id'] = cfg.domain + e.pfad + '#hof';
-  if (e.fotos?.length) ld.image = e.fotos.map((f) => cfg.domain + f);
+  if (e.fotos?.length || e.foto) ld.image = [...(e.fotos || []), ...(e.foto ? [e.foto.datei] : [])].map((f) => cfg.domain + f);
   if (e.email) ld.email = e.email;
   // Nur Angaben, die auch sichtbar auf der Seite stehen
   if (e.beschreibung) ld.description = e.beschreibung;
@@ -165,7 +171,7 @@ for (const e of eintraege) {
       return teile.join(' ');
     })(),
     pfad: e.pfad,
-    bild: e.fotos?.[0] || null,
+    bild: e.fotos?.[0] || e.foto?.datei || null,
     noindex: e.duenn || e.leer,
     klasse: 'hof',
     hashKern: hofKern(e, { ausstattung: ausstattung(e), konto: MIT_KONTO.has(e.sid), tipps: tippsHtml(e) }),
@@ -184,7 +190,7 @@ for (const e of eintraege) {
     <section class="kontaktkarte" aria-labelledby="kk-titel">
       <h2 id="kk-titel">Kontakt &amp; Zeiten</h2>
       <h3 class="kk-unter">Öffnungszeiten${amSelbenHof.length ? ` ${e.typ === 'hofladen' ? 'Hofladen' : esc(e.art)}` : ''}</h3>
-      ${ohTabelle}
+      ${ohTabelle}${(e.oeffnungszeiten || e.oeffnungszeiten_text) && vonHofWebsite(e, 'oeffnungszeiten') ? `<p class="leise angabe-quelle">${lautWebsite(e, 'oeffnungszeiten')}.</p>` : ''}
       ${e.typ === 'hofladen' && istRund(woche) && amSelbenHof.some(([, x]) => x.typ === 'automat') ? `<p class="leise zeiten-hinweis">Laut OpenStreetMap ist der Hofladen rund um die Uhr geöffnet. Am selben Hof steht ein Automat – vermutlich gelten diese Zeiten für den Automaten. Kennst du die Ladenzeiten? <a href="${bearbeiten(e, 'ergaenzen')}&amp;fokus=zeiten">Bitte ergänzen</a>.</p>` : ''}
       ${amSelbenHof.length ? `<h3 class="kk-unter">Am selben Hof</h3><ul class="am-selben-hof">${amSelbenHof.map(([, x]) => `<li><a href="${x.pfad}">${typIcon(x.art)}<span>${esc(x.titel)}</span></a><span class="leise">${esc(x.typ === 'hofladen' ? 'Hofladen' : x.art)}: ${esc(zeitenKurz(x))}</span></li>`).join('')}</ul>` : ''}
       <p class="kk-knoepfe">
@@ -213,14 +219,14 @@ for (const e of eintraege) {
     </div>
   </aside>
   <div class="hof-info">
-    ${e.kat.length ? `<section class="block"><h2>Angebot</h2><ul class="chips gross">${e.kat.map((x) => `<li>${produktIcon(x)}${esc(KATEGORIEN[x])}</li>`).join('')}</ul>${(e.quelle === 'osm' || QUELLEN[e.quelle]) ? '<p class="leise">Abgeleitet aus dem Eintrag und dem Namen des Hofs – das Sortiment kann je nach Saison abweichen.</p>' : ''}${e.kat.some((x) => ['obst', 'gemuese', 'kartoffeln'].includes(x)) ? '<p class="leise">Was gerade geerntet wird, steht im <a href="/saisonkalender/">Saisonkalender</a>.</p>' : ''}</section>` : ''}
+    ${e.kat.length ? `<section class="block"><h2>Angebot</h2><ul class="chips gross">${e.kat.map((x) => `<li>${produktIcon(x)}${esc(KATEGORIEN[x])}</li>`).join('')}</ul>${(e.quelle === 'osm' || QUELLEN[e.quelle]) ? '<p class="leise">Abgeleitet aus dem Eintrag und dem Namen des Hofs – das Sortiment kann je nach Saison abweichen.</p>' : ''}${e.webKat?.length ? `<p class="leise angabe-quelle">${esc(nennung(e.webKat.map((x) => KATEGORIEN[x])))}: ${lautWebsite(e, 'angebot', 'laut') || 'laut Website des Hofs'}.</p>` : ''}${e.kat.some((x) => ['obst', 'gemuese', 'kartoffeln'].includes(x)) ? '<p class="leise">Was gerade geerntet wird, steht im <a href="/saisonkalender/">Saisonkalender</a>.</p>' : ''}</section>` : ''}
     ${e.fotos?.length ? `<section class="block hof-fotos"><h2>Fotos</h2><div class="foto-reihe">${e.fotos.map((f, i) => `<img src="${esc(f)}" width="1200" height="900" alt="${esc(e.titel)} – Foto ${i + 1}" loading="lazy" decoding="async">`).join('')}</div><p class="leise">Fotos: ${esc(e.titel)}</p></section>` : ''}
-    ${e.termine?.length ? `<section class="block termine"><h2>Veranstaltungen</h2><ul class="termin-liste">${e.termine.map((v) => terminHtml(v, false)).join('')}</ul><p class="leise">Angabe des Betriebs · <a href="/veranstaltungen/">Alle Veranstaltungen</a></p></section>` : ''}
+    ${e.foto ? `<section class="block"><h2>Foto</h2><figure class="hof-foto"><img src="${esc(e.foto.datei)}" width="${+e.foto.breite || 1200}" height="${+e.foto.hoehe || 900}" alt="${esc(e.titel)} in ${esc(e.ortAnzeige)}" loading="lazy" decoding="async"><figcaption>Foto: ${e.foto.urheber ? `${esc(e.foto.urheber)}, ` : ''}<a href="${esc(e.foto.lizenzUrl)}" rel="nofollow noopener license" target="_blank">${esc(e.foto.lizenz)}</a>, über <a href="${esc(e.foto.quelle)}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> (verkleinert). Das Bild ist in OpenStreetMap mit diesem Eintrag verknüpft.</figcaption></figure></section>` : ''}${e.termine?.length ? `<section class="block termine"><h2>Veranstaltungen</h2><ul class="termin-liste">${e.termine.map((v) => terminHtml(v, false)).join('')}</ul><p class="leise">Angabe des Betriebs · <a href="/veranstaltungen/">Alle Veranstaltungen</a></p></section>` : ''}
     ${e.urlaub?.length ? `<section class="block saison-hinweis urlaub"><h2>Betriebsferien</h2>${e.urlaub.map((u) => `<p><b>${esc(datumDe(u.von))} bis ${esc(datumDe(u.bis))}</b>${u.text ? ` – ${esc(u.text)}` : ''}</p>`).join('')}<p class="leise">Angabe des Betriebs</p></section>` : ''}
     ${e.saisonHinweis ? `<section class="block saison-hinweis"><h2>Aktuell und saisonal</h2><p>${esc(e.saisonHinweis)}</p><p class="leise">${e.vomBetrieb?.saison ? 'Angabe des Betriebs, ' : ''}Stand ${esc(datumDe(e.gepflegt?.stand || HEUTE))}</p></section>` : ''}
     ${merkmale.length || saisonProdukte.length ? `<section class="block"><h2>Auf einen Blick</h2><dl class="merkmale">${merkmale.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}${saisonProdukte.map((sp) => `<div><dt><a href="${sp.pfad}">${esc(sp.name)}</a></dt><dd>${sp.frisch.length ? `Saison meist ${esc(monatsSpanne(sp.frisch))}` : 'im Angebot'}</dd></div>`).join('')}</dl></section>` : ''}
-    <section class="block"><h2>Über ${esc(e.titel)}</h2>${e.beschreibung ? `<p>${esc(e.beschreibung)}</p>` : ''}<p>${ueber}</p>${regionTeaser(k)}</section>
-    ${e.ergaenzt ? `<p class="hinweis">${e.ergaenzt.quellen.map((q) => `${q.felder.map((f) => ({ website: 'Website', oeffnungszeiten: 'Öffnungszeiten', telefon: 'Telefon', email: 'E-Mail', facebook: 'Facebook', instagram: 'Instagram', strasse: 'Adresse' })[f]).join(', ')} ergänzt aus <a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">${esc(q.name || kurz(q.quelle).split('/')[0])}</a>${q.lizenz ? ` (${lizenzLink(q.lizenz)})` : ''}${q.stand ? ` (Stand ${esc(datumDe(q.stand))})` : ''}`).join('; ')}. Zeiten können sich saisonal ändern – im Zweifel vorher anrufen.</p>` : ''}
+    <section class="block"><h2>Über ${esc(e.titel)}</h2>${e.beschreibung ? (vonHofWebsite(e, 'beschreibung') ? `<blockquote class="selbst"><p>„${esc(e.beschreibung)}“</p><footer class="leise">${lautWebsite(e, 'beschreibung', 'So beschreibt sich der Hof selbst – laut')}.</footer></blockquote>` : `<p>${esc(e.beschreibung)}</p>`) : ''}<p>${ueber}</p>${regionTeaser(k)}</section>
+    ${e.ergaenzt ? `<p class="hinweis">${e.ergaenzt.quellen.map((q) => { const f = q.felder.map((x) => FELD_NAME[x]).join(', '); const link = `<a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">${esc(q.name || kurz(q.quelle).split('/')[0])}</a>`; const st = q.stand ? ` (Stand ${esc(datumDe(q.stand))})` : ''; return istHofWebsite(e, q) ? `${f} laut Website des Hofs, ${link}${st}` : `${f} ergänzt aus ${link}${q.lizenz ? ` (${lizenzLink(q.lizenz)})` : ''}${st}`; }).join('; ')}. Zeiten können sich saisonal ändern – im Zweifel vorher anrufen.</p>` : ''}
     ${tippsHtml(e)}
     ${MIT_KONTO.has(e.sid) ? `<section class="block nachricht" data-nachricht="${esc(e.sid)}"><h2>Nachricht an den Hof</h2>
       <p>Frag nach Angebot, Vorbestellung oder Öffnungszeiten. Die Nachricht geht direkt an den Betrieb, seine E-Mail-Adresse bleibt verborgen. Die Antwort kommt an deine Adresse.</p>

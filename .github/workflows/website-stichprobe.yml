@@ -1,0 +1,31 @@
+name: Stichprobe Hof-Websites
+
+# Zieht zufällig Höfe mit Angaben von der Website des Hofs, ruft die Quellseiten ab und schreibt die passenden Textzeilen
+# ins Log – zum Nachprüfen von Hand (scripts/website-stichprobe.mjs). Ändert nichts im Repo.
+on:
+  workflow_dispatch:
+    inputs:
+      anzahl:
+        description: Anzahl der Höfe
+        default: '40'
+      startwert:
+        description: Startwert des Zufallsgenerators (gleicher Wert = gleiche Stichprobe)
+        default: '20261130'
+      felder:
+        description: Nur diese Felder prüfen (leer = alle; z. B. zeiten,zeitentext)
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  stichprobe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stichprobe ziehen und Quellseiten abrufen
+        run: node scripts/website-stichprobe.mjs "${{ inputs.anzahl || '40' }}" "${{ inputs.startwert || '20261130' }}" "${{ inputs.felder }}" | grep -v '^Bereinigung'

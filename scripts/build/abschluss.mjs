@@ -164,7 +164,7 @@ writeFileSync(join(GEN, 'eintraege.json'), JSON.stringify(eintraege.map((e) => [
   e.oeffnungszeiten_text || '', e.sonntag ? 1 : 0,
   // ab hier: Daten für das Bearbeiten-Formular und den Outreach-Export
   e.sid, e.name || '', e.strasse || '', e.plz || '', e.ort || e.ortAnzeige || '', e.email || '', (e.zahlung || []).join(','),
-  (e.beschreibung || '').slice(0, 600), e.fotos?.length || 0, e.vollst.prozent, e.vollst.fehlt.map((k) => 'abcdefghijklmnopqrstuvwxyz'[VOLLSTAENDIGKEIT.findIndex(([x]) => x === k)]).join(''), e.k?.land || '', mitKindern(e) ? 1 : 0, (e.verband || []).join(','), e.haltestelle ? 1 : 0])));
+  (e.beschreibung || '').slice(0, 600), (e.fotos?.length || 0) + (e.foto ? 1 : 0), e.vollst.prozent, e.vollst.fehlt.map((k) => 'abcdefghijklmnopqrstuvwxyz'[VOLLSTAENDIGKEIT.findIndex(([x]) => x === k)]).join(''), e.k?.land || '', mitKindern(e) ? 1 : 0, (e.verband || []).join(','), e.haltestelle ? 1 : 0])));
 for (const n of ['plz', 'orte', 'eintraege']) alsTextModul(n);
 writeFileSync(join(GEN, 'vollstaendigkeit.json'), JSON.stringify(VOLLSTAENDIGKEIT.map(([k, label]) => [k, label])));
 writeFileSync(join(GEN, 'kategorien.json'), JSON.stringify(KAT_CODES));

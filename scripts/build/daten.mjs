@@ -156,14 +156,37 @@ const offenNeuSumme = Object.values(offenNeu).reduce((a, b) => a + b, 0);
 const ergaenzungen = existsSync(join(ROOT, 'data', 'ergaenzungen.json'))
   ? JSON.parse(readFileSync(join(ROOT, 'data', 'ergaenzungen.json'), 'utf8')) : {};
 let ergaenztAnzahl = 0;
+// Welche Angaben aus dem Website-Lauf der Build übernimmt. Eine Klasse, die bei der Stichprobe (website-stichprobe.yml)
+// über 5 % Fehler zeigt, lässt sich hier abschalten, ohne die Daten neu abzurufen.
+// Stand 30.11.2026 (vierte Stichprobe, website-stichprobe.yml): Sortiment 0 Fehler bei 26 Höfen, Selbstbeschreibung 0 bei 20 → an.
+// Öffnungszeiten 3 von 22 falsch (Sonntag „nach Vereinbarung“ als geöffnet, „Di. u. Fr.“ nur als Freitag, zwei Läden auf einer
+// Seite), Freitext 2 von 13 (Zeiten des Gasthofs, angehängter Satzrest) → aus, bis die Regeln eine Stichprobe bestehen.
+// Bezahlarten: nur 3 Höfe in der Stichprobe, zu wenig für ein Urteil → aus.
+const WEBSITE_FELDER = { oeffnungszeiten: false, oeffnungszeiten_text: false, angebot: true, zahlung: false, beschreibung: true };
+// Merkt je Feld, woher die Angabe stammt (Quelle und Abrufdatum stehen auf der Hofseite)
+// hof: Die Quelle ist die eigene Website des Hofs (Website-Lauf) – auch wenn sie inzwischen auf eine andere Domain weiterleitet
+function ergaenztMerken(e, feld, quelle, stand, hof = true) {
+  e.ergaenzt ??= { felder: [], quellen: [] };
+  e.ergaenzt.felder.push(feld);
+  let q = e.ergaenzt.quellen.find((x) => x.quelle === quelle && x.stand === stand && !x.name && !x.lizenz && !!x.hof === hof);
+  if (!q) { q = { felder: [], quelle, stand, ...(hof ? { hof: true } : {}) }; e.ergaenzt.quellen.push(q); }
+  q.felder.push(feld);
+}
 for (const e of eintraege) {
-  const z = ergaenzungen[e.osm || e.id];
+  const roh = ergaenzungen[e.osm || e.id];
+  const z = roh && Object.fromEntries(Object.entries(roh).filter(([f]) => WEBSITE_FELDER[f] !== false));
   if (!z || !z.quelle) continue;
-  const felder = [];
+  const vorher = e.ergaenzt?.felder.length || 0;
+  const quelle = (f) => z.quellen?.[f] || z.quelle;
   for (const f of ['website', 'oeffnungszeiten', 'telefon', 'email', 'facebook', 'instagram']) {
-    if (z[f] && !e[f]) { e[f] = z[f]; felder.push(f); }
+    if (z[f] && !e[f]) { e[f] = z[f]; ergaenztMerken(e, f, quelle(f), z.stand); }
   }
-  if (felder.length) { e.ergaenzt = { felder, quellen: [{ felder, quelle: z.quelle, stand: z.stand }] }; ergaenztAnzahl++; }
+  // Freitext der Öffnungszeiten (saisonal, „nach Vereinbarung“) nur, wenn sonst keine Zeiten bekannt sind
+  if (z.oeffnungszeiten_text && !e.oeffnungszeiten && !e.oeffnungszeiten_text) { e.oeffnungszeiten_text = z.oeffnungszeiten_text; ergaenztMerken(e, 'oeffnungszeiten', quelle('oeffnungszeiten_text'), z.stand); }
+  if (z.zahlung?.length && !e.zahlung?.length) { e.zahlung = z.zahlung; ergaenztMerken(e, 'zahlung', quelle('zahlung'), z.stand); }
+  // Sortiment und Selbstbeschreibung kommen weiter unten dazu (nach Pflege und Betreiber-Angaben, die Vorrang haben)
+  if (z.angebot?.length || z.beschreibung) e.vonWebsite = { angebot: z.angebot || [], beschreibung: z.beschreibung || null, quelle, stand: z.stand };
+  if ((e.ergaenzt?.felder.length || 0) > vorher) ergaenztAnzahl++;
 }
 
 // Recherche-Funde aus öffentlichen Quellen der Höfe, Gemeinden und Tourismusverbände (data/recherche.json,
@@ -460,7 +483,14 @@ for (const e of eintraege) {
   const text = [e.name, e.betreiber, e.beschreibung, ...(e.produkte || [])].filter(Boolean).join(' ');
   const kat = new Set(ART_KAT[e.art] || []);
   for (const [k, re] of KAT_REGELN) if (re.test(text)) kat.add(k);
+  // Sortiment laut Website des Hofs (data/ergaenzungen.json): ergänzt die abgeleiteten Kategorien; Angaben des Betriebs gehen vor
+  const webKat = e.betreiberAngebot || e.typ === 'automat' ? [] : (e.vonWebsite?.angebot || []).filter((k) => KATEGORIEN[k] && !kat.has(k));
+  if (webKat.length) { webKat.forEach((k) => kat.add(k)); e.webKat = webKat; ergaenztMerken(e, 'angebot', e.vonWebsite.quelle('angebot'), e.vonWebsite.stand); }
   e.kat = Object.keys(KATEGORIEN).filter((k) => (e.betreiberAngebot ? e.betreiberAngebot.includes(k) : kat.has(k)));
+  // Kurze Selbstbeschreibung von der Website des Hofs: nur wenn es keine andere Beschreibung gibt; erst hier, damit aus ihrem
+  // Wortlaut keine Kategorien abgeleitet werden (das Sortiment liest der Website-Lauf mit engeren Regeln selbst)
+  if (e.vonWebsite?.beschreibung && !e.beschreibung && e.typ !== 'automat') { e.beschreibung = e.vonWebsite.beschreibung; ergaenztMerken(e, 'beschreibung', e.vonWebsite.quelle('beschreibung'), e.vonWebsite.stand); }
+  delete e.vonWebsite;
   e.adresse = [e.strasse, [e.plz, e.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ') || `bei ${e.ortNah} (${e.plzNah})`;
   const w = e.oeffnungszeiten ? parse(e.oeffnungszeiten) : null;
   e.sonntag = !!(w && w[6].length);
@@ -478,6 +508,13 @@ for (const e of eintraege) {
   if (automatLeer(e, ART_KAT[e.art])) e.leer = true;
 }
 
+// ---------- Fotos aus Wikimedia Commons (OSM-Angaben image/wikimedia_commons; data/fotos-osm.json, scripts/fotos-osm.mjs) ----------
+// Nur CC0, CC BY und CC BY-SA; Urheber und Lizenz stehen auf der Hofseite neben dem Bild. e.foto nur gesetzt, wenn es eines gibt.
+const fotosOsm = existsSync(join(ROOT, 'data', 'fotos-osm.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'fotos-osm.json'), 'utf8')) : {};
+for (const e of eintraege) {
+  const f = e.osm && fotosOsm[e.osm];
+  if (f && /^\/bilder\/[nwr]\d+-[0-9a-f]{8}\.jpg$/.test(f.datei) && /^CC(0| BY)/.test(f.lizenz) && f.lizenzUrl && f.quelle) e.foto = f;
+}
 // ---------- Vollständigkeit eines Eintrags (für Formular, Outreach und Betreiber) ----------
 const VOLLSTAENDIGKEIT = [
   ['name', 'Name', (e) => !!e.name],
@@ -488,7 +525,7 @@ const VOLLSTAENDIGKEIT = [
   ['angebot', 'Sortiment', (e) => !!e.kat.length],
   ['bezahlen', 'Bezahlen', (e) => !!e.zahlung?.length],
   ['beschreibung', 'Beschreibung', (e) => !!e.beschreibung],
-  ['fotos', 'Fotos', (e) => !!e.fotos?.length],
+  ['fotos', 'Fotos', (e) => !!(e.fotos?.length || e.foto)],
 ];
 for (const e of eintraege) {
   const fehlt = VOLLSTAENDIGKEIT.filter(([, , ok]) => !ok(e)).map(([k]) => k);

@@ -11,6 +11,7 @@ import PLZ_TEXT from './generated/plz.js';
 import EINTRAEGE_TEXT from './generated/eintraege.js';
 import KATEGORIEN from './generated/kategorien.json';
 import { kachelAntwort, kartenHochladen } from './kacheln.js';
+import { bildAntwort, bilderVerwalten } from './bilder.js';
 import ORTE_TEXT from './generated/orte.js';
 import ROUTEN from './generated/routen.json';
 import VOLLSTAENDIGKEIT from './generated/vollstaendigkeit.json';
@@ -479,6 +480,7 @@ async function verwaltung(request, env, url, ctx) {
   const keinCache = (r) => { r.headers.set('Cache-Control', 'no-store'); return r; };
   const teil = url.pathname.replace('/api/verwaltung/', '');
   if (teil === 'karten') return kartenHochladen(request, env, url);
+  if (teil === 'bilder') return bilderVerwalten(request, env, url);
   // Welche Secrets und Bindungen sind gesetzt? (nur ja/nein, nie Werte)
   if (teil === 'einrichtung') {
     return keinCache(json({ secrets: Object.fromEntries(['ADMIN_TOKEN', 'RESEND_API_KEY', 'TURNSTILE_SECRET', 'TURNSTILE_SECRET_KEY', 'TURNSTILE_SITE_KEY', 'MAIL_ABSENDER'].map((k) => [k, !!env[k]])),
@@ -737,6 +739,7 @@ export default {
       if (bot) ctx.waitUntil(schema(env).then(() => botZaehlen(env, bot)).catch(() => {}));
       return kachelAntwort(request, env, ctx, url);
     }
+    if (url.pathname.startsWith('/bilder/')) return bildAntwort(request, env, ctx, url);
     if (url.pathname.startsWith('/api/verwaltung/')) return verwaltung(request, env, url, ctx);
     if (url.pathname.startsWith('/api/betrieb/')) return betriebApi(request, env, url, ctx, H);
     if (url.pathname === '/api/neuigkeiten') return neuigkeitenApi(url, env, H);

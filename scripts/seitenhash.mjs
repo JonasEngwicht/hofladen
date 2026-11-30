@@ -7,7 +7,7 @@ export const HASH_VERSION = 2;
 // Hofseiten: nur Angaben des Eintrags selbst. Nachbarlisten, Ortslinks, Saison- und Datumsblöcke bleiben draußen.
 export const KERN_FELDER = ['titelSeite', 'titel', 'name', 'art', 'typ', 'adresse', 'strasse', 'plz', 'ortAnzeige', 'lat', 'lon', 'lageUngefaehr',
   'telefon', 'email', 'website', 'facebook', 'instagram', 'betreiber', 'oeffnungszeiten', 'oeffnungszeiten_text', 'kat', 'bio', 'verband',
-  'zahlung', 'selbstbedienung', 'beschreibung', 'fotos', 'urlaub', 'saisonHinweis', 'gepflegt', 'geprueft', 'haltestelle', 'quelle', 'osm',
+  'zahlung', 'selbstbedienung', 'beschreibung', 'fotos', 'foto', 'urlaub', 'saisonHinweis', 'gepflegt', 'geprueft', 'haltestelle', 'quelle', 'osm',
   'quelleUrl', 'ergaenzt', 'letztePruefung', 'duenn', 'leer'];
 export function hofKern(e, extra = {}) {
   const kern = {};
