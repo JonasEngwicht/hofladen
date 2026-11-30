@@ -1,0 +1,403 @@
+// Auswertung der eigenen Website eines Hofs: Öffnungszeiten (OSM-Format oder Freitext), Sortiment, Bezahlarten,
+// kurze Selbstbeschreibung, Telefon und E-Mail. Nur reine Funktionen ohne Netz (Abruf: scripts/oeffnungszeiten-websites.mjs),
+// damit jede Regel testbar ist (tests/hofwebsite.test.mjs).
+// Grundsatz: nur übernehmen, was auf der Seite wirklich steht. Bei Zweifel (mehrere Standorte, widersprüchliche Zeiten,
+// Online-Shop, fremde Seite) lieber nichts.
+import { parse as ohParse } from '../static/oh.js';
+
+// Verzeichnisse, Portale und soziale Netzwerke: dort stehen keine Betreiberangaben bzw. Abruf nicht erlaubt
+export const FREMD = /(^|\.)(facebook|instagram|google|goo\.gl|hofladen-bauernladen|regiomat|milchtankstellen|mein-bauernhof|wikipedia|youtube|linkedin|tiktok|ebay|kleinanzeigen|dein-bauernladen|landservice|regionalbewegung|bioland|demeter|naturland|marktschwaermer|solidarische-landwirtschaft|einkaufen-auf-dem-bauernhof|heimischehoflaeden|hofladenfinder|dasoertliche|gelbeseiten|11880|tripadvisor|yelp|linktr|wixsite|jimdosite|business\.site|booking|komoot|outdooractive)\./i;
+
+// ---------- Text-Parser für deutsche Öffnungszeiten ----------
+const TAG = {
+  montag: 0, mo: 0, dienstag: 1, di: 1, mittwoch: 2, mi: 2, donnerstag: 3, do: 3,
+  freitag: 4, fr: 4, samstag: 5, sa: 5, sonnabend: 5, sonntag: 6, so: 6,
+};
+const OSM_TAG = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const TAG_RE = '(?:montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonnabends?|sonntags?|mo|di|mi|do|fr|sa|so)\\.?';
+const ZEIT_RE = '(?:2[0-4]|[01]?\\d)(?:[:.][0-5]\\d)?(?!\\d)';
+const SPANNE_RE = `${ZEIT_RE}\\s*(?:uhr\\s*)?(?:-|bis)\\s*${ZEIT_RE}`;
+const TAGSPEC_RE = `(?:täglich|${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?(?:\\s*(?:,|und|&|\\+)\\s*${TAG_RE}(?:\\s*(?:-|bis)\\s*${TAG_RE})?)*)`;
+const REGEL = new RegExp(`(?<![a-zäöüß])(${TAGSPEC_RE})\\s*[:.]?\\s*(?:von\\s+)?((?:${SPANNE_RE}(?:\\s*uhr)?(?:\\s*(?:,|und|&|/|;)?\\s*(?=${ZEIT_RE}\\s*(?:uhr\\s*)?(?:-|bis))\\s*)?)+|geschlossen|ruhetag|zu(?![a-zäöüß]))`, 'gi');
+const MONATE = /(?<![a-zäöüß])(januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember|saison|sommer|winter|ferien|erntezeit|spargelzeit|ostern|weihnachten|advent|feiertag\w*|heiligabend|silvester)(?![a-zäöüß])/i;
+
+function tagIndex(w) { return TAG[w.toLowerCase().replace(/\.$/, '').replace(/s$/, '')] ?? TAG[w.toLowerCase().replace(/\.$/, '')]; }
+function zeit(z) {
+  const m = z.match(/^(\d{1,2})(?:[:.](\d{2}))?$/);
+  if (!m) return null;
+  const h = +m[1], min = +(m[2] || 0);
+  if (h > 24 || min > 59) return null;
+  return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+}
+function tageAus(spec) {
+  const s = spec.toLowerCase();
+  if (s.startsWith('täglich')) return [0, 1, 2, 3, 4, 5, 6];
+  const tage = new Set();
+  for (const teil of s.split(/\s*(?:,|und|&|\+)\s*/)) {
+    const [a, b] = teil.split(/\s*(?:-|bis)\s*/);
+    const ia = tagIndex(a), ib = b ? tagIndex(b) : ia;
+    if (ia == null || ib == null) return null;
+    for (let i = ia; ; i = (i + 1) % 7) { tage.add(i); if (i === ib) break; }
+  }
+  return [...tage];
+}
+
+// Text → opening_hours. null, wenn nichts Sicheres dasteht. Derselbe Wochentag mit zwei verschiedenen Angaben
+// (z. B. Hofladen und Hofcafé im selben Abschnitt) gilt als widersprüchlich → null.
+export function textZuOsm(text) {
+  const t = text.replace(/[–—‒−]/g, '-').replace(/\s+/g, ' ');
+  const woche = Array.from({ length: 7 }, () => null);
+  let treffer = 0;
+  for (const m of t.matchAll(REGEL)) {
+    const tage = tageAus(m[1]);
+    if (!tage) continue;
+    let intervalle;
+    if (/^(geschlossen|ruhetag|zu)$/i.test(m[2].trim())) intervalle = [];
+    else {
+      intervalle = [];
+      for (const sp of m[2].matchAll(new RegExp(`(${ZEIT_RE})\\s*(?:uhr\\s*)?(?:-|bis)\\s*(${ZEIT_RE})`, 'gi'))) {
+        const von = zeit(sp[1]), bis = zeit(sp[2]);
+        if (!von || !bis || bis <= von) return null; // unplausibel → lieber nichts
+        intervalle.push(`${von}-${bis}`);
+      }
+      if (!intervalle.length) continue;
+    }
+    for (const d of tage) {
+      if (woche[d] && woche[d].join() !== intervalle.join()) return null; // widersprüchlich
+      woche[d] = intervalle;
+    }
+    treffer++;
+  }
+  if (!treffer || woche.every((w) => !w || !w.length)) return null;
+  // Gleiche aufeinanderfolgende Tage zusammenfassen
+  const regeln = [];
+  for (let i = 0; i < 7;) {
+    const w = woche[i];
+    if (!w || !w.length) { i++; continue; }
+    let j = i;
+    while (j + 1 < 7 && woche[j + 1] && woche[j + 1].join() === w.join()) j++;
+    regeln.push(`${OSM_TAG[i]}${j > i ? `-${OSM_TAG[j]}` : ''} ${w.join(',')}`);
+    i = j + 1;
+  }
+  const oh = regeln.join('; ');
+  return plausibel(oh) ? oh : null;
+}
+
+// Leere oder unsinnige Spannen (z. B. 00:00-00:00 aus Website-Baukästen) verwerfen
+export function plausibel(oh) {
+  if (!oh || !ohParse(oh)) return false;
+  for (const m of oh.matchAll(/(\d{2}):(\d{2})-(\d{2}):(\d{2})/g)) {
+    const von = +m[1] * 60 + +m[2], bis = +m[3] * 60 + +m[4];
+    if (bis <= von && !(bis === 0 && von > 0)) return false;
+  }
+  return true;
+}
+
+// ---------- HTML ----------
+const NAMEN = { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß',
+  ndash: '-', mdash: '-', hellip: '…', bdquo: '„', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»', eacute: 'é', egrave: 'è', shy: '', euro: '€', middot: '·', bull: '•' };
+export function entitaeten(s) {
+  return String(s)
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16) || 32))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d || 32))
+    .replace(/&([a-zA-Z]+);/g, (m, n) => NAMEN[n] ?? ' ')
+    .replace(/­/g, '').replace(/ /g, ' ');
+}
+export function htmlZuText(html) {
+  return entitaeten(html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|template|iframe)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>|<\/(p|div|li|tr|h\d|section|article|dt|dd|ul|ol|table|header|footer|nav|address)>/gi, '\n')
+    .replace(/<\/t[dh]>/gi, ' ')
+    .replace(/<[^>]+>/g, ' '))
+    .replace(/[–—‒−]/g, '-')
+    .replace(/[ \t\r\f\v]+/g, ' ').replace(/ ?\n\s*/g, '\n');
+}
+
+const SCHEMA_TAG = { monday: 'Mo', tuesday: 'Tu', wednesday: 'We', thursday: 'Th', friday: 'Fr', saturday: 'Sa', sunday: 'Su' };
+export function ausJsonLd(html) {
+  const ergebnis = {};
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let d; try { d = JSON.parse(m[1].trim()); } catch { continue; }
+    const stapel = [d];
+    while (stapel.length) {
+      const o = stapel.pop();
+      if (!o || typeof o !== 'object') continue;
+      if (Array.isArray(o)) { stapel.push(...o); continue; }
+      if (o.openingHours && !ergebnis.oeffnungszeiten) {
+        const oh = (Array.isArray(o.openingHours) ? o.openingHours : [o.openingHours]).join('; ');
+        if (plausibel(oh)) ergebnis.oeffnungszeiten = oh;
+      }
+      if (o.openingHoursSpecification && !ergebnis.oeffnungszeiten) {
+        const woche = Array.from({ length: 7 }, () => []);
+        for (const s of [].concat(o.openingHoursSpecification)) {
+          if (!s || s.validFrom || s.validThrough) continue;
+          const von = zeit(String(s.opens || '').slice(0, 5)), bis = zeit(String(s.closes || '').slice(0, 5));
+          if (!von || !bis || bis <= von) continue;
+          for (const t of [].concat(s.dayOfWeek || [])) {
+            const k = String(t).split('/').pop().toLowerCase();
+            const i = OSM_TAG.indexOf(SCHEMA_TAG[k]);
+            if (i >= 0) woche[i].push(`${von}-${bis}`);
+          }
+        }
+        const text = woche.map((w, i) => (w.length ? `${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][i]} ${w.join(', ')}` : '')).filter(Boolean).join('; ');
+        const oh = text && textZuOsm(text);
+        if (oh) ergebnis.oeffnungszeiten = oh;
+      }
+      if (o.telephone && !ergebnis.telefon) ergebnis.telefon = String(o.telephone).trim();
+      if (o.email && !ergebnis.email) ergebnis.email = String(o.email).replace(/^mailto:/, '').trim();
+      for (const v of Object.values(o)) if (v && typeof v === 'object') stapel.push(v);
+    }
+  }
+  return ergebnis;
+}
+
+// Postleitzahlen mit Ortsnamen im Text (für „mehrere Standorte“ und den Bezug zum Eintrag)
+export const plzImText = (text) => new Set([...text.matchAll(/(?<!\d)(\d{5})\s+[A-ZÄÖÜ][a-zäöüß]/g)].map((m) => m[1]));
+
+const STICHWORT = /öffnungszeit|oeffnungszeit|geöffnet|verkaufszeit|ladenöffnung|ladenzeit|hofladenzeit/gi;
+const ZEILE_ZEIT = new RegExp(`(?<![a-zäöüß\\d])(?:${ZEIT_RE}\\s*(?:uhr|h(?![a-zäöüß]))|${ZEIT_RE}\\s*(?:-|bis)\\s*${ZEIT_RE})`, 'i');
+const ZEILE_TAG = new RegExp(`(?<![a-zäöüß])(?:täglich|werktags|wochentags|${TAG_RE})(?![a-zäöüß])`, 'i');
+const ABSPRACHE = /nach (telefonischer |vorheriger |tel\. )?(vereinbarung|absprache|anmeldung)|rund um die uhr|24\s*(stunden|h)(?![a-zäöüß])/i;
+
+// Freitext der Öffnungszeiten aus einem Abschnitt: die zusammenhängenden Zeilen mit Tagen, Uhrzeiten, Monaten oder
+// „nach Vereinbarung“ direkt nach dem Stichwort. Höchstens 200 Zeichen, sonst nichts (zu lang = vermutlich mehr als nur Zeiten).
+export function zeitenText(fenster) {
+  const zeilen = fenster.split('\n').map((z) => z.trim()).filter(Boolean);
+  const gut = [];
+  let vorlauf = 0;
+  for (const z of zeilen.slice(1)) { // erste Zeile enthält das Stichwort; ihr Rest folgt unten
+    const passt = z.length <= 90 && (ZEILE_ZEIT.test(z) || ZEILE_TAG.test(z) || ABSPRACHE.test(z) || (MONATE.test(z) && /\d|bis|-/.test(z)));
+    if (passt) gut.push(z);
+    else if (gut.length) break;
+    else if (++vorlauf > 2 || z.length > 60) break;
+  }
+  // Angabe in derselben Zeile wie das Stichwort („Öffnungszeiten: nach Vereinbarung“)
+  const erste = (zeilen[0] || '').replace(/^.*?(öffnungszeit(en)?|oeffnungszeit(en)?|geöffnet|verkaufszeit(en)?|ladenöffnung(szeiten)?|ladenzeit(en)?)\s*(des hofladens|hofladen|im hofladen|unseres hofladens)?\s*[:.-]?\s*/i, '');
+  if (erste && erste.length <= 90 && (ZEILE_ZEIT.test(erste) || ABSPRACHE.test(erste)) && (ZEILE_TAG.test(erste) || ABSPRACHE.test(erste))) gut.unshift(erste);
+  if (!gut.length) return null;
+  // Zeile, die nur aus Tagen besteht, mit der folgenden verbinden („Montag“ / „9-18 Uhr“)
+  const teile = [];
+  for (const z of gut) {
+    const vor = teile[teile.length - 1];
+    if (vor && !ZEILE_ZEIT.test(vor) && !ABSPRACHE.test(vor) && !/geschlossen|ruhetag/i.test(vor)) teile[teile.length - 1] = `${vor.replace(/[:\s]+$/, '')}: ${z}`;
+    else teile.push(z);
+  }
+  const text = teile.join('; ').replace(/\s+/g, ' ').replace(/\s*[;,:]\s*$/, '').trim();
+  if (!(ZEILE_ZEIT.test(text) || ABSPRACHE.test(text))) return null;
+  if (ZEILE_ZEIT.test(text) && !ZEILE_TAG.test(text) && !ABSPRACHE.test(text)) return null; // Uhrzeit ohne Tag sagt nichts
+  if (text.length > 200 || text.length < 8 || /�/.test(text)) return null;
+  return text;
+}
+
+// Öffnungszeiten aus dem sichtbaren Text einer Seite. Ergebnis: { oeffnungszeiten } (sicher umgewandelt),
+// { oeffnungszeiten_text } (Freitext, z. B. saisonale Zeiten), { mehrereStandorte } oder {}.
+export function zeitenAusText(text) {
+  if (plzImText(text).size > 1) return { mehrereStandorte: true }; // Zeiten gehören evtl. zu einem anderen Standort
+  let freitext = null, n = 0;
+  for (const m of text.matchAll(STICHWORT)) {
+    if (++n > 8) break;
+    const anfang = text.lastIndexOf('\n', m.index) + 1;
+    const fenster = text.slice(anfang, m.index + 500);
+    const ab = text.slice(m.index, m.index + 500);
+    const saisonal = MONATE.test(ab.slice(0, 350));
+    if (!saisonal) {
+      const oh = textZuOsm(ab);
+      if (oh) return { oeffnungszeiten: oh };
+      // Zeiten erkannt, aber widersprüchlich (zwei Bereiche im selben Abschnitt): nichts übernehmen
+      if ([...ab.replace(/\s+/g, ' ').matchAll(REGEL)].length >= 2) return { widerspruch: true };
+    }
+    freitext ??= zeitenText(fenster);
+    if (freitext) break;
+  }
+  return freitext ? { oeffnungszeiten_text: freitext } : {};
+}
+
+export function kontakteAusHtml(html) {
+  const r = {};
+  const tel = html.match(/href=["']tel:([+\d][\d\s/()-]{5,})["']/i);
+  if (tel) r.telefon = tel[1].replace(/\s+/g, ' ').trim();
+  const mail = html.match(/href=["']mailto:([^"'?]+@[^"'?]+)["'?]/i);
+  if (mail) { try { r.email = decodeURIComponent(mail[1]).trim(); } catch { /* kaputte Kodierung */ } }
+  return r;
+}
+
+// ---------- Selbstbeschreibung (Meta-Beschreibung der Startseite) ----------
+const attribut = (tag, name) => { const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i')); return m ? (m[1] ?? m[2]) : null; };
+export function metaAngaben(html) {
+  const r = {};
+  const t = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  if (t) r.titel = entitaeten(t[1]).replace(/\s+/g, ' ').trim();
+  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const name = (attribut(m[0], 'name') || attribut(m[0], 'property') || '').toLowerCase();
+    const inhalt = attribut(m[0], 'content');
+    if (!inhalt) continue;
+    if (name === 'description') r.beschreibung ??= entitaeten(inhalt).replace(/\s+/g, ' ').trim();
+    if (name === 'og:description') r.og ??= entitaeten(inhalt).replace(/\s+/g, ' ').trim();
+  }
+  return r;
+}
+const HOF_WORT = /hof|laden|bauer|landwirt|direktvermarkt|imker|honig|obst|gemüse|eier|fleisch|wurst|milch|käse|wein|gärtner|bio|regional|erzeug|mühle|fisch|kartoffel|spargel|erdbeer|familienbetrieb|ernte|metzger|geflügel|solawi|ziegen|schaf|rind/i;
+const MUELL = /cookie|javascript|wordpress|just another|domain|hosting|jimdo|wix\.com|lorem ipsum|coming soon|baustelle|wartung|404|nicht gefunden|not found|homepage-?baukasten|webdesign|\bseo\b|impressum|datenschutz|warenkorb|versandkosten|online-?shop|onlineshop|jetzt bestellen|jetzt kaufen|gratis versand|\bshop\b|ferienwohnung|hotel|zimmer|\bcamping/i;
+const DEUTSCH = /(?<![a-zäöüß])(und|der|die|das|mit|vom|aus|für|wir|unser|unsere|in|auf|bei|ist|sind)(?![a-zäöüß])/i;
+// Kurze Selbstbeschreibung: die Meta-Beschreibung, die der Hof seiner Startseite gegeben hat. Nur deutsche, hofbezogene Texte
+// ohne Shop-/Technik-Floskeln; höchstens 240 Zeichen, an der Satzgrenze gekürzt (sonst mit „…“).
+export function selbstbeschreibung(html) {
+  const m = metaAngaben(html);
+  for (let s of [m.beschreibung, m.og]) {
+    if (!s) continue;
+    s = s.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}✓✔►▶★☆•|]+/gu, ' ').replace(/\s+/g, ' ').replace(/\s+([.,!?])/g, '$1').trim();
+    if (s.length < 50 || /�|[<>{}]|https?:|www\./.test(s) || MUELL.test(s) || !HOF_WORT.test(s) || !DEUTSCH.test(s)) continue;
+    if ((s.match(/,/g) || []).length > 8) continue; // Stichwortlisten für Suchmaschinen
+    if (s.length > 240) {
+      const satz = s.slice(0, 240).match(/^[\s\S]*[.!?](?=\s|$)/);
+      if (satz && satz[0].length >= 80) s = satz[0];
+      else s = `${s.slice(0, 230).replace(/\s+\S*$/, '').replace(/[,;:–-]+$/, '')} …`;
+    }
+    return s;
+  }
+  return null;
+}
+
+// ---------- Sortiment ----------
+// Bewusst enger als KAT_REGELN im Build: nur eindeutige deutsche Warenbezeichnungen als ganzes Wort.
+const W = (liste) => new RegExp(`(?<![a-zäöüß-])(?:${liste})(?![a-zäöüß])`, 'i');
+export const PRODUKT_WEB = [
+  ['eier', W('eier|eiern|freilandeier|bio-?eier|hühnereier|wachteleier|frische eier')],
+  ['milch', W('milch|rohmilch|frischmilch|heumilch|vorzugsmilch|joghurt|quark|milchprodukte')],
+  ['kaese', W('käse|ziegenkäse|schafskäse|frischkäse|bergkäse|käsesorten|käsespezialitäten|hofkäse')],
+  ['fleisch', W('fleisch|rindfleisch|schweinefleisch|lammfleisch|wurst|wurstwaren|wurstspezialitäten|schinken|fleischwaren|bratwurst|bratwürste|dosenwurst|hausmacher wurst')],
+  ['gemuese', W('gemüse|spargel|salate|tomaten|gurken|kürbisse|zwiebeln|möhren|karotten|frischgemüse')],
+  ['obst', W('obst|äpfel|birnen|erdbeeren|kirschen|himbeeren|heidelbeeren|zwetschgen|pflaumen|beerenobst|tafeläpfel')],
+  ['kartoffeln', W('kartoffeln|speisekartoffeln|frühkartoffeln')],
+  ['honig', W('honig|blütenhonig|waldhonig|imkerhonig|honigsorten|rapshonig')],
+  ['brot', W('brot|bauernbrot|holzofenbrot|backwaren|brötchen|steinofenbrot')],
+  ['getraenke', W('säfte|apfelsaft|fruchtsäfte|traubensaft|weine|most|apfelwein|apfelsaftschorle|direktsaft')],
+  ['blumen', W('schnittblumen|blumen zum selberschneiden|blumen zum selbstschneiden|tulpen|sonnenblumen|blumensträuße')],
+  ['weihnachtsbaeume', W('weihnachtsbäume|weihnachtsbaum|christbäume|christbaum|tannenbäume|nordmanntannen')],
+  ['gefluegel', W('geflügel|hähnchen|puten|gänse|enten|suppenhühner|weidegänse|freilandhähnchen|geflügelfleisch')],
+  ['wild', W('wildfleisch|wildbret|wildspezialitäten|wildprodukte|hirschfleisch|rehfleisch|wildschweinfleisch')],
+  ['fisch', W('forellen|karpfen|räucherfisch|saiblinge|räucherforellen|frischfisch')],
+  ['nudeln', W('nudeln|eiernudeln|teigwaren|spätzle|hofnudeln')],
+  ['marmelade', W('marmelade|marmeladen|konfitüre|konfitüren|fruchtaufstrich|fruchtaufstriche|gelees')],
+];
+const AUSLOESER = /(?<![a-zäöüß])(unser(?:e[mnrs]?)?\s+(?:sortiment|angebot|produkte|hofladen|hofprodukte|erzeugnisse)|im\s+hofladen|in\s+unserem\s+(?:hof)?laden|wir\s+bieten|bieten\s+wir|bei\s+uns\s+(?:gibt\s+es|erhalten|bekommen|finden|können\s+sie|kaufen)|aus\s+eigener\s+(?:erzeugung|herstellung|produktion|schlachtung|imkerei|landwirtschaft|ernte|aufzucht)|ab\s+hof|verkaufen\s+wir|wir\s+verkaufen|aus\s+eigenem\s+anbau|hofeigene[nrs]?)/gi;
+const KEIN_ANGEBOT = /rezept|zutaten|gramm|\d\s?g\b|\d\s?ml\b|esslöffel|teelöffel|speisekarte|frühstück|mittagstisch|brunch|kuchenbuffet/i;
+// Sortiment laut Website: Warenbezeichnungen, die direkt bei einer Aussage über das eigene Angebot stehen
+// („In unserem Hofladen …“, „Wir bieten …“, „aus eigener Erzeugung“) – höchstens 220 Zeichen danach, im selben Absatz.
+// Rezepte und Speisekarten zählen nicht. Dazu die Selbstbeschreibung der Startseite (nur wenn sie als Hoftext durchgeht).
+export function sortimentAusText(text, beschreibung = '') {
+  const kat = new Set();
+  const stellen = [];
+  for (const m of text.matchAll(AUSLOESER)) {
+    const ende = (() => { const leer = text.indexOf('\n\n', m.index); const e = m.index + 220; return leer >= 0 && leer < e ? leer : e; })();
+    const fenster = text.slice(m.index, ende).split('\n').slice(0, 3).join(' ');
+    if (KEIN_ANGEBOT.test(fenster)) continue;
+    stellen.push(fenster);
+  }
+  if (beschreibung && !KEIN_ANGEBOT.test(beschreibung)) stellen.push(beschreibung);
+  for (const s of stellen) for (const [k, re] of PRODUKT_WEB) if (re.test(s) && !new RegExp(`(?:kein|keine|keinen|ohne)\\s+(?:\\S+\\s+)?${re.source}`, 'i').test(s)) kat.add(k);
+  return [...kat];
+}
+
+// ---------- Bezahlarten ----------
+const SHOP = /warenkorb|zur kasse|versandkosten|woocommerce|shopify|in den warenkorb|checkout|lieferadresse/i;
+// Nur ausdrückliche Aussagen zum Bezahlen vor Ort. Seiten mit Online-Shop zählen nicht (dort geht es um den Versand).
+export function zahlungAusText(text) {
+  if (SHOP.test(text)) return [];
+  const z = new Set();
+  for (const m of text.matchAll(/[^\n.!?]{0,160}(?:bezahl|zahlung|zahlen|ec-karte|girocard|bargeld|nur bar)[^\n.!?]{0,160}/gi)) {
+    const s = m[0];
+    if (/paypal|überweisung|vorkasse|rechnung|lastschrift|versand|bestell|online/i.test(s)) continue; // Bestellungen, nicht der Laden
+    const nein = /(?:kein|keine|nicht|leider)\b[^.]{0,40}(?:karte|ec|girocard)|(?:karte|ec|girocard)[^.]{0,30}nicht möglich|nur\s+bar|ausschließlich\s+bar|nur\s+barzahlung/i.test(s);
+    if (/nur\s+bar|ausschließlich\s+bar|nur\s+barzahlung|nur\s+mit\s+bargeld|nur\s+bargeld/i.test(s)) z.add('bar');
+    if (nein) continue;
+    if (/(?<![a-zäöüß])(ec-?karte|ec-?zahlung|ec-?cash|girocard|girokarte)(?![a-zäöüß])/i.test(s)) z.add('girocard');
+    if (/(?<![a-zäöüß])(kreditkarte|visa|mastercard)(?![a-zäöüß])/i.test(s)) z.add('kreditkarte');
+    if (/kontaktlos|apple pay|google pay/i.test(s)) z.add('kontaktlos');
+    if (/(?<![a-zäöüß])(barzahlung|bargeld|bar und|in bar|bar oder)(?![a-zäöüß])/i.test(s)) z.add('bar');
+  }
+  return ['bar', 'girocard', 'kreditkarte', 'kontaktlos'].filter((k) => z.has(k));
+}
+
+// ---------- Bezug der Seite zum Eintrag ----------
+const ALLGEMEIN = new Set(['hofladen', 'bauernladen', 'bauernhof', 'hofverkauf', 'direktvermarktung', 'biohof', 'bioland', 'landwirtschaft', 'imkerei', 'hofcafe', 'gärtnerei', 'gaertnerei', 'obsthof', 'familie', 'regiomat', 'milchtankstelle', 'eierautomat', 'automat', 'landhandel', 'hofkäserei', 'demeter', 'naturland', 'geflügelhof', 'spargelhof', 'weingut', 'metzgerei', 'bäckerei']);
+const falten = (s) => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+// Gehört die abgerufene Website wirklich zu diesem Eintrag? Ja, wenn die Postleitzahl des Eintrags auf einer der Seiten steht
+// oder ein kennzeichnendes Wort des Namens (kein Gattungswort, kein Ortsname) in Domain oder Seitentitel vorkommt.
+export function bezug(e, seiten) {
+  const plz = [e.plz, e.plzNah].filter((p) => /^\d{5}$/.test(p || ''));
+  for (const s of seiten) { const gefunden = plzImText(s.text); if (plz.some((p) => gefunden.has(p))) return 'plz'; }
+  const ort = new Set(falten(`${e.ort || ''} ${e.ortNah || ''}`).split(/[^a-z]+/));
+  const worte = falten(e.name).split(/[^a-z]+/).filter((w) => w.length >= 5 && !ALLGEMEIN.has(w) && !ort.has(w));
+  if (!worte.length) return null;
+  const host = falten(new URL(seiten[0].url).host).replace(/[^a-z]/g, '');
+  const titel = falten(seiten[0].titel || '');
+  if (worte.some((w) => host.includes(w) || titel.includes(w))) return 'name';
+  return null;
+}
+
+const GEPARKT = /domain (steht|ist) zum verkauf|diese domain (kaufen|erwerben|steht)|domain kaufen|buy this domain|domain is for sale|sedo\.com|parkingcrew|hier entsteht (eine|in kürze)|this domain|domain wurde (gekündigt|registriert)|webseite ist (zurzeit|derzeit) nicht erreichbar|site is under construction|bald für sie da/i;
+export const geparkt = (text) => GEPARKT.test(text.slice(0, 3000)) || text.replace(/\s+/g, ' ').trim().length < 80;
+
+// Unterseiten, die sich lohnen (höchstens `max`, gleiche Domain): zuerst Öffnungszeiten/Hofladen, dann Sortiment, dann Kontakt, zuletzt Impressum
+export function unterseiten(html, basisUrl, max = 3) {
+  const basis = new URL(basisUrl);
+  const rang = (s) => (/öffnungszeit|oeffnungszeit/i.test(s) ? 0 : /hofladen|laden(?![a-z]*zeile)|verkauf/i.test(s) ? 1 : /sortiment|angebot|produkte|unsere-?erzeugnisse/i.test(s) ? 2 : /kontakt|anfahrt/i.test(s) ? 3 : /impressum/i.test(s) ? 4 : -1);
+  const gefunden = new Map();
+  for (const [, href, txt] of html.matchAll(/<a\b[^>]*\bhref=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    let u; try { u = new URL(entitaeten(href), basis); } catch { continue; }
+    if (!/^https?:$/.test(u.protocol) || u.host !== basis.host || /\.(pdf|jpe?g|png|zip|docx?|webp|gif)$/i.test(u.pathname)) continue;
+    if (/warenkorb|cart|checkout|login|konto|account|wp-admin|feed/i.test(u.pathname)) continue;
+    u.hash = '';
+    const ziel = u.toString();
+    if (ziel.replace(/\/$/, '') === basis.toString().replace(/\/$/, '')) continue;
+    const r = rang(`${u.pathname} ${txt.replace(/<[^>]+>/g, ' ')}`);
+    if (r < 0) continue;
+    if (!gefunden.has(ziel) || gefunden.get(ziel) > r) gefunden.set(ziel, r);
+  }
+  // je Rang höchstens zwei, damit neben den Zeiten auch Sortiment und Kontakt drankommen
+  const proRang = {};
+  return [...gefunden].sort((a, b) => a[1] - b[1]).filter(([, r]) => (proRang[r] = (proRang[r] || 0) + 1) <= 2).slice(0, max).map(([u]) => u);
+}
+
+// ---------- Gesamtauswertung für einen Eintrag ----------
+// seiten: [{ url, html }] (Startseite zuerst). e: Eintrag (name, plz, plzNah, ort, ortNah, typ).
+// geteilt: Anzahl der Einträge, die dieselbe Domain nennen.
+// Ergebnis: { felder: { feld: wert }, quellen: { feld: url }, hinweis? }
+export function auswerten(e, seiten, { geteilt = 1 } = {}) {
+  const s = seiten.map((x) => ({ ...x, text: x.text ?? htmlZuText(x.html), titel: x.titel ?? metaAngaben(x.html).titel }));
+  if (!s.length || geparkt(s[0].text)) return { felder: {}, quellen: {}, hinweis: 'geparkt' };
+  const felder = {}, quellen = {};
+  const setze = (f, wert, url) => { if (felder[f] == null) { felder[f] = wert; quellen[f] = url; } };
+  const b = bezug(e, s);
+  if (!b) return { felder, quellen, hinweis: 'kein Bezug' };
+  const automat = e.typ === 'automat';
+  let hinweis = null;
+  for (const x of s) {
+    const ld = ausJsonLd(x.html);
+    // Automaten: Website-Zeiten gelten meist für den Laden. Geteilte Domains und Seiten über Marktstände/Filialen: Zuordnung unsicher.
+    if (!automat && geteilt <= 1) {
+      if (ld.oeffnungszeiten) { setze('oeffnungszeiten', ld.oeffnungszeiten, x.url); felder.methode ??= 'schema.org'; }
+      if (!/markt|maerkt|märkt|verkaufsst|filial|standort|wochenm/i.test(x.url)) {
+        const z = zeitenAusText(x.text);
+        if (z.oeffnungszeiten && felder.oeffnungszeiten == null && felder.oeffnungszeiten_text == null) { setze('oeffnungszeiten', z.oeffnungszeiten, x.url); felder.methode = 'text'; }
+        else if (z.oeffnungszeiten_text && felder.oeffnungszeiten == null) setze('oeffnungszeiten_text', z.oeffnungszeiten_text, x.url);
+        else if (z.widerspruch || z.mehrereStandorte) hinweis ??= z.widerspruch ? 'widerspruch' : 'mehrere Standorte';
+      }
+    }
+    const k = { ...kontakteAusHtml(x.html), ...(ld.telefon ? { telefon: ld.telefon } : {}), ...(ld.email ? { email: ld.email } : {}) };
+    if (geteilt <= 3) for (const f of ['telefon', 'email']) if (k[f]) setze(f, k[f], x.url);
+  }
+  // sicher umgewandelte Zeiten gehen vor Freitext
+  if (felder.oeffnungszeiten && felder.oeffnungszeiten_text) { delete felder.oeffnungszeiten_text; delete quellen.oeffnungszeiten_text; }
+  if (!automat && geteilt <= 3) {
+    const besch = selbstbeschreibung(s[0].html);
+    if (besch) setze('beschreibung', besch, s[0].url);
+    const kat = new Set(), katQuelle = [];
+    s.forEach((x, i) => { const k = sortimentAusText(x.text, i === 0 ? [besch, x.titel].filter(Boolean).join(' ') : ''); if (k.length) katQuelle.push(x.url); k.forEach((y) => kat.add(y)); });
+    if (kat.size) setze('angebot', PRODUKT_WEB.map(([k2]) => k2).filter((k2) => kat.has(k2)), katQuelle[0]);
+    for (const x of s) { const z = zahlungAusText(x.text); if (z.length) { setze('zahlung', z, x.url); break; } }
+  }
+  return { felder, quellen, bezug: b, ...(hinweis ? { hinweis } : {}) };
+}

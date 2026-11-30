@@ -1,0 +1,112 @@
+// Regeln für die Auswertung der Hof-Websites (scripts/hofwebsite.mjs): lieber nichts als etwas Falsches.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { auswerten, bezug, geparkt, htmlZuText, selbstbeschreibung, sortimentAusText, textZuOsm, unterseiten, zahlungAusText, zeitenAusText, zeitenText, FREMD } from '../scripts/hofwebsite.mjs';
+
+const FUELL = '<p>Unser Familienbetrieb liegt am Rand des Dorfes und bewirtschaftet seit drei Generationen Äcker und Wiesen rund um den Hof.</p>';
+
+test('Öffnungszeiten: sichere Umwandlung ins OSM-Format', () => {
+  const faelle = [
+    ['Öffnungszeiten: Mo - Fr 9 - 18 Uhr, Sa 8 - 13 Uhr', 'Mo-Fr 09:00-18:00; Sa 08:00-13:00'],
+    ['Montag bis Freitag: 09:00 – 12:30 und 14:30 – 18:00 Uhr\nSamstag: 08:00 – 12:00 Uhr\nSonntag geschlossen', 'Mo-Fr 09:00-12:30,14:30-18:00; Sa 08:00-12:00'],
+    ['Hofladen geöffnet: Di, Do und Fr 14.00 - 18.00 Uhr; Sa 9.00 - 12.00 Uhr', 'Tu 14:00-18:00; Th-Fr 14:00-18:00; Sa 09:00-12:00'],
+    ['Öffnungszeiten: täglich 7 - 21 Uhr', 'Mo-Su 07:00-21:00'],
+    ['Öffnungszeiten: Mittwoch 15-18, Samstag 9-12', 'We 15:00-18:00; Sa 09:00-12:00'],
+    ['Freitag von 9 Uhr bis 18 Uhr', 'Fr 09:00-18:00'],
+    ['Öffnungszeiten: nach Vereinbarung', null],
+    ['Fr 18 - 9 Uhr', null],
+  ];
+  for (const [ein, soll] of faelle) assert.equal(textZuOsm(ein), soll, ein);
+});
+
+test('Öffnungszeiten: zwei verschiedene Angaben für denselben Tag gelten als widersprüchlich', () => {
+  assert.equal(textZuOsm('Hofladen: Mo-Fr 9-18 Uhr Café: Sa-So 14-17 Uhr, Fr 14-17 Uhr'), null);
+  assert.deepEqual(zeitenAusText('Öffnungszeiten\nHofladen: Mo-Fr 9-18 Uhr\nHofcafé: Fr-So 14-17 Uhr'), { widerspruch: true });
+  // dieselbe Angabe doppelt (Kopf und Fuß der Seite) ist kein Widerspruch
+  assert.equal(textZuOsm('Fr 14-18 Uhr, Sa 9-12 Uhr. Fr 14-18 Uhr'), 'Fr 14:00-18:00; Sa 09:00-12:00');
+});
+
+test('Öffnungszeiten: Menüpunkt wird übersprungen, Zeilen aus Tabellen und Blöcken werden gelesen', () => {
+  const t = htmlZuText('<nav><a>Öffnungszeiten</a><a>Kontakt</a></nav><h2>Unsere Öffnungszeiten</h2><div>Montag</div><div>9-12 Uhr</div><div>Freitag</div><div>14-18 Uhr</div>');
+  assert.deepEqual(zeitenAusText(t), { oeffnungszeiten: 'Mo 09:00-12:00; Fr 14:00-18:00' });
+  const tab = htmlZuText('<h3>Öffnungszeiten</h3><table><tr><td>Do</td><td>15:00 &ndash; 18:30 Uhr</td></tr><tr><td>Sa</td><td>08:00 &ndash; 12:00 Uhr</td></tr></table>');
+  assert.deepEqual(zeitenAusText(tab), { oeffnungszeiten: 'Th 15:00-18:30; Sa 08:00-12:00' });
+});
+
+test('Öffnungszeiten: Saisonales und „nach Vereinbarung“ nur als Freitext, nie geraten', () => {
+  assert.deepEqual(zeitenAusText(htmlZuText('<h2>Öffnungszeiten</h2><p>April bis Juni: Mo-Sa 9-18 Uhr</p><p>Wir freuen uns auf Ihren Besuch im schönen Tal</p>')), { oeffnungszeiten_text: 'April bis Juni: Mo-Sa 9-18 Uhr' });
+  assert.deepEqual(zeitenAusText('Öffnungszeiten: nach Vereinbarung\nTelefon 123'), { oeffnungszeiten_text: 'nach Vereinbarung' });
+  assert.deepEqual(zeitenAusText('Wir haben geöffnet\nFreitags ab 14 Uhr\nSamstags ab 9 Uhr solange Vorrat reicht\nBesuchen Sie uns'), { oeffnungszeiten_text: 'Freitags ab 14 Uhr; Samstags ab 9 Uhr solange Vorrat reicht' });
+  assert.equal(zeitenText('Öffnungszeiten\nImmer für Sie da\nKommen Sie vorbei\nund noch mehr\nFr 9 Uhr'), null);
+  assert.equal(zeitenText('Öffnungszeiten\nab 9 Uhr'), null, 'Uhrzeit ohne Tag');
+  assert.deepEqual(zeitenAusText('Der Laden ist geöffnet. Viele Grüße'), {});
+});
+
+test('Öffnungszeiten: Seiten mit mehreren Standorten liefern nichts', () => {
+  assert.deepEqual(zeitenAusText('Öffnungszeiten Mo-Fr 9-18 Uhr\n12345 Musterdorf\n54321 Anderswo'), { mehrereStandorte: true });
+});
+
+test('Sortiment: nur Waren direkt bei einer Aussage über das eigene Angebot', () => {
+  assert.deepEqual(sortimentAusText('Willkommen. In unserem Hofladen finden Sie frische Eier, Kartoffeln und Äpfel, aber keine Wurst.\n\nUnsere Kühe geben Milch.').sort(), ['eier', 'kartoffeln', 'obst']);
+  assert.deepEqual(sortimentAusText('Wir bieten Urlaub auf dem Bauernhof. Weinstraße, Eierlikör, Milchviehbetrieb'), []);
+  assert.deepEqual(sortimentAusText('Rezept der Woche: Kartoffeln mit Quark und Eiern'), []);
+  assert.deepEqual(sortimentAusText('Im Hofladen: Rezept für Kartoffelsuppe mit 500 g Kartoffeln'), []);
+  assert.deepEqual(sortimentAusText('', 'Hofladen Maier – Fleisch und Wurst aus eigener Schlachtung, Honig'), ['fleisch', 'honig']);
+  assert.deepEqual(sortimentAusText('Die Kartoffeln wachsen gut. Der Honig der Nachbarn ist lecker.'), []);
+});
+
+test('Bezahlarten: nur ausdrückliche Aussagen, nichts aus Online-Shops', () => {
+  assert.deepEqual(zahlungAusText('Im Hofladen können Sie bar oder mit EC-Karte bezahlen.'), ['bar', 'girocard']);
+  assert.deepEqual(zahlungAusText('Bitte beachten: Bei uns ist nur Barzahlung möglich, keine EC-Karte.'), ['bar']);
+  assert.deepEqual(zahlungAusText('Zahlung per PayPal oder Kreditkarte. In den Warenkorb'), []);
+  assert.deepEqual(zahlungAusText('Bestellungen bezahlen Sie per Überweisung oder Kreditkarte.'), []);
+  assert.deepEqual(zahlungAusText('Wir zahlen faire Löhne.'), []);
+});
+
+test('Selbstbeschreibung: Meta-Beschreibung nur, wenn sie deutsch und hofbezogen ist', () => {
+  const m = (c) => `<head><meta name="description" content="${c}"></head>`;
+  assert.equal(selbstbeschreibung(m('Der Biohof M&uuml;ller in Forst verkauft Eier, Kartoffeln und Honig direkt ab Hof. Familienbetrieb seit 1950.')),
+    'Der Biohof Müller in Forst verkauft Eier, Kartoffeln und Honig direkt ab Hof. Familienbetrieb seit 1950.');
+  assert.equal(selbstbeschreibung(m('Just another WordPress site')), null);
+  assert.equal(selbstbeschreibung(m('Diese Website verwendet Cookies, um den Hofladen und unsere Dienste bereitzustellen und zu verbessern.')), null);
+  assert.equal(selbstbeschreibung(m('Fresh farm products and eggs from our own farm near the city, open daily for you.')), null);
+  assert.equal(selbstbeschreibung(m('Hofladen im Online-Shop: Jetzt bestellen und Wurst, Käse und Eier bequem nach Hause liefern lassen.')), null);
+  assert.equal(selbstbeschreibung(m('Hofladen')), null);
+  const lang = selbstbeschreibung(m(`Unser Hofladen bietet Eier und Kartoffeln aus eigenem Anbau an. ${'Dazu kommen viele weitere Dinge aus der Region die wir gern verkaufen '.repeat(5)}`));
+  assert.ok(lang.length <= 240 && lang.endsWith('…'));
+});
+
+test('Bezug: Website muss über PLZ oder kennzeichnenden Namen zum Eintrag passen', () => {
+  const s = [{ url: 'https://www.hof-maier.de/', titel: 'Willkommen', text: 'Kontakt\n12345 Musterdorf' }];
+  assert.equal(bezug({ name: 'Hofladen Maier', plz: '12345' }, s), 'plz');
+  assert.equal(bezug({ name: 'Hofladen Maier', plz: '99999' }, s), 'name'); // „maier“ steht in der Domain
+  assert.equal(bezug({ name: 'Hofladen Schulze', plz: '99999' }, s), null);
+  assert.equal(bezug({ name: 'Hofladen Musterdorf', plz: '99999', ort: 'Musterdorf' }, [{ url: 'https://www.musterdorf.de/', titel: 'Gemeinde Musterdorf', text: '' }]), null, 'Ortsname allein reicht nicht');
+});
+
+test('Gesamtauswertung: Felder mit Quelle je Feld; Automaten und geteilte Domains bekommen keine Zeiten', () => {
+  const html = `<title>Hof Maier</title><meta name="description" content="Hofladen Maier in Musterdorf: Fleisch und Wurst aus eigener Schlachtung sowie Honig vom Imker nebenan.">${FUELL}
+    <h2>Öffnungszeiten</h2><p>Fr 14-18 Uhr</p><p>Sa 9-12 Uhr</p><p>Hauptstr. 1, 12345 Musterdorf</p><a href="tel:+49 123 4567">anrufen</a>`;
+  const seiten = [{ url: 'https://www.hof-maier.de/', html }];
+  const r = auswerten({ name: 'Hofladen Maier', plz: '12345', typ: 'hofladen' }, seiten);
+  assert.equal(r.felder.oeffnungszeiten, 'Fr 14:00-18:00; Sa 09:00-12:00');
+  assert.deepEqual(r.felder.angebot, ['fleisch', 'honig']);
+  assert.match(r.felder.beschreibung, /^Hofladen Maier in Musterdorf/);
+  assert.equal(r.felder.telefon, '+49 123 4567');
+  for (const f of ['oeffnungszeiten', 'angebot', 'beschreibung', 'telefon']) assert.equal(r.quellen[f], 'https://www.hof-maier.de/', f);
+  const automat = auswerten({ name: 'Milchautomat Maier', plz: '12345', typ: 'automat' }, seiten);
+  assert.deepEqual(Object.keys(automat.felder), ['telefon']);
+  const geteilt = auswerten({ name: 'Hofladen Maier', plz: '12345', typ: 'hofladen' }, seiten, { geteilt: 2 });
+  assert.equal(geteilt.felder.oeffnungszeiten, undefined);
+  assert.ok(geteilt.felder.beschreibung);
+  assert.deepEqual(auswerten({ name: 'Hofladen Schulze', plz: '99999', typ: 'hofladen' }, seiten).felder, {});
+});
+
+test('Geparkte Domains, Portale und Unterseiten', () => {
+  assert.ok(geparkt('Diese Domain steht zum Verkauf. Kontaktieren Sie uns für ein Angebot und weitere Informationen dazu, gern auch telefonisch.'));
+  assert.ok(geparkt('kurz'));
+  assert.ok(!geparkt(htmlZuText(FUELL)));
+  assert.ok(FREMD.test('www.facebook.com') && FREMD.test('dein-bauernladen.de') && !FREMD.test('hof-maier.de'));
+  assert.deepEqual(unterseiten('<a href="/kontakt">Kontakt</a><a href="/hofladen/">Hofladen</a><a href="/blog">Blog</a><a href="/impressum">Impressum</a><a href="https://x.de/laden">fremd</a><a href="/produkte">Produkte</a><a href="/oeffnungszeiten">Zeiten</a><a href="/warenkorb">Hofladen-Warenkorb</a>', 'https://a.de/'),
+    ['https://a.de/oeffnungszeiten', 'https://a.de/hofladen/', 'https://a.de/produkte']);
+});

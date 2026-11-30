@@ -1,38 +1,41 @@
-name: Öffnungszeiten von Hof-Websites
+name: Angaben von Hof-Websites
 
-# Liest Öffnungszeiten (und fehlende Telefon/E-Mail) von den eigenen Websites der Höfe,
-# die in OpenStreetMap eine Website, aber keine Öffnungszeiten haben. Ergebnis: data/ergaenzungen.json.
-# Bereits geprüfte Seiten werden erst nach 90 Tagen erneut abgerufen.
+# Liest von den eigenen Websites der Höfe (alle Einträge mit Website): Öffnungszeiten (OSM-Format oder Freitext),
+# Sortiment, Bezahlarten, kurze Selbstbeschreibung, Telefon und E-Mail. Ergebnis mit Quelle je Feld und Abrufdatum:
+# data/ergaenzungen.json (füllt im Build nur leere Felder). Regeln: scripts/hofwebsite.mjs, Tests: tests/hofwebsite.test.mjs.
+# Bereits geprüfte Websites werden erst nach 90 Tagen erneut abgerufen; was in einem Lauf nicht fertig wird, folgt im nächsten.
 on:
   workflow_dispatch:
+    inputs:
+      max:
+        description: Höchstzahl der Einträge in diesem Lauf
+        default: '20000'
+      minuten:
+        description: Nach so vielen Minuten aufhören und speichern
+        default: '270'
   schedule:
     - cron: '23 4 1 * *' # monatlich am 1. um 04:23 UTC
-  push:
-    branches: [main]
-    paths:
-      - scripts/oeffnungszeiten-websites.mjs
-      - .github/workflows/websites-auswerten.yml
 
 permissions:
   contents: write
 
 concurrency:
-  group: daten
+  group: ${{ github.ref == 'refs/heads/main' && 'daten' || format('daten-{0}', github.ref_name) }}
   cancel-in-progress: false
 
 jobs:
   auswerten:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Parser-Selbsttest
-        run: node scripts/oeffnungszeiten-websites.mjs --test
+      - name: Regeln testen
+        run: node --test tests/hofwebsite.test.mjs
       - name: Websites auswerten
-        run: node scripts/oeffnungszeiten-websites.mjs
+        run: node scripts/oeffnungszeiten-websites.mjs "${{ inputs.max || '20000' }}" "--minuten=${{ inputs.minuten || '270' }}"
       - name: Testbuild
         run: node scripts/build.mjs
       - name: Commit
@@ -40,9 +43,9 @@ jobs:
         uses: ./.github/actions/committen
         with:
           dateien: data/ergaenzungen.json
-          nachricht: Öffnungszeiten von Hof-Websites ergänzt
+          nachricht: Angaben von Hof-Websites ergänzt
       - name: Cloudflare-Deploy auslösen
-        if: steps.commit.outputs.geaendert == 'ja'
+        if: steps.commit.outputs.geaendert == 'ja' && github.ref == 'refs/heads/main'
         uses: ./.github/actions/deployen
         with:
           hook: ${{ secrets.CF_DEPLOY_HOOK }}

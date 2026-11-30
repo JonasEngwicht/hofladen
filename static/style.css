@@ -915,3 +915,12 @@ fieldset.breit { border: 0; padding: 0; margin: 0; }
   .ratgeber-liste em { background: #1F3D2A; color: #CDEBD6; }
   .artikel-kopf .hof-art a { color: var(--raps); }
 }
+/* Angaben von der Website des Hofs: Herkunft direkt bei der Angabe, Selbstbeschreibung als Zitat */
+.angabe-quelle { margin: .35rem 0 0; font-size: .85rem; }
+blockquote.selbst { margin: 0 0 1rem; padding: .1rem 0 .1rem 1rem; border-left: 3px solid var(--linie); }
+blockquote.selbst p { margin: 0 0 .3rem; font-style: italic; }
+blockquote.selbst footer { font-size: .85rem; }
+/* Foto aus Wikimedia Commons (über OpenStreetMap): Urheber und Lizenz stehen direkt am Bild */
+.hof-foto { margin: 0; }
+.hof-foto img { display: block; width: 100%; height: auto; border-radius: var(--r-klein); }
+.hof-foto figcaption { margin-top: .4rem; font-size: .85rem; color: var(--grau); }

@@ -156,14 +156,28 @@ const offenNeuSumme = Object.values(offenNeu).reduce((a, b) => a + b, 0);
 const ergaenzungen = existsSync(join(ROOT, 'data', 'ergaenzungen.json'))
   ? JSON.parse(readFileSync(join(ROOT, 'data', 'ergaenzungen.json'), 'utf8')) : {};
 let ergaenztAnzahl = 0;
+// Merkt je Feld, woher die Angabe stammt (Quelle und Abrufdatum stehen auf der Hofseite)
+function ergaenztMerken(e, feld, quelle, stand) {
+  e.ergaenzt ??= { felder: [], quellen: [] };
+  e.ergaenzt.felder.push(feld);
+  let q = e.ergaenzt.quellen.find((x) => x.quelle === quelle && x.stand === stand && !x.name && !x.lizenz);
+  if (!q) { q = { felder: [], quelle, stand }; e.ergaenzt.quellen.push(q); }
+  q.felder.push(feld);
+}
 for (const e of eintraege) {
   const z = ergaenzungen[e.osm || e.id];
   if (!z || !z.quelle) continue;
-  const felder = [];
+  const vorher = e.ergaenzt?.felder.length || 0;
+  const quelle = (f) => z.quellen?.[f] || z.quelle;
   for (const f of ['website', 'oeffnungszeiten', 'telefon', 'email', 'facebook', 'instagram']) {
-    if (z[f] && !e[f]) { e[f] = z[f]; felder.push(f); }
+    if (z[f] && !e[f]) { e[f] = z[f]; ergaenztMerken(e, f, quelle(f), z.stand); }
   }
-  if (felder.length) { e.ergaenzt = { felder, quellen: [{ felder, quelle: z.quelle, stand: z.stand }] }; ergaenztAnzahl++; }
+  // Freitext der Öffnungszeiten (saisonal, „nach Vereinbarung“) nur, wenn sonst keine Zeiten bekannt sind
+  if (z.oeffnungszeiten_text && !e.oeffnungszeiten && !e.oeffnungszeiten_text) { e.oeffnungszeiten_text = z.oeffnungszeiten_text; ergaenztMerken(e, 'oeffnungszeiten', quelle('oeffnungszeiten_text'), z.stand); }
+  if (z.zahlung?.length && !e.zahlung?.length) { e.zahlung = z.zahlung; ergaenztMerken(e, 'zahlung', quelle('zahlung'), z.stand); }
+  // Sortiment und Selbstbeschreibung kommen weiter unten dazu (nach Pflege und Betreiber-Angaben, die Vorrang haben)
+  if (z.angebot?.length || z.beschreibung) e.vonWebsite = { angebot: z.angebot || [], beschreibung: z.beschreibung || null, quelle, stand: z.stand };
+  if ((e.ergaenzt?.felder.length || 0) > vorher) ergaenztAnzahl++;
 }
 
 // Recherche-Funde aus öffentlichen Quellen der Höfe, Gemeinden und Tourismusverbände (data/recherche.json,
@@ -460,7 +474,14 @@ for (const e of eintraege) {
   const text = [e.name, e.betreiber, e.beschreibung, ...(e.produkte || [])].filter(Boolean).join(' ');
   const kat = new Set(ART_KAT[e.art] || []);
   for (const [k, re] of KAT_REGELN) if (re.test(text)) kat.add(k);
+  // Sortiment laut Website des Hofs (data/ergaenzungen.json): ergänzt die abgeleiteten Kategorien; Angaben des Betriebs gehen vor
+  const webKat = e.betreiberAngebot || e.typ === 'automat' ? [] : (e.vonWebsite?.angebot || []).filter((k) => KATEGORIEN[k] && !kat.has(k));
+  if (webKat.length) { webKat.forEach((k) => kat.add(k)); e.webKat = webKat; ergaenztMerken(e, 'angebot', e.vonWebsite.quelle('angebot'), e.vonWebsite.stand); }
   e.kat = Object.keys(KATEGORIEN).filter((k) => (e.betreiberAngebot ? e.betreiberAngebot.includes(k) : kat.has(k)));
+  // Kurze Selbstbeschreibung von der Website des Hofs: nur wenn es keine andere Beschreibung gibt; erst hier, damit aus ihrem
+  // Wortlaut keine Kategorien abgeleitet werden (das Sortiment liest der Website-Lauf mit engeren Regeln selbst)
+  if (e.vonWebsite?.beschreibung && !e.beschreibung && e.typ !== 'automat') { e.beschreibung = e.vonWebsite.beschreibung; ergaenztMerken(e, 'beschreibung', e.vonWebsite.quelle('beschreibung'), e.vonWebsite.stand); }
+  delete e.vonWebsite;
   e.adresse = [e.strasse, [e.plz, e.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ') || `bei ${e.ortNah} (${e.plzNah})`;
   const w = e.oeffnungszeiten ? parse(e.oeffnungszeiten) : null;
   e.sonntag = !!(w && w[6].length);
