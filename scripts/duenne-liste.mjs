@@ -21,7 +21,7 @@ export const SPALTEN = ['ID', 'Name', 'Art', 'PLZ', 'Ort', 'Kreis', 'Bundesland'
 // Einträge aus dem Listen-Export (LISTE_EXPORT), die nicht indexiert sind, sortiert nach Bundesland, Kreis, Ort, Name
 export function duenneZeilen(liste) {
   const vgl = (a, b) => a.localeCompare(b, 'de');
-  return liste.filter((e) => e.indexiert === 'nein')
+  return liste.filter((e) => e.indexiert === 'nein' && e.typ !== 'automat') // Automaten ohne Angaben stehen nicht in der Liste
     .sort((a, b) => vgl(a.bundesland, b.bundesland) || vgl(a.kreis, b.kreis) || vgl(a.ort, b.ort) || vgl(a.name, b.name))
     .map((e) => [e.sid, e.name, e.art, e.plz, e.ort, e.kreis, e.bundesland, e.angebot, e.seite, e.quelle, '', '', '', '', '', '', '']);
 }

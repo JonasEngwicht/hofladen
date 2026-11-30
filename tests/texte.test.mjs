@@ -17,8 +17,7 @@ test('keine Zahlwort- und Entfernungsfehler in den Seiten', () => {
 
 // Kannibalisierung: Zwei indexierbare Listen- oder Themenseiten sollen nicht mit demselben Titel (bis zum ersten „–“) um
 // dieselbe Suche konkurrieren. Hofseiten dürfen gleich heißen (der Ort steht hinter dem Strich).
-// Ausnahme bis zur Entscheidung B3 (SEO-Plan 26.11., ab ca. 7.12.): Landes- und Stadtseiten der Stadtstaaten.
-const STADTSTAATEN = /^\/(?:wochenmaerkte\/)?(berlin|hamburg|bremen)\//;
+// Stadtstaaten (B3, erledigt 30.11.2026): Landesseiten, die nur auf eine Stadtseite verweisen, sind noindex.
 test('keine zwei indexierbaren Listenseiten mit gleichem Titelanfang', () => {
   const nachAnfang = new Map();
   for (const [pfad, html] of seiten()) {
@@ -27,7 +26,7 @@ test('keine zwei indexierbaren Listenseiten mit gleichem Titelanfang', () => {
     const anfang = titel.split(' – ')[0].replace(/ \| Hofladenliste$/, '').trim();
     (nachAnfang.get(anfang) || nachAnfang.set(anfang, []).get(anfang)).push(pfad);
   }
-  const doppelt = [...nachAnfang].filter(([, p]) => p.length > 1 && !p.every((x) => STADTSTAATEN.test(x))).map(([t, p]) => `${t}: ${p.join(', ')}`);
+  const doppelt = [...nachAnfang].filter(([, p]) => p.length > 1).map(([t, p]) => `${t}: ${p.join(', ')}`);
   assert.deepEqual(doppelt, []);
 });
 

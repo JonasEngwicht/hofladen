@@ -36,11 +36,13 @@ function saisonLokal(liste, wo, pfad) {
 </section>`;
 }
 
-// Produkt-Land-Seiten (/angebot/eier/brandenburg/): nur mit mindestens MIN_SEITE Einträgen
+// Produkt-Land-Seiten (/angebot/eier/brandenburg/): nur mit mindestens 5 Einträgen (seit 30.11.2026, vorher MIN_SEITE);
+// kleinere fallen weg und leiten über das Seitenarchiv auf die Produktseite weiter.
+const ANGEBOT_LAND_AB = 5;
 const ANGEBOT_LAND = new Map();
 for (const kat of ANGEBOT_SEITEN) for (const l of laender) {
   const liste = l.kreise.flatMap((k) => (proKreis.get(k.code) || []).filter((e) => e.kat.includes(kat)));
-  if (liste.length >= MIN_SEITE) ANGEBOT_LAND.set(`${kat}|${l.code}`, { kat, l, liste });
+  if (liste.length >= ANGEBOT_LAND_AB) ANGEBOT_LAND.set(`${kat}|${l.code}`, { kat, l, liste });
 }
 // Links von Bundesland- und Kreisseiten auf die Produkt-Land-Seiten: Die hingen bisher nur an der jeweiligen Produktseite
 // und wurden von Suchmaschinen kaum gefunden. Auf Kreisseiten nur Produkte, die es im Kreis auch gibt.
@@ -55,9 +57,13 @@ for (const l of laender) {
   const mitDaten = l.kreise.filter((k) => proKreis.get(k.code)?.length);
   const alle = mitDaten.flatMap((k) => proKreis.get(k.code));
   const topOrte = l.kreise.flatMap((k) => [...(ORTE.get(k.code)?.values() || [])]).filter((o) => o.eigen).sort((a, b) => b.liste.length - a.liste.length).slice(0, 24);
+  // Stadtstaat mit nur einem Kreis (Berlin, Hamburg): Die Landesseite verweist nur auf die Stadtseite und trägt denselben
+  // Titelanfang – sie bleibt als Zwischenschritt erreichbar, ist aber noindex und nicht in der Sitemap (SEO-Plan B3).
+  const nurEinKreis = mitDaten.length === 1;
   schreibe(`/${l.slug}/`, seite({
     titel: passend(`Hofladen in ${l.name} – ${zahl(l.anzahl)} Hofläden & Hofautomaten nach Kreis`, `Hofladen in ${l.name} – ${zahl(l.anzahl)} Hofläden & Automaten`, `Hofläden in ${l.name} nach Kreis`),
     beschreibung: `Hofladen in ${l.name} finden: ${zaehlung(alle)} – nach Landkreis, Stadt und Ort sortiert, mit Öffnungszeiten, Angebot und Karte.`,
+    noindex: nurEinKreis,
     pfad: `/${l.slug}/`,
     jsonld: [itemList(`Landkreise und Städte in ${l.name}`, l.kreise.filter((k) => (proKreis.get(k.code)?.length || 0) >= MIN_SEITE).map((k) => [k.titel, k.pfad]))],
     krumen: [[l.name, `/${l.slug}/`]],
@@ -88,7 +94,7 @@ ${angebotLandAbschnitt(l)}
   <h2>Hofläden in anderen Bundesländern</h2>
   <ul class="kreis-liste">${laender.filter((x) => x !== l).map((x) => `<li><a href="/${x.slug}/"><span>${esc(x.name)}</span><span class="zahl">${zahl(x.anzahl)}</span></a></li>`).join('')}</ul>
 </section>`,
-  }));
+  }), !nurEinKreis);
 
   for (const k of l.kreise) {
     const liste = (proKreis.get(k.code) || []).slice().sort((a, b) =>
@@ -244,17 +250,24 @@ for (const { t, l, liste, pfad } of LAND_KAT.values()) {
   const rund = liste.filter((e) => istRund(wocheVon(e))).length;
   const andere = KAT_TYPEN.filter((x) => x !== t).map((x) => landKat(x, l)).filter(Boolean);
   const top = [...proK].sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([k]) => k.titel);
+  // Alle Standorte liegen in einem einzigen Kreis (Stadtstaaten, kleine Länder): Die Kreis-Seite zeigt dieselbe Liste –
+  // die Landesseite bleibt erreichbar, ist aber noindex und nicht in der Sitemap (SEO-Plan B3).
+  const doppeltZumKreis = proK.size === 1;
+  // Land und Stadt heißen gleich, das Land hat aber mehrere Kreise (Bremen mit Bremerhaven): „im Land Bremen“,
+  // damit Landes- und Stadtseite nicht mit demselben Titel um dieselbe Suche konkurrieren.
+  const inLand = l.kreise.some((k) => k.titel === l.name) && !doppeltZumKreis ? `im Land ${l.name}` : `in ${l.name}`;
   schreibe(pfad, seite({
-    titel: passend(`${t.plural} in ${l.name} – ${zahl(liste.length)} Standorte nach Kreis`, `${t.plural} in ${l.name} – ${zahl(liste.length)} Standorte`, `${t.plural} in ${l.name}`),
+    titel: passend(`${t.plural} ${inLand} – ${zahl(liste.length)} Standorte nach Kreis`, `${t.plural} ${inLand} – ${zahl(liste.length)} Standorte`, `${t.plural} ${inLand}`),
     beschreibung: `${t.plural} in ${l.name}: ${zahl(liste.length)} Standorte in ${plural(proK.size, 'Kreis', 'Kreisen')}, die meisten ${nennung(top.map((x) => x.replace(/^Landkreis /, 'im Landkreis ')))}. Mit Adresse, Öffnungszeiten und Route.`.slice(0, 300),
     pfad,
+    noindex: doppeltZumKreis,
     klasse: 'kompakt',
     jsonld: [itemList(`${t.plural} in ${l.name}`, hofItems(geordnet))],
     krumen: [[l.name, `/${l.slug}/`], [t.plural, pfad]],
     inhalt: `
 <section class="seitenkopf">
   <p class="hof-art typ-icon">${t.icon}</p>
-  <h1>${esc(t.plural)} in ${esc(l.name)}</h1>
+  <h1>${esc(t.plural)} ${esc(inLand)}</h1>
   <p>${zahl(liste.length)} ${esc(t.plural)} in ${plural(proK.size, 'Kreis', 'Kreisen')}${rund ? `, davon ${zahl(rund)} rund um die Uhr zugänglich` : ''}. Wähle deinen Kreis oder suche ${esc(akkusativ(t))} in deiner Nähe.</p>
   ${naeheSuche(NAEHE_FILTER(t), `${t.plural} in meiner Nähe`)}
   ${andere.length ? `<p class="typ-chips">${andere.map((x) => `<a href="${x.pfad}">${x.t.icon}${x.t.plural} <span>${zahl(x.liste.length)}</span></a>`).join('')}<a href="/${l.slug}/">Alle Hofläden <span>${zahl(l.anzahl)}</span></a></p>` : ''}
@@ -263,7 +276,7 @@ for (const { t, l, liste, pfad } of LAND_KAT.values()) {
 ${kreisListe.map(([k, es]) => { const tk = typKreis(t, k); return `<section class="abschnitt typ-land" id="k-${k.slug}"><h2>${tk ? `<a href="${tk.pfad}">${esc(t.plural)} ${esc(k.im)}</a>` : `${esc(t.plural)} ${esc(k.im)}`}</h2><ul class="eintrag-liste">${es.map((e) => `<li><a href="${e.pfad}">${esc(e.titelSeite)}</a> <span class="zahl">${esc(e.ortAnzeige)}</span></li>`).join('')}</ul></section>`; }).join('\n')}
 <section class="abschnitt seo-text"><h2>${esc(t.name)} in ${esc(l.name)} finden</h2>${t.text.map((x) => `<p>${x}</p>`).join('')}
 <p>Alle ${esc(t.plural)} in Deutschland findest du unter <a href="/${t.slug}/">${esc(t.plural)}</a>; alle Höfe in ${esc(l.name)} unter <a href="/${l.slug}/">Hofläden in ${esc(l.name)}</a>.</p></section>`,
-  }));
+  }), !doppeltZumKreis);
 }
 
 // ---------- Alle Hofladen-Automaten (bundesweit) ----------

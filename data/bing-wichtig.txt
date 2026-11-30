@@ -1,9 +1,9 @@
 /baden-wuerttemberg/
 /bayern/
-/berlin/
+/berlin/berlin/
 /brandenburg/
 /bremen/
-/hamburg/
+/hamburg/hamburg/
 /hessen/
 /mecklenburg-vorpommern/
 /niedersachsen/

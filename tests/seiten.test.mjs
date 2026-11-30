@@ -297,3 +297,28 @@ test('Ratgeber: Saison-Artikel stehen vorn („Jetzt aktuell“), Startseite zei
   assert.match(info.get('/angebot/gemuese/').html, /href="\/ratgeber\/wintergemuese-vom-hof\/"/);
   assert.match(info.get('/angebot/honig/').html, /href="\/ratgeber\/geschenke-aus-dem-hofladen\/"/);
 });
+
+test('Stadtstaaten: Landesseite, die nur auf eine Stadtseite verweist, ist noindex (SEO-Plan B3)', () => {
+  for (const land of ['berlin', 'hamburg']) {
+    assert.ok(info.get(`/${land}/`).noindex, `/${land}/ sollte noindex sein`);
+    assert.ok(!info.get(`/${land}/${land}/`).noindex, `/${land}/${land}/ sollte indexiert sein`);
+    assert.match(info.get(`/${land}/`).html, new RegExp(`href="/${land}/${land}/"`), 'Landesseite verlinkt die Stadtseite weiter');
+  }
+  // Bremen hat zwei Städte: Landesseite bleibt, Landes-Listen heißen „im Land Bremen“
+  assert.ok(!info.get('/bremen/').noindex);
+  for (const p of ['/bremen/eierautomaten/', '/bremen/hofladen-automaten/', '/wochenmaerkte/bremen/']) {
+    assert.match(info.get(p).html, /<title>[^<]* im Land Bremen/, p);
+  }
+});
+
+test('Produkt-Land-Seiten gibt es erst ab 5 Einträgen', () => {
+  let n = 0;
+  for (const [p, s] of info) {
+    if (!/^\/angebot\/[a-z-]+\/[a-z-]+\/$/.test(p)) continue;
+    n++;
+    const hoefe = new Set([...s.html.matchAll(/href="(\/hof\/[^"]+)"/g)].map((m) => m[1])).size;
+    assert.ok(hoefe >= 5, `${p}: nur ${hoefe} Einträge`);
+    assert.ok(!s.noindex, p);
+  }
+  assert.ok(n > 150, `${n} Produkt-Land-Seiten`);
+});

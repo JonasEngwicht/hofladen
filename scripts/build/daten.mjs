@@ -9,6 +9,7 @@ import { rasterIndex, gleicherHof, QUELLEN, solawiOk } from '../quellen.mjs';
 import { esc } from '../../static/helfer.js';
 import { stabileIdAus, felderAnwenden } from '../pflege.mjs';
 import { felderBereinigen, dublettenFinden, automatArtAusName, nameGeschlossen } from '../bereinigen.mjs';
+import { automatLeer } from '../indexregeln.mjs';
 import { zeilen, uebersetze, parse } from '../../static/oh.js';
 import { KATEGORIEN } from '../../static/karte.js';
 
@@ -472,6 +473,9 @@ for (const e of eintraege) {
   const ohneKontakt = !e.telefon && !e.website && !e.email;
   const ohneZeiten = !e.oeffnungszeiten && !e.oeffnungszeiten_text;
   e.duenn = !e.kontaktlos && ((!e.name && ohneZeiten && ohneKontakt && !e.kat.length) || (ohneKontakt && !e.strasse && ohneZeiten));
+  // Automaten ohne Angaben: noindex und nicht in der Sitemap (Regel in scripts/indexregeln.mjs). Nur true oder nicht gesetzt,
+  // damit sich der Seitenhash der übrigen Hofseiten nicht ändert.
+  if (automatLeer(e, ART_KAT[e.art])) e.leer = true;
 }
 
 // ---------- Vollständigkeit eines Eintrags (für Formular, Outreach und Betreiber) ----------
