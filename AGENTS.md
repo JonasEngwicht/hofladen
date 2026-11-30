@@ -25,6 +25,7 @@ Keine npm-Abhängigkeiten: nur Node-Bordmittel (Node 22). Ausnahme: einige Abruf
 | `scripts/build/startseite.mjs` … `themen.mjs` | je eine Gruppe von Seitentypen (Start/Typen, Regionen, Höfe, Themen) |
 | `scripts/build/abschluss.mjs` | robots.txt, Sitemaps, Seitenarchiv, Daten für den Worker |
 | `scripts/hofbausteine.mjs` | Bausteine der Hofseiten aus eigenen Daten (nächster Wochenmarkt und „Saison im Monat“ in „Auf einen Blick“, Block „… vom Hof in der Umgebung“ mit den nächsten Höfen gleichen Hauptprodukts); hängen von Nachbarn und Monat ab und stehen **nicht** im Seitenhash |
+| `scripts/automatennamen.mjs` | Namen für Automaten ohne eigenen Namen: Betreiber („Regiomat Hof Müller“) → benannter Hofladen unter 50 m („Eierautomat am Hofladen Müller“) → Straße („Regiomat Dorfstraße, X“) → sonst „Regiomat in X“. `e.name` bleibt unverändert (`e.namenstyp` sagt, woher der Name kommt), `automatLeer()` zählt deshalb wie vorher. Slugs: Eine Adresse, die laut Seitenarchiv einem anderen vorhandenen Eintrag gehört, wird nicht neu vergeben (`daten.mjs`) |
 | `scripts/*.mjs` | Helfer (`lib`, `pixel`, `pflege`, `quellen`, `bereinigen`, `seitentexte`) und Import-/Pflegeskripte |
 | `src/worker.js` | Worker: Weiterleitungen (https, www, 301/410), Suche, APIs, Formulare, Verwaltung |
 | `src/betrieb.js`, `src/eintraege.js` | Betreiber-Bereich und Mails; Zugriff auf Eintragszeilen (Feldliste dort) |

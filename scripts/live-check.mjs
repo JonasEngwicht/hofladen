@@ -10,6 +10,8 @@ const FAELLE = [
   ['/bayern', 301, '/bayern/'], ['/bayern/index.html', 301, '/bayern/'], ['/Bayern/', 301, '/bayern/'],
   ['/baden-w%C3%BCrttemberg/', 301, '/baden-wuerttemberg/'],
   ...(ersteUmleitung ? [[ersteUmleitung[0], 301, ersteUmleitung[1]]] : []),
+  // umbenannte Automaten (30.11.2026): alte Gattungs-Adresse → Adresse mit Betreiber bzw. Hofladen
+  ...['/hof/regiomat-idstein/', '/hof/eierautomat-limbach-oberfrohna-2/'].filter((p) => routen.umleitungen[p]).map((p) => [p, 301, routen.umleitungen[p]]),
   ...(routen.entfernt[0] ? [[routen.entfernt[0], 410]] : []),
   ['/gibt-es-nicht/', 404], ['/suche?q=Tettnang', 302], ['/api/orte?q=Cottbus', 200],
   // Bearbeiten-Link für Gut Clarenhof (stabile ID w136216919)

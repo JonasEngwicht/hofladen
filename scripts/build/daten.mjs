@@ -10,6 +10,7 @@ import { esc } from '../../static/helfer.js';
 import { stabileIdAus, felderAnwenden } from '../pflege.mjs';
 import { felderBereinigen, dublettenFinden, automatArtAusName, nameGeschlossen } from '../bereinigen.mjs';
 import { automatLeer } from '../indexregeln.mjs';
+import { automatName } from '../automatennamen.mjs';
 import { zeilen, uebersetze, parse } from '../../static/oh.js';
 import { KATEGORIEN } from '../../static/karte.js';
 
@@ -370,14 +371,61 @@ for (const e of eintraege) {
   e.titel = !n ? `${e.art} in ${e.ortAnzeige}` : generisch ? `${n} in ${e.ortAnzeige}` : n;
   e.k = kreise.get(e.kreis);
 }
+// Automaten mit Gattungsnamen bekommen einen Namen aus Betreiber, Hofladen am selben Hof (unter 50 m) oder Straße
+// (scripts/automatennamen.mjs). e.name bleibt unverändert – die Regel automatLeer() zählt deshalb wie vorher.
+const NAMENSTYP_ZAHL = { betreiber: 0, hofladen: 0, strasse: 0, gattung: 0 };
+{
+  const zelle = (lat, lon) => `${Math.floor(lat * 100)}:${Math.floor(lon * 100)}`;
+  const laeden = new Map();
+  for (const x of eintraege) if (x.typ === 'hofladen' && x.name && x.titel === x.name.trim()) { const z = zelle(x.lat, x.lon); (laeden.get(z) || laeden.set(z, []).get(z)).push(x); }
+  const ladenNah = (e) => {
+    let best = null, bd = 0.05;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const x of laeden.get(zelle(e.lat + i / 100, e.lon + j / 100)) || []) {
+      const d = distanzKm(e.lat, e.lon, x.lat, x.lon);
+      if (d <= bd) { best = x; bd = d; }
+    }
+    return best;
+  };
+  const neue = [];
+  for (const e of eintraege) {
+    if (e.typ !== 'automat' || e.titel === (e.name || '').trim()) continue;
+    const neu = automatName(e, ladenNah(e)?.name);
+    if (!neu) { NAMENSTYP_ZAHL.gattung++; continue; }
+    e.titel = neu.titel; e.namenstyp = neu.namenstyp; e.slugName = neu.titel; NAMENSTYP_ZAHL[neu.namenstyp]++;
+    neue.push([e, neu]);
+  }
+  // Derselbe Name an mehreren Orten (ein Betrieb mit mehreren Automaten): Ort dazu. Dieselbe Straße doppelt: mit Hausnummer.
+  const orte = new Map();
+  for (const e of eintraege) (orte.get(e.titel) || orte.set(e.titel, []).get(e.titel)).push(e.ortAnzeige);
+  for (const [e, neu] of neue) {
+    const o = orte.get(e.titel);
+    if (o.length < 2) continue;
+    if (neu.namenstyp === 'strasse') e.slugName = e.titel = e.titel.replace(neu.strasse, e.strasse.replace(/\s+/g, ' ').trim());
+    else if (new Set(o).size > 1 && !e.titel.includes(e.ortAnzeige)) e.titel = `${e.titel} in ${e.ortAnzeige}`;
+  }
+}
+// Slugs. Eine Adresse, die laut Seitenarchiv einem anderen, noch vorhandenen Eintrag gehört (oder gehörte), wird nicht neu
+// vergeben: Sonst rückte beim Umbenennen eines Eintrags der nächste gleichnamige auf dessen Adresse nach („regiomat-x-2“ →
+// „regiomat-x“), und die alte Adresse zeigte einen anderen Automaten statt per 301 auf den umbenannten.
 const slugZaehler = new Map();
-for (const e of eintraege.sort((a, b) => (a.osm || a.id).localeCompare(b.osm || b.id, 'en', { numeric: true }))) {
-  let s = slugify(e.name ? `${e.name}-${e.ortAnzeige}` : `${e.art}-${e.ortAnzeige}`).slice(0, 80).replace(/-+$/, '');
-  if (e.name && slugify(e.name).includes(slugify(e.ortAnzeige))) s = slugify(e.name).slice(0, 80);
-  const n = (slugZaehler.get(s) || 0) + 1;
-  slugZaehler.set(s, n);
-  e.slug = n > 1 ? `${s}-${n}` : s;
-  e.pfad = `/hof/${e.slug}/`;
+{
+  const archivHoefe = existsSync(join(ROOT, 'data', 'seiten-stand.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'seiten-stand.json'), 'utf8')).hoefe || {} : {};
+  const vorhanden = new Set(eintraege.map((e) => e.osm || e.id));
+  const vergeben = new Set();
+  // Einträge mit unverändertem Namen zuerst: Sie behalten ihre Adresse auch dann, wenn das Archiv sie noch nicht kennt
+  eintraege.sort((a, b) => (a.osm || a.id).localeCompare(b.osm || b.id, 'en', { numeric: true }));
+  for (const e of [...eintraege.filter((x) => !x.namenstyp), ...eintraege.filter((x) => x.namenstyp)]) {
+    const id = e.osm || e.id;
+    let s = slugify(e.namenstyp ? (e.slugName.includes(e.ortAnzeige) ? e.slugName : `${e.slugName}-${e.ortAnzeige}`) : e.name ? `${e.name}-${e.ortAnzeige}` : `${e.art}-${e.ortAnzeige}`).slice(0, 80).replace(/-+$/, '');
+    if (!e.namenstyp && e.name && slugify(e.name).includes(slugify(e.ortAnzeige))) s = slugify(e.name).slice(0, 80);
+    let n = slugZaehler.get(s) || 0, slug;
+    do { n++; slug = n > 1 ? `${s}-${n}` : s; }
+    while (vergeben.has(slug) || (archivHoefe[slug] && archivHoefe[slug] !== id && vorhanden.has(archivHoefe[slug])));
+    slugZaehler.set(s, n);
+    vergeben.add(slug);
+    e.slug = slug;
+    e.pfad = `/hof/${e.slug}/`;
+  }
 }
 
 // Stabile ID je Eintrag: ändert sich nie, auch wenn sich Name oder Slug ändern.
@@ -554,4 +602,4 @@ if (!Array.isArray(HALTE_ROH)) for (const e of eintraege) {
 }
 const HALTE_ART = { bus: 'Bus', tram: 'Straßenbahn', bahn: 'Bahn' };
 
-export { ART_KAT, AUSSTATTUNG, AUTOMAT_ARTEN, BUILD_DATUM, GEN, HALTESTELLEN, HALTE_ART, HALTE_ROH, HEUTE, ICON_VERSION, KACHELN, KAT_REGELN, LIZENZ_TEXT, LIZENZ_URL, OUT, OVERTURE_DATENSATZ, RECHTSFORM, ROOT, SAISON, VERSION, VOLLSTAENDIGKEIT, ausstattung, bereinigt, betreiber, cfg, datumDe, dubletten, eintraege, ergaenztAnzahl, ergaenzungen, ersetzt, geschlossenAnzahl, impressum, impressumAnzahl, inDerNaehe, istRund, kreisMitte, kreise, laender, lizenzLink, manuell, mitKindern, offen, offenDatensaetze, offenErgaenzt, offenErgaenztSumme, offenErsetzt, offenNeu, offenNeuSumme, osm, pflege, pflegeAnzahl, plz, proKreis, quellenHinweis, raster, raster2, recherche, rechercheAnzahl, rueck, schoenerName, slugZaehler, telefonSauber, verwaltungsDatensaetze, wocheVon, zeitenKurz };
+export { NAMENSTYP_ZAHL, ART_KAT, AUSSTATTUNG, AUTOMAT_ARTEN, BUILD_DATUM, GEN, HALTESTELLEN, HALTE_ART, HALTE_ROH, HEUTE, ICON_VERSION, KACHELN, KAT_REGELN, LIZENZ_TEXT, LIZENZ_URL, OUT, OVERTURE_DATENSATZ, RECHTSFORM, ROOT, SAISON, VERSION, VOLLSTAENDIGKEIT, ausstattung, bereinigt, betreiber, cfg, datumDe, dubletten, eintraege, ergaenztAnzahl, ergaenzungen, ersetzt, geschlossenAnzahl, impressum, impressumAnzahl, inDerNaehe, istRund, kreisMitte, kreise, laender, lizenzLink, manuell, mitKindern, offen, offenDatensaetze, offenErgaenzt, offenErgaenztSumme, offenErsetzt, offenNeu, offenNeuSumme, osm, pflege, pflegeAnzahl, plz, proKreis, quellenHinweis, raster, raster2, recherche, rechercheAnzahl, rueck, schoenerName, slugZaehler, telefonSauber, verwaltungsDatensaetze, wocheVon, zeitenKurz };

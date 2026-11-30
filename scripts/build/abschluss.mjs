@@ -6,7 +6,7 @@ import { ORT_KORREKTUREN, distanzKm, slugify } from '../lib.mjs';
 import { stabileIdAus } from '../pflege.mjs';
 import { zeilen } from '../../static/oh.js';
 import { KATEGORIEN } from '../../static/karte.js';
-import { BUILD_DATUM, GEN, OUT, ROOT, VOLLSTAENDIGKEIT, betreiber, cfg, eintraege, ergaenztAnzahl, ersetzt, geschlossenAnzahl, impressumAnzahl, kreise, laender, manuell, mitKindern, offenErgaenzt, offenErgaenztSumme, offenErsetzt, offenNeu, offenNeuSumme, pflegeAnzahl, plz, proKreis, rechercheAnzahl } from './daten.mjs';
+import { NAMENSTYP_ZAHL, BUILD_DATUM, GEN, OUT, ROOT, VOLLSTAENDIGKEIT, betreiber, cfg, eintraege, ergaenztAnzahl, ersetzt, geschlossenAnzahl, impressumAnzahl, kreise, laender, manuell, mitKindern, offenErgaenzt, offenErgaenztSumme, offenErsetzt, offenNeu, offenNeuSumme, pflegeAnzahl, plz, proKreis, rechercheAnzahl } from './daten.mjs';
 import { HASH_VERSION } from '../seitenhash.mjs';
 import { DATEI_LIMIT, DATEI_WARNUNG, dateienZaehlen } from '../dateien.mjs';
 import { ADSENSE_KONTO, KATEGORIE_PFADE, SEITENTEXTE, SEITENTEXT_GENUTZT, seite } from './html.mjs';
@@ -67,6 +67,7 @@ const alteSlugs = {};
 for (const [slug, roh] of Object.entries(stand.hoefe)) if (!ALLE_SEITEN.has(`/hof/${slug}/`)) alteSlugs[slug] = stabileIdAus(ersetztDurch.get(roh) || roh);
 for (const [alt, neuId] of ersetztDurch) alteSlugs[stabileIdAus(alt)] = stabileIdAus(neuId); // alte stabile ID → neue
 writeFileSync(join(GEN, 'routen.json'), JSON.stringify({ umleitungen, entfernt, alteSlugs }));
+console.log(`Automaten mit Gattungsnamen: ${JSON.stringify(NAMENSTYP_ZAHL)}`);
 console.log(`Seitenarchiv: ${Object.keys(stand.seiten).length} Seiten, ${Object.keys(umleitungen).length} Weiterleitungen, ${entfernt.length} entfernte Höfe (410)`);
 
 // Sitemaps nach Seitentyp mit Sitemap-Index
