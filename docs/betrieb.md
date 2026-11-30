@@ -30,6 +30,14 @@
 
 Angaben aus Meldungen haben Vorrang vor OpenStreetMap. Einen freigegebenen Datensatz zurücknehmen: Eintrag aus `data/betreiber.json` löschen und committen.
 
+## Tipps von Besuchern
+
+Auf jeder Hofseite steht die Zeile „Warst du hier? Schreib einen Tipp“ (Anker `#tipp`, dorthin führt auch der QR-Code des Aushangs). Das Formular hat ein Textfeld und Turnstile, keine Anmeldung und keine E-Mail-Adresse. Je Hof, Tag und IP-Adresse geht ein Tipp, höchstens fünf am Tag; Links im Text werden abgelehnt.
+
+1. In `/verwaltung/` → „Tipps“ stehen neue Tipps mit Status „neu“. Nichts erscheint ohne Freigabe.
+2. **Freigeben** oder **Ablehnen**. Freigegebene Tipps übernimmt der Workflow „Betreiberdaten übernehmen“ nach `data/betrieb-export.json`; nach dem Deploy stehen sie auf der Hofseite unter „Was Besucher sagen“ (dann weiter oben, vor „Über …“).
+3. Tipps sind keine Bewertungen: keine Sterne, kein `aggregateRating`, keine strukturierten Daten.
+
 ## Statistik
 
 In `/verwaltung/` → „Statistik“: Suchen (PLZ, Ort, Standort), meistgesuchte Kreise und PLZ, Produkte, Klicks auf Route/Telefon/Website, Filter und „In meiner Nähe“ – als anonyme Tageszähler.

@@ -359,8 +359,10 @@ Du bekommst diese Erinnerung höchstens zweimal im Jahr.` });
   return { gesendet };
 }
 
-// ---------- Tipps und Daumen hoch (moderiert, mit E-Mail-Bestätigung und Turnstile) ----------
-// Ablauf: Formular → E-Mail mit Bestätigungslink → Status „neu“ → Freigabe in der Verwaltung → Export für den Build.
+// ---------- Tipps und Daumen hoch (moderiert, mit Turnstile) ----------
+// Ablauf: Formular (ein Textfeld, ohne Anmeldung und ohne E-Mail) → Status „neu“ → Freigabe in der Verwaltung → Export für den Build.
+// Nichts erscheint ohne Freigabe. Ohne E-Mail gilt: Text ist Pflicht, ein Tipp je Hof, Tag und IP-Adresse (meldung_limit, nur Prüfsumme).
+// Der ältere Weg mit E-Mail und Bestätigungslink bleibt für offene Links und zwischengespeicherte Seiten erhalten.
 export const TIPP_MERKMALE = {
   eier: 'tolle Eier', gemuese: 'frisches Gemüse', fleisch: 'gutes Fleisch', kaese: 'leckerer Käse', auswahl: 'große Auswahl',
   freundlich: 'freundlich', karte: 'Kartenzahlung klappt', preise: 'faire Preise', kinder: 'schön mit Kindern', automat: 'Automat immer gefüllt',
@@ -394,7 +396,17 @@ export async function tippAnnehmen(request, env, ctx, h) {
   const email = String(b.email || '').trim().toLowerCase().slice(0, 190);
   if (!merkmale.length && text.length < 15) return antwortJson({ fehler: 'Wähle mindestens ein Merkmal oder schreib einen kurzen Tipp.' }, 400);
   if (/https?:\/\/|www\./i.test(text)) return antwortJson({ fehler: 'Bitte keine Links im Tipp.' }, 400);
-  if (!h.EMAIL_RE.test(email)) return antwortJson({ fehler: 'Bitte gib deine E-Mail-Adresse an – wir schicken dir einen Bestätigungslink.' }, 400);
+  if (!email) {
+    if (text.length < 15) return antwortJson({ fehler: 'Schreib bitte ein, zwei Sätze (mindestens 15 Zeichen).' }, 400);
+    if (!await grenze(env, h, `tipp|${ip}`, 5)) return antwortJson({ fehler: 'Heute sind schon mehrere Tipps von dir eingegangen.' }, 429);
+    if (!await grenze(env, h, `tipp|${ip}|${e[15]}`, 1)) return antwortJson({ fehler: 'Du hast zu diesem Hof heute schon einen Tipp abgegeben. Danke!' }, 409);
+    const jetzt = new Date().toISOString();
+    // email_hash ist Pflichtspalte: fester Wert statt Prüfsumme, weil es keine Adresse gibt
+    await env.STATS.prepare("INSERT INTO tipps (sid, merkmale, text, name, email_hash, status, erstellt, geaendert) VALUES (?1, ?2, ?3, ?4, 'ohne', 'neu', ?5, ?5)")
+      .bind(e[15], merkmale.join(','), text, String(b.name || '').trim().slice(0, 40) || null, jetzt).run();
+    return antwortJson({ ok: true, bestaetigung: false });
+  }
+  if (!h.EMAIL_RE.test(email)) return antwortJson({ fehler: 'Bitte prüfe deine E-Mail-Adresse.' }, 400);
   if (!await grenze(env, h, `tipp|${ip}`, 5) || !await grenze(env, h, `tipp|${email}`, 5)) return antwortJson({ fehler: 'Heute sind schon mehrere Tipps von dir eingegangen.' }, 429);
   const eh = await h.sha256(`tipp|${email}`);
   if (await env.STATS.prepare("SELECT 1 FROM tipps WHERE sid = ?1 AND email_hash = ?2 AND status != 'abgelehnt' AND erstellt > ?3").bind(e[15], eh, new Date(Date.now() - 180 * 864e5).toISOString()).first())
@@ -412,7 +424,7 @@ Danach schauen wir kurz drüber und schalten ihn frei. Deine E-Mail-Adresse wird
 
 Viele Grüße
 Hofladenliste – hofladenliste.de` });
-  return antwortJson({ ok: true });
+  return antwortJson({ ok: true, bestaetigung: true });
 }
 
 // ---------- Saison-Benachrichtigung („Sag mir Bescheid, wenn es Spargel in meiner Nähe gibt“) ----------

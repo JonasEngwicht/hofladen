@@ -192,6 +192,38 @@ test('Tipps: Turnstile, Bestätigung per Link, Moderation, Export ohne E-Mail', 
   assert.ok(!JSON.stringify(ex.tipps).includes('anna@example.org'));
 });
 
+test('Tipps ohne E-Mail: ein Textfeld und Turnstile, landet in der Moderation, erscheint erst nach Freigabe', async () => {
+  cookie = '';
+  const hof = EINTRAEGE.find((e) => e !== HOF && e !== ANDERER);
+  const kopf = { 'cf-connecting-ip': '8.8.4.4' };
+  const tipp = { eintrag: hof[15], text: 'Die Eier sind immer frisch, Kleingeld mitnehmen.' };
+  const vorherMails = mails.length;
+  const vorher = (await (await verwaltung('tipps')).json()).tipps.length;
+  assert.equal((await api('/api/tipp', { methode: 'POST', kopf, body: { ...tipp, turnstile: 'schlecht' } })).status, 400, 'ohne gültiges Turnstile kein Tipp');
+  assert.equal((await api('/api/tipp', { methode: 'POST', kopf, body: { ...tipp, turnstile: '' } })).status, 400);
+  assert.equal((await api('/api/tipp', { methode: 'POST', kopf, body: { ...tipp, text: 'Zu kurz', turnstile: 'gut' } })).status, 400, 'ohne E-Mail ist Text Pflicht');
+  assert.equal((await api('/api/tipp', { methode: 'POST', kopf, body: { eintrag: hof[15], merkmale: ['eier'], turnstile: 'gut' } })).status, 400, 'nur Merkmale reichen ohne E-Mail nicht');
+  assert.equal((await api('/api/tipp', { methode: 'POST', kopf, body: { ...tipp, text: 'Mehr unter https://spam.example/ ansehen', turnstile: 'gut' } })).status, 400, 'keine Links');
+  assert.equal((await (await verwaltung('tipps')).json()).tipps.length, vorher, 'abgelehnte Versuche speichern nichts');
+  const r = await api('/api/tipp', { methode: 'POST', kopf, body: { ...tipp, merkmale: ['eier', 'unsinn'], name: 'Ben', turnstile: 'gut' } });
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).bestaetigung, false);
+  assert.equal(mails.length, vorherMails, 'keine E-Mail nötig');
+  assert.equal((await api('/api/tipp', { methode: 'POST', kopf, body: { ...tipp, turnstile: 'gut' } })).status, 409, 'ein Tipp je Hof und Tag');
+  // wartet auf die Freigabe: in der Moderation sichtbar, im Export für den Build noch nicht
+  const offen = (await (await verwaltung('tipps')).json()).tipps.filter((t) => t.sid === hof[15]);
+  assert.equal(offen.length, 1);
+  assert.equal(offen[0].status, 'neu');
+  assert.equal(offen[0].merkmale, 'eier');
+  assert.equal(offen[0].text, tipp.text);
+  assert.ok(!(await (await verwaltung('build-export')).json()).tipps.some((t) => t.sid === hof[15]), 'ohne Freigabe nicht im Export');
+  assert.equal((await api('/api/verwaltung/tipps')).status, 401, 'Moderation nur mit Token');
+  await verwaltung(`tipp/${offen[0].id}`, { methode: 'POST', body: { status: 'freigegeben' } });
+  const ex = (await (await verwaltung('build-export')).json()).tipps.filter((t) => t.sid === hof[15]);
+  assert.equal(ex.length, 1);
+  assert.deepEqual(Object.keys(ex[0]).sort(), ['geaendert', 'id', 'merkmale', 'name', 'sid', 'text'], 'keine IP, keine Prüfsumme im Export');
+});
+
 test('Saison-Benachrichtigung: Double-Opt-in, Mail bei passender Meldung im Umkreis, Abmelden', async () => {
   const { saisonMailsSenden } = await import('../src/betrieb.js');
   const PLZ = JSON.parse(readFileSync(new URL('../src/generated/plz.json', import.meta.url)));

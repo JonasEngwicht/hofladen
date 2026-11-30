@@ -178,28 +178,41 @@ async function turnstileIn(el, onToken) {
   const siteKey = await turnstileLaden;
   return window.turnstile.render(el, { sitekey: siteKey, language: 'de', callback: onToken });
 }
-// Tipps und Daumen hoch
-if (params.get('tipp')) $('[data-tipps] h2')?.insertAdjacentHTML('afterend', `<p class="hinweis-box">${params.get('tipp') === 'bestaetigt' ? 'Danke! Dein Tipp ist bestätigt und erscheint nach einer kurzen Prüfung.' : 'Dieser Bestätigungslink ist ungültig oder wurde schon benutzt.'}</p>`);
+// Tipps von Besuchern: Zeile „Warst du hier? Schreib einen Tipp“ öffnet das Formular; der Anker #tipp (QR-Code auf dem Aushang) auch.
+// Turnstile lädt beim Klick, nach dem Anker erst beim ersten Feldkontakt (Dritte nur nach einer Handlung).
+if (params.get('tipp') === 'bestaetigt' || params.get('tipp') === 'ungueltig') $('[data-tipps]')?.insertAdjacentHTML('afterbegin', `<p class="hinweis-box">${params.get('tipp') === 'bestaetigt' ? 'Danke! Dein Tipp ist bestätigt und erscheint nach einer kurzen Prüfung.' : 'Dieser Bestätigungslink ist ungültig oder wurde schon benutzt.'}</p>`);
 for (const box of $$('[data-tipps]')) {
   const form = $('[data-tipp-form]', box);
-  let token = '';
-  $('[data-tipp-oeffnen]', box)?.addEventListener('click', async (ev) => {
-    ev.currentTarget.hidden = true; form.hidden = false;
-    try { await turnstileIn($('[data-turnstile]', form), (t) => { token = t; }); } catch { $('[data-status]', form).textContent = 'Der Spam-Schutz konnte nicht geladen werden.'; }
-  });
-  form?.addEventListener('change', (ev) => {
+  if (!form) continue;
+  let token = '', geladen = false;
+  const schutz = async () => {
+    if (geladen) return;
+    geladen = true;
+    try { await turnstileIn($('[data-turnstile]', form), (t) => { token = t; }); } catch { geladen = false; $('[data-status]', form).textContent = 'Der Spam-Schutz konnte nicht geladen werden. Bitte versuch es gleich noch einmal.'; }
+  };
+  const oeffnen = (sofort) => {
+    if (!form.hidden) return;
+    const zeile = $('[data-tipp-einladung]', box);
+    if (zeile) zeile.hidden = true;
+    form.hidden = false;
+    if (sofort) { schutz(); form.elements.text?.focus(); } else form.addEventListener('focusin', schutz, { once: true });
+  };
+  $('[data-tipp-oeffnen]', box)?.addEventListener('click', () => oeffnen(true));
+  const anker = () => { if (location.hash === '#tipp') { oeffnen(false); ($('#tipp') || box).scrollIntoView(); } };
+  anker(); addEventListener('hashchange', anker);
+  form.addEventListener('change', (ev) => {
     const an = $$('input[name="merkmale"]:checked', form);
     if (an.length > 3) ev.target.checked = false;
   });
-  form?.addEventListener('submit', async (ev) => {
+  form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const st = $('[data-status]', form);
-    if (!token) { st.textContent = 'Bitte warte kurz, bis die Spam-Prüfung fertig ist.'; return; }
+    if (!token) { st.textContent = 'Bitte warte kurz, bis die Spam-Prüfung fertig ist, und schick den Tipp dann noch einmal ab.'; schutz(); return; }
     const fd = new FormData(form);
-    const r = await fetch('/api/tipp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eintrag: box.dataset.tipps, turnstile: token, merkmale: fd.getAll('merkmale'), text: fd.get('text'), name: fd.get('name'), email: fd.get('email') }) });
-    const d = await r.json().catch(() => ({}));
-    if (r.ok) form.innerHTML = '<p class="hinweis-box">Fast geschafft: Wir haben dir einen Bestätigungslink geschickt. Nach dem Klick prüfen wir den Tipp kurz und schalten ihn frei.</p>';
-    else { st.textContent = d.fehler || 'Senden fehlgeschlagen.'; window.turnstile?.reset(); token = ''; }
+    const r = await fetch('/api/tipp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ eintrag: box.dataset.tipps, turnstile: token, merkmale: fd.getAll('merkmale'), text: fd.get('text'), name: fd.get('name') }) }).catch(() => null);
+    const d = await r?.json().catch(() => ({})) || {};
+    if (r?.ok) form.innerHTML = '<p class="hinweis-box" role="status">Danke für deinen Tipp! Wir lesen ihn kurz und schalten ihn dann frei.</p>';
+    else { st.textContent = d.fehler || 'Senden fehlgeschlagen. Bitte versuch es später noch einmal.'; window.turnstile?.reset(); token = ''; }
   });
 }
 
