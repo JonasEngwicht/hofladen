@@ -66,7 +66,7 @@ const terminHtml = (v, mitHof = true) => `<li class="termin" id="termin-${v.id}"
 for (const v of TERMINE) (v.e.termine ??= []).push(v);
 // Stammt eine ergänzte Angabe von der eigenen Website des Hofs? Dann steht das mit Abrufdatum direkt bei der Angabe.
 const hostVon = (u) => { try { return new URL(/^https?:/i.test(u) ? u : `https://${u}`).host.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
-const istHofWebsite = (e, q) => !q.name && !q.lizenz && !!e.website && hostVon(q.quelle) === hostVon(e.website);
+const istHofWebsite = (e, q) => !!q.hof || (!q.name && !q.lizenz && !!e.website && hostVon(q.quelle) === hostVon(e.website));
 const vonHofWebsite = (e, feld) => e.ergaenzt?.quellen.find((q) => q.felder.includes(feld) && istHofWebsite(e, q)) || null;
 const lautWebsite = (e, feld, vor = 'Laut') => { const q = vonHofWebsite(e, feld); return q ? `${vor} <a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">Website des Hofs</a>${q.stand ? `, Stand ${esc(datumDe(q.stand))}` : ''}` : ''; };
 const FELD_NAME = { website: 'Website', oeffnungszeiten: 'Öffnungszeiten', telefon: 'Telefon', email: 'E-Mail', facebook: 'Facebook', instagram: 'Instagram', strasse: 'Adresse', angebot: 'Angebot', zahlung: 'Bezahlen', beschreibung: 'Beschreibung' };

@@ -127,7 +127,8 @@ const ANGEBOT = { eier: ['Eier vom Hof', 'Eiern'], milch: ['Milch vom Hof', 'Mil
   brot: ['Brot vom Hof', 'Brot'], getraenke: ['Saft & Wein vom Hof', 'Saft und Wein'], blumen: ['Blumen vom Feld', 'Blumen'],
   weihnachtsbaeume: ['Weihnachtsbäume vom Hof', 'Weihnachtsbäumen'], gefluegel: ['Geflügel vom Hof', 'Geflügel'], wild: ['Wild vom Hof', 'Wild'],
   fisch: ['Fisch vom Hof', 'Fisch'], nudeln: ['Nudeln vom Hof', 'Nudeln'], marmelade: ['Marmelade vom Hof', 'Marmelade'], tierfutter: ['Tierfutter vom Hof', 'Tierfutter'] };
-const ANGEBOT_SEITEN = Object.keys(ANGEBOT).filter((kat) => eintraege.filter((e) => e.kat.includes(kat)).length >= 30);
+// Weihnachtsbäume haben mit /weihnachtsbaum-vom-hof/ schon eine eigene Seite – keine zweite mit derselben Liste
+const ANGEBOT_SEITEN = Object.keys(ANGEBOT).filter((kat) => kat !== 'weihnachtsbaeume' && eintraege.filter((e) => e.kat.includes(kat)).length >= 30);
 // Weihnachtsbäume vom Hof (Saisonseite, Einträge über Name/Beschreibung oder Angebot des Betriebs)
 const WEIHNACHT = eintraege.filter((e) => e.kat.includes('weihnachtsbaeume'));
 

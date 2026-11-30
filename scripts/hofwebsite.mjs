@@ -85,6 +85,7 @@ export function textZuOsm(text) {
 
 // Zweiter Bereich im selben Abschnitt (Café, Automat, Marktstand, Büro …): Zuordnung der Zeiten unsicher
 const ZWEITER_BEREICH = /caf[eé]|restaurant|biergarten|büro|automat|wochenm[aä]rkt|marktstand|imbiss|gastst|bistro|lieferservice|abholzeit|abholung|erreichbar|sprechzeit|bäckerei|metzgerei|tankstelle|werkstatt|besichtigung|führung|stall|hofcaf|selbstbedienung|sb-|beratung|bestell/i;
+const VORBEHALT = /solange|sofern|falls |wenn (?:jemand|wir)|in der regel|meist|vorher (?:kurz )?anrufen|anmeld|klingeln|nach bedarf|voraussichtlich|geplant|ab sofort|vorübergehend|urlaub|betriebsferien/i;
 const REST_TAG = /(?<![a-zäöüß])(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|sonn-|feiertag|werktag|wochentag|täglich)|(?<![A-Za-zäöüß])(?:Mo|Di|Die|Mi|Do|Fr|Sa|So)\.?(?![A-Za-zäöüß])/;
 // Strenge Umwandlung für Website-Text: nur wenn der ganze Abschnitt aufgeht. Bleibt neben den erkannten Regeln eine Uhrzeit,
 // ein Wochentag (auch Tippfehler wie „Donnestag: 10–13 Uhr“ fallen so auf) oder ein angefangener Bereich („Die. – Fr.“,
@@ -106,6 +107,8 @@ export function textZuOsmStreng(text) {
   }
   rest += t.slice(pos, ende);
   if (ZEILE_ZEIT.test(rest) || REST_TAG.test(rest) || MONATE.test(rest)) return { unsicher: true };
+  // Vorbehalt im selben Abschnitt („solange jemand im Haus ist“, „in der Regel“, „vorher anrufen“): nur als Freitext
+  if (VORBEHALT.test(t.slice(Math.max(0, anfang - 100), ende))) return { unsicher: true };
   const oh = textZuOsm(t.slice(anfang, pos));
   return oh ? { oeffnungszeiten: oh } : { unsicher: true };
 }
@@ -194,14 +197,14 @@ export function zeitenText(fenster) {
   const gut = [];
   let vorlauf = 0;
   for (const z of zeilen.slice(1)) { // erste Zeile enthält das Stichwort; ihr Rest folgt unten
-    const passt = z.length <= 90 && (ZEILE_ZEIT.test(z) || ZEILE_TAG.test(z) || ABSPRACHE.test(z) || (MONATE.test(z) && /\d|bis|-/.test(z)));
+    const passt = z.length <= 140 && (ZEILE_ZEIT.test(z) || ZEILE_TAG.test(z) || ABSPRACHE.test(z) || (MONATE.test(z) && /\d|bis|-/.test(z)));
     if (passt) gut.push(z);
     else if (gut.length) break;
     else if (++vorlauf > 2 || z.length > 60) break;
   }
   // Angabe in derselben Zeile wie das Stichwort („Öffnungszeiten: nach Vereinbarung“)
   const erste = (zeilen[0] || '').replace(/^.*?(öffnungszeit(en)?|oeffnungszeit(en)?|geöffnet|verkaufszeit(en)?|ladenöffnung(szeiten)?|ladenzeit(en)?)\s*(des hofladens|hofladen|im hofladen|unseres hofladens)?\s*[:.-]?\s*/i, '');
-  if (erste && erste.length <= 90 && (ZEILE_ZEIT.test(erste) || ABSPRACHE.test(erste)) && (ZEILE_TAG.test(erste) || ABSPRACHE.test(erste))) gut.unshift(erste);
+  if (erste && erste.length <= 140 && (ZEILE_ZEIT.test(erste) || ABSPRACHE.test(erste)) && (ZEILE_TAG.test(erste) || ABSPRACHE.test(erste))) gut.unshift(erste);
   if (!gut.length) return null;
   // Zeile, die nur aus Tagen besteht, mit der folgenden verbinden („Montag“ / „9-18 Uhr“)
   const teile = [];
@@ -275,7 +278,7 @@ export function selbstbeschreibung(html) {
     if (s.length < 50 || /�|[<>{}]|https?:|www\./.test(s) || MUELL.test(s) || !HOF_WORT.test(s) || !DEUTSCH.test(s)) continue;
     if ((s.match(/,/g) || []).length > 8) continue; // Stichwortlisten für Suchmaschinen
     // Tagesaktuelles (Termine, Öffnungszeiten, Preise) veraltet schnell; Verzeichnis-Floskeln stammen nicht vom Hof
-    if (/\d{1,2}\.\s?\d{1,2}\.|(?<![a-zäöüß])uhr(?![a-zäöüß])|öffnungszeit|geöffnet|aktuell|neuigkeit|\d\s?(€|euro)|firmen aus|branchen|regioseiten|bewertungen|telefonnummer/i.test(s)) continue;
+    if (/\d{1,2}\.\s?\d{1,2}\.|(?<![a-zäöüß])uhr(?![a-zäöüß])|öffnungszeit|geöffnet|aktuell|neuigkeit|\d\s?(€|euro)|firmen aus|branchen|regioseiten|bewertungen|telefonnummer|bedanken|danke|eröffnungstag|\s\?|\?[,?]/i.test(s)) continue;
     if (s.length > 240) {
       const satz = s.slice(0, 240).match(/^[\s\S]*[.!?](?=\s|$)/);
       if (satz && satz[0].length >= 80) s = satz[0];
@@ -290,10 +293,10 @@ export function selbstbeschreibung(html) {
 // Bewusst enger als KAT_REGELN im Build: nur eindeutige deutsche Warenbezeichnungen als ganzes Wort.
 const W = (liste) => new RegExp(`(?<![a-zäöüß-])(?:${liste})(?![a-zäöüß])`, 'i');
 export const PRODUKT_WEB = [
-  ['eier', W('eier|eiern|freilandeier|bio-?eier|hühnereier|wachteleier|frische eier')],
+  ['eier', W('eier|freilandeier|bio-?eier|hühnereier|wachteleier')],
   ['milch', W('milch|rohmilch|frischmilch|heumilch|vorzugsmilch|joghurt|quark|milchprodukte')],
   ['kaese', W('käse|ziegenkäse|schafskäse|frischkäse|bergkäse|käsesorten|käsespezialitäten|hofkäse')],
-  ['fleisch', W('fleisch|rindfleisch|schweinefleisch|lammfleisch|wurst|wurstwaren|wurstspezialitäten|schinken|fleischwaren|bratwurst|bratwürste|dosenwurst|hausmacher wurst')],
+  ['fleisch', W('fleisch|rindfleisch|schweinefleisch|lammfleisch|wurst|wurstwaren|wurstspezialitäten|schinken|fleischwaren|dosenwurst|hausmacher wurst')],
   ['gemuese', W('gemüse|spargel|salate|tomaten|gurken|kürbisse|zwiebeln|möhren|karotten|frischgemüse')],
   ['obst', W('obst|äpfel|birnen|erdbeeren|kirschen|himbeeren|heidelbeeren|zwetschgen|pflaumen|beerenobst|tafeläpfel')],
   ['kartoffeln', W('kartoffeln|speisekartoffeln|frühkartoffeln')],
@@ -310,16 +313,20 @@ export const PRODUKT_WEB = [
   ['marmelade', W('marmelade|marmeladen|konfitüre|konfitüren|fruchtaufstrich|fruchtaufstriche|gelees')],
 ];
 const AUSLOESER = /(?<![a-zäöüß])(unser(?:e[mnrs]?)?\s+(?:sortiment|angebot|produkte|hofladen|hofprodukte|erzeugnisse)|im\s+hofladen|in\s+unserem\s+(?:hof)?laden|wir\s+bieten|bieten\s+wir|bei\s+uns\s+(?:gibt\s+es|erhalten|bekommen|finden|können\s+sie|kaufen)|aus\s+eigener\s+(?:erzeugung|herstellung|produktion|schlachtung|imkerei|landwirtschaft|ernte|aufzucht)|ab\s+hof|verkaufen\s+wir|wir\s+verkaufen|aus\s+eigenem\s+anbau|hofeigene[nrs]?)/gi;
-const KEIN_ANGEBOT = /rezept|zutaten|gramm|\d\s?g\b|\d\s?ml\b|esslöffel|teelöffel|speisekarte|frühstück|mittagstisch|brunch|kuchenbuffet/i;
+// Kein Sortiment: Rezepte, Speisekarten, Bewirtung bei Festen und Veranstaltungen (Stichprobe 30.11.2026: „Bratwurst und Pommes“
+// beim Weihnachtsbaumverkauf, Essen beim Blütenfest), Zutaten eigener Erzeugnisse („Nudeln mit Eiern von unseren Hühnern“)
+const KEIN_ANGEBOT = /rezept|zutaten|gramm|\d\s?g\b|\d\s?ml\b|esslöffel|teelöffel|speisekarte|frühstück|mittagstisch|brunch|kuchenbuffet|fest(?![a-zäöü]*(?:kochend|e[nr]?\s))|feier|event|veranstaltung|bratwurst|bratwürst|pommes|glühwein|kaffee und kuchen|imbiss|aufwärmen|verpflegung|bewirt|catering|grill|caf[eé]|gericht|menü|verkostung|brotzeit|vesper|verwenden|hergestellt (?:mit|aus)|gemacht (?:mit|aus)|gefüttert|futter/i;
 // Sortiment laut Website: Warenbezeichnungen, die direkt bei einer Aussage über das eigene Angebot stehen
-// („In unserem Hofladen …“, „Wir bieten …“, „aus eigener Erzeugung“) – höchstens 220 Zeichen danach, im selben Absatz.
+// („In unserem Hofladen …“, „Wir bieten …“, „aus eigener Erzeugung“) – höchstens 180 Zeichen und drei Zeilen danach.
 // Rezepte und Speisekarten zählen nicht. Dazu die Selbstbeschreibung der Startseite (nur wenn sie als Hoftext durchgeht).
 export function sortimentAusText(text, beschreibung = '') {
   const kat = new Set();
   const stellen = [];
   for (const m of text.matchAll(AUSLOESER)) {
-    const ende = (() => { const leer = text.indexOf('\n\n', m.index); const e = m.index + 220; return leer >= 0 && leer < e ? leer : e; })();
-    const fenster = text.slice(m.index, ende).split('\n').slice(0, 3).join(' ');
+    const ende = m.index + 180;
+    const zeilen = text.slice(m.index, ende).split('\n');
+    const leer = zeilen.findIndex((z) => !z.trim());
+    const fenster = zeilen.slice(0, Math.min(3, leer < 0 ? 3 : leer)).join(' ');
     if (KEIN_ANGEBOT.test(fenster)) continue;
     stellen.push(fenster);
   }

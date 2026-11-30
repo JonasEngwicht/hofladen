@@ -165,10 +165,10 @@ test('data/ergaenzungen.json: jede Angabe hat Quelle und Abrufdatum; nur bekannt
     if (!felder.length) continue;
     assert.match(z.stand || '', /^\d{4}-\d{2}-\d{2}$/, `${id}: Abrufdatum`);
     assert.match(z.quelle || '', /^https?:\/\//, `${id}: Quelle`);
-    if (z.v >= 3) for (const f of felder) assert.match(z.quellen?.[f] || '', /^https?:\/\//, `${id}: Quelle für ${f}`);
+    if (z.v >= 4) for (const f of felder) assert.match(z.quellen?.[f] || '', /^https?:\/\//, `${id}: Quelle für ${f}`);
     for (const k of z.angebot || []) assert.ok(KATEGORIEN[k], `${id}: Kategorie ${k}`);
     for (const k of z.zahlung || []) assert.ok(['bar', 'girocard', 'kreditkarte', 'kontaktlos'].includes(k), `${id}: Bezahlart ${k}`);
-    if (z.oeffnungszeiten) assert.equal(z.methode === 'schema.org' && z.v >= 3, false, `${id}: keine schema.org-Zeiten`);
+    if (z.oeffnungszeiten) assert.equal(z.methode === 'schema.org' && z.v >= 4, false, `${id}: keine schema.org-Zeiten`);
     if (z.oeffnungszeiten_text) assert.ok(z.oeffnungszeiten_text.length <= 200, id);
     if (z.beschreibung) assert.ok(z.beschreibung.length <= 240, id);
   }
@@ -186,7 +186,20 @@ test('Hofseiten nennen bei Angaben von der Website des Hofs die Herkunft mit Abr
     const z = html.match(/<blockquote class="selbst">[\s\S]*?<\/blockquote>/);
     if (z) { zitat++; assert.match(z[0], /So beschreibt sich der Hof selbst – laut <a href="https?:\/\/[^"]+" rel="nofollow noopener" target="_blank">Website des Hofs<\/a>, Stand \d{2}\.\d{2}\.\d{4}/, pfad); }
     // jede ergänzte Angabe steht außerdem im Hinweis mit Link zur Quelle
-    if (z || /angabe-quelle/.test(html)) assert.match(html, /<p class="hinweis">[^<]*(Öffnungszeiten|Angebot|Beschreibung|Bezahlen)[^<]* laut Website des Hofs, <a href="https?:/, pfad);
+    if (z || /angabe-quelle/.test(html)) assert.match(html.match(/<p class="hinweis">[\s\S]*?<\/p>/)?.[0] || '', /(Öffnungszeiten|Angebot|Beschreibung|Bezahlen)[^<;]* laut Website des Hofs, <a href="https?:/, pfad);
   }
   assert.ok(zeiten > 50 && zitat >= 0 && angebot >= 0, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
+});
+
+test('Befunde der ersten 40er-Stichprobe: Bewirtung, Zutaten, Vorbehalte, Danksagungen', () => {
+  assert.deepEqual(sortimentAusText('Weihnachtsbäume ab Hof: In unserer Halle können Sie sich bei warmen Getränken, Bratwurst und Pommes aufwärmen.'), []);
+  assert.deepEqual(sortimentAusText('Bei uns gibt es zum Baumblütenfest im Kirschgarten Wurst vom Grill, Brot und Kuchen.'), []);
+  assert.deepEqual(sortimentAusText('Aus unserer Pastamanufaktur bieten wir Ihnen frische Eiernudeln an. Für die Nudeln verwenden wir frische Eier von unseren Hühnern.'), []);
+  assert.deepEqual(sortimentAusText('In unserem Hofladen erhalten Sie Eier aus Freilandhaltung und Kartoffeln.').sort(), ['eier', 'kartoffeln']);
+  const haby = zeitenAusText('Öffnungszeiten ...\nSolange jemand im Haus ist, ist unser Hofladen täglich von 10.00 - 18.00 Uhr geöffnet! Sicherheitshalber vorher kurz anrufen...\nTermine');
+  assert.equal(haby.oeffnungszeiten, undefined);
+  assert.match(haby.oeffnungszeiten_text || '', /^Solange jemand im Haus ist/);
+  const m = (c) => `<meta name="description" content="${c}">`;
+  assert.equal(selbstbeschreibung(m('Viel Kunden begleitete uns am Eröffnungstag. Dafür bedanken wir uns, das Team und ich vom Gutzerla Dorfladen.')), null);
+  assert.equal(selbstbeschreibung(m('Kaufen Sie Honig ?, Kerzen ? und andere Produkte des Bienenvolks ? direkt vom Imker oder informieren Sie sich')), null);
 });

@@ -17,7 +17,7 @@ export { textZuOsm, plausibel } from './hofwebsite.mjs';
 const UA = 'HofladenlisteBot/1.0 (+https://hofladenliste.de/mitmachen/; hofladenliste@gmail.com; Öffnungszeiten für das Hofladen-Verzeichnis)';
 const ERG = 'data/ergaenzungen.json';
 const NEU_PRUEFEN_TAGE = 90;
-const VERSION = 3; // Stand der Regeln; ältere Ergebnisse werden beim nächsten Lauf neu geprüft
+const VERSION = 4; // Stand der Regeln; ältere Ergebnisse werden beim nächsten Lauf neu geprüft
 const JE_DOMAIN = 8;
 
 export const domainVon = (website) => String(website).trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[/?#].*$/, '').toLowerCase();

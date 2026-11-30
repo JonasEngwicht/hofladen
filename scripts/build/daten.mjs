@@ -157,11 +157,12 @@ const ergaenzungen = existsSync(join(ROOT, 'data', 'ergaenzungen.json'))
   ? JSON.parse(readFileSync(join(ROOT, 'data', 'ergaenzungen.json'), 'utf8')) : {};
 let ergaenztAnzahl = 0;
 // Merkt je Feld, woher die Angabe stammt (Quelle und Abrufdatum stehen auf der Hofseite)
-function ergaenztMerken(e, feld, quelle, stand) {
+// hof: Die Quelle ist die eigene Website des Hofs (Website-Lauf) – auch wenn sie inzwischen auf eine andere Domain weiterleitet
+function ergaenztMerken(e, feld, quelle, stand, hof = true) {
   e.ergaenzt ??= { felder: [], quellen: [] };
   e.ergaenzt.felder.push(feld);
-  let q = e.ergaenzt.quellen.find((x) => x.quelle === quelle && x.stand === stand && !x.name && !x.lizenz);
-  if (!q) { q = { felder: [], quelle, stand }; e.ergaenzt.quellen.push(q); }
+  let q = e.ergaenzt.quellen.find((x) => x.quelle === quelle && x.stand === stand && !x.name && !x.lizenz && !!x.hof === hof);
+  if (!q) { q = { felder: [], quelle, stand, ...(hof ? { hof: true } : {}) }; e.ergaenzt.quellen.push(q); }
   q.felder.push(feld);
 }
 for (const e of eintraege) {

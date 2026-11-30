@@ -4,7 +4,7 @@
 // Die Zeilen werden mit einfachen Stichwörtern gesucht, nicht mit den Regeln aus hofwebsite.mjs – ein Mensch (oder Agent)
 // vergleicht dann Angabe und Seite. Läuft als Action (website-stichprobe.yml), Ergebnis steht im Log.
 //
-// Aufruf: node scripts/website-stichprobe.mjs [anzahl=40] [startwert=20261130]
+// Aufruf: node scripts/website-stichprobe.mjs [anzahl=40] [startwert=20261130] [felder, z. B. zeiten,zeitentext]
 import { readFileSync } from 'node:fs';
 import { htmlZuText, metaAngaben } from './hofwebsite.mjs';
 import { KATEGORIEN } from '../static/karte.js';
@@ -28,7 +28,9 @@ for (const e of eintraege) {
   if (z.beschreibung && e.beschreibung === z.beschreibung) f.beschreibung = [z.beschreibung, z.quellen.beschreibung];
   if (Object.keys(f).length) kand.push({ id: e.osm || e.id, name: e.titel, ort: e.ortAnzeige, plz: e.plz || e.plzNah, f });
 }
-const wahl = [], pool = [...kand];
+// optional nur Höfe mit einem bestimmten Feld (z. B. zeiten), um dieses gezielt zu prüfen
+const nurFeld = process.argv[4] ? process.argv[4].split(',') : null;
+const wahl = [], pool = kand.filter((k) => !nurFeld || nurFeld.some((f) => k.f[f]));
 while (wahl.length < anzahl && pool.length) wahl.push(pool.splice(Math.floor(zufall() * pool.length), 1)[0]);
 
 // breite Wortstämme je Kategorie (absichtlich großzügiger als die Regeln)
@@ -63,6 +65,7 @@ let nr = 0;
 for (const w of wahl) {
   console.log(`\n=== #${++nr} ${w.name} | ${w.plz} ${w.ort} | ${w.id}`);
   for (const [feld, [wert, url]] of Object.entries(w.f)) {
+    if (nurFeld && !nurFeld.includes(feld)) continue;
     const p = await seite(url);
     console.log(`--- ${feld}: ${Array.isArray(wert) ? wert.map((k) => KATEGORIEN[k]).join(', ') : wert}\n    Quelle: ${url}`);
     if (p.fehler) { console.log(`    ABRUF: ${p.fehler}`); continue; }
