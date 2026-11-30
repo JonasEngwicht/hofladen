@@ -88,7 +88,7 @@ for (const e of eintraege) {
   const woche = e.oeffnungszeiten ? parse(e.oeffnungszeiten) : null;
   if (woche && woche.some((iv) => iv.length)) ld.openingHoursSpecification = oeffnungsSpezifikation(woche);
   ld['@id'] = cfg.domain + e.pfad + '#hof';
-  if (e.fotos?.length) ld.image = e.fotos.map((f) => cfg.domain + f);
+  if (e.fotos?.length || e.foto) ld.image = [...(e.fotos || []), ...(e.foto ? [e.foto.datei] : [])].map((f) => cfg.domain + f);
   if (e.email) ld.email = e.email;
   // Nur Angaben, die auch sichtbar auf der Seite stehen
   if (e.beschreibung) ld.description = e.beschreibung;
@@ -171,7 +171,7 @@ for (const e of eintraege) {
       return teile.join(' ');
     })(),
     pfad: e.pfad,
-    bild: e.fotos?.[0] || null,
+    bild: e.fotos?.[0] || e.foto?.datei || null,
     noindex: e.duenn || e.leer,
     klasse: 'hof',
     hashKern: hofKern(e, { ausstattung: ausstattung(e), konto: MIT_KONTO.has(e.sid), tipps: tippsHtml(e) }),
@@ -221,7 +221,7 @@ for (const e of eintraege) {
   <div class="hof-info">
     ${e.kat.length ? `<section class="block"><h2>Angebot</h2><ul class="chips gross">${e.kat.map((x) => `<li>${produktIcon(x)}${esc(KATEGORIEN[x])}</li>`).join('')}</ul>${(e.quelle === 'osm' || QUELLEN[e.quelle]) ? '<p class="leise">Abgeleitet aus dem Eintrag und dem Namen des Hofs – das Sortiment kann je nach Saison abweichen.</p>' : ''}${e.webKat?.length ? `<p class="leise angabe-quelle">${esc(nennung(e.webKat.map((x) => KATEGORIEN[x])))}: ${lautWebsite(e, 'angebot', 'laut') || 'laut Website des Hofs'}.</p>` : ''}${e.kat.some((x) => ['obst', 'gemuese', 'kartoffeln'].includes(x)) ? '<p class="leise">Was gerade geerntet wird, steht im <a href="/saisonkalender/">Saisonkalender</a>.</p>' : ''}</section>` : ''}
     ${e.fotos?.length ? `<section class="block hof-fotos"><h2>Fotos</h2><div class="foto-reihe">${e.fotos.map((f, i) => `<img src="${esc(f)}" width="1200" height="900" alt="${esc(e.titel)} – Foto ${i + 1}" loading="lazy" decoding="async">`).join('')}</div><p class="leise">Fotos: ${esc(e.titel)}</p></section>` : ''}
-    ${e.termine?.length ? `<section class="block termine"><h2>Veranstaltungen</h2><ul class="termin-liste">${e.termine.map((v) => terminHtml(v, false)).join('')}</ul><p class="leise">Angabe des Betriebs · <a href="/veranstaltungen/">Alle Veranstaltungen</a></p></section>` : ''}
+    ${e.foto ? `<section class="block"><h2>Foto</h2><figure class="hof-foto"><img src="${esc(e.foto.datei)}" width="${+e.foto.breite || 1200}" height="${+e.foto.hoehe || 900}" alt="${esc(e.titel)} in ${esc(e.ortAnzeige)}" loading="lazy" decoding="async"><figcaption>Foto: ${e.foto.urheber ? `${esc(e.foto.urheber)}, ` : ''}<a href="${esc(e.foto.lizenzUrl)}" rel="nofollow noopener license" target="_blank">${esc(e.foto.lizenz)}</a>, über <a href="${esc(e.foto.quelle)}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a> (verkleinert). Das Bild ist in OpenStreetMap mit diesem Eintrag verknüpft.</figcaption></figure></section>` : ''}${e.termine?.length ? `<section class="block termine"><h2>Veranstaltungen</h2><ul class="termin-liste">${e.termine.map((v) => terminHtml(v, false)).join('')}</ul><p class="leise">Angabe des Betriebs · <a href="/veranstaltungen/">Alle Veranstaltungen</a></p></section>` : ''}
     ${e.urlaub?.length ? `<section class="block saison-hinweis urlaub"><h2>Betriebsferien</h2>${e.urlaub.map((u) => `<p><b>${esc(datumDe(u.von))} bis ${esc(datumDe(u.bis))}</b>${u.text ? ` – ${esc(u.text)}` : ''}</p>`).join('')}<p class="leise">Angabe des Betriebs</p></section>` : ''}
     ${e.saisonHinweis ? `<section class="block saison-hinweis"><h2>Aktuell und saisonal</h2><p>${esc(e.saisonHinweis)}</p><p class="leise">${e.vomBetrieb?.saison ? 'Angabe des Betriebs, ' : ''}Stand ${esc(datumDe(e.gepflegt?.stand || HEUTE))}</p></section>` : ''}
     ${merkmale.length || saisonProdukte.length ? `<section class="block"><h2>Auf einen Blick</h2><dl class="merkmale">${merkmale.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}${saisonProdukte.map((sp) => `<div><dt><a href="${sp.pfad}">${esc(sp.name)}</a></dt><dd>${sp.frisch.length ? `Saison meist ${esc(monatsSpanne(sp.frisch))}` : 'im Angebot'}</dd></div>`).join('')}</dl></section>` : ''}

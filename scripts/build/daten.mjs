@@ -499,6 +499,13 @@ for (const e of eintraege) {
   if (automatLeer(e, ART_KAT[e.art])) e.leer = true;
 }
 
+// ---------- Fotos aus Wikimedia Commons (OSM-Angaben image/wikimedia_commons; data/fotos-osm.json, scripts/fotos-osm.mjs) ----------
+// Nur CC0, CC BY und CC BY-SA; Urheber und Lizenz stehen auf der Hofseite neben dem Bild. e.foto nur gesetzt, wenn es eines gibt.
+const fotosOsm = existsSync(join(ROOT, 'data', 'fotos-osm.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'fotos-osm.json'), 'utf8')) : {};
+for (const e of eintraege) {
+  const f = e.osm && fotosOsm[e.osm];
+  if (f && /^\/bilder\/[nwr]\d+-[0-9a-f]{8}\.jpg$/.test(f.datei) && /^CC(0| BY)/.test(f.lizenz) && f.lizenzUrl && f.quelle) e.foto = f;
+}
 // ---------- Vollständigkeit eines Eintrags (für Formular, Outreach und Betreiber) ----------
 const VOLLSTAENDIGKEIT = [
   ['name', 'Name', (e) => !!e.name],
@@ -509,7 +516,7 @@ const VOLLSTAENDIGKEIT = [
   ['angebot', 'Sortiment', (e) => !!e.kat.length],
   ['bezahlen', 'Bezahlen', (e) => !!e.zahlung?.length],
   ['beschreibung', 'Beschreibung', (e) => !!e.beschreibung],
-  ['fotos', 'Fotos', (e) => !!e.fotos?.length],
+  ['fotos', 'Fotos', (e) => !!(e.fotos?.length || e.foto)],
 ];
 for (const e of eintraege) {
   const fehlt = VOLLSTAENDIGKEIT.filter(([, , ok]) => !ok(e)).map(([k]) => k);
