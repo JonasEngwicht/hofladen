@@ -151,7 +151,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
         const { methode, ...felder } = r.felder;
         stat.geprueft++;
         if (r.zeitenVerworfen) { verworfen.gesamt++; for (const g of r.zeitenVerworfen) verworfen[g] = (verworfen[g] || 0) + 1; }
-        if (r.zeitenRoh?.length && e.typ !== 'automat' && (proDomain.get(domain) || 1) <= 1) roh[key] = { stand: heute, seiten: r.zeitenRoh, ...(r.zeitenVerworfen ? { verworfen: r.zeitenVerworfen } : {}) };
+        // Rohtext nur, wo es Zeiten gab (übernommen oder verworfen) – damit die Datei klein bleibt
+        if (r.zeitenRoh?.length && (r.zeitenVerworfen || felder.oeffnungszeiten || felder.oeffnungszeiten_text)) roh[key] = { stand: heute, seiten: r.zeitenRoh, ...(r.zeitenVerworfen ? { verworfen: r.zeitenVerworfen } : {}) };
         else delete roh[key];
         // Kontrolle der Regeln: Wo OpenStreetMap schon Zeiten hat, müssten die von der Website dazu passen
         const eigen = e.oeffnungszeiten && !(alt?.oeffnungszeiten && alt.oeffnungszeiten === e.oeffnungszeiten) ? e.oeffnungszeiten : null;

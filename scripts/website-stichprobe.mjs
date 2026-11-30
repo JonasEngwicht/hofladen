@@ -71,7 +71,7 @@ for (const w of wahl) {
     if (p.fehler) { console.log(`    ABRUF: ${p.fehler}`); continue; }
     console.log(`    Titel: ${kurz(p.meta.titel || '')} | Anschrift: ${zeilenMit(p.text, /(?<!\d)\d{5}\s+[A-ZÄÖÜ]/, 2).join(' / ')}`);
     if (feld === 'beschreibung') console.log(`    Meta: ${kurz(p.meta.beschreibung || '(keine)')}\n    OG: ${kurz(p.meta.og || '(keine)')}`);
-    if (feld === 'zeiten' || feld === 'zeitentext') for (const z of zeilenMit(p.text, /montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|feiertag|täglich|\buhr\b|geöffnet|öffnungszeit|geschlossen|ruhetag|vereinbarung|(?<![A-Za-zäöü])(Mo|Di|Mi|Do|Fr|Sa|So)\.?(?![A-Za-zäöü])/i, 28, 1)) console.log(`    | ${z}`);
+    if (feld === 'zeiten' || feld === 'zeitentext') for (const z of zeilenMit(p.text, /montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|feiertag|täglich|\buhr\b|geöffnet|öffnungszeit|geschlossen|ruhetag|vereinbarung|(?<![A-Za-zäöü])(Mo|Di|Mi|Do|Fr|Sa|So)\.?(?![A-Za-zäöü])/i, 40, 1)) console.log(`    | ${z}`);
     if (feld === 'angebot') for (const k of wert) { console.log(`    [${KATEGORIEN[k]}]`); for (const z of zeilenMit(p.text, STAMM[k], 4)) console.log(`    | ${z}`); }
     if (feld === 'zahlung') for (const z of zeilenMit(p.text, /zahl|karte|bargeld|\bbar\b|\bec\b|girocard/i, 8)) console.log(`    | ${z}`);
   }

@@ -285,7 +285,7 @@ export const ZEITEN_VERSION = 1;
 // Vorbehalte im Umfeld der Zeiten: Termine, Saison, Ausnahmen, Unverbindliches
 const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag/i;
 // Anderer Betriebsteil oder anderer Ort im Umfeld: Zuordnung der Zeiten unsicher
-const BEREICH_STRENG = /gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
+const BEREICH_STRENG = /marktschw|schwärmer|gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
 const DATUM_STRENG = /\d{1,2}\.\s?\d{1,2}\.|\d{1,2}\.\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)|(?<!\d)20\d\d(?!\d)/i;
 // Feiertage dürfen nur als „geschlossen“ im Umfeld stehen
 const FEIERTAG_OK = /(?:sonn-?\s*(?:und|&|\/)\s*)?feiertag\w*\s*(?:sind wir |haben wir |ist |bleibt )?(?:geschlossen|ruhetag)/gi;
@@ -330,10 +330,16 @@ function passtZu(oh, b) {
 export function zeitenPruefen(oh, seiten) {
   const gruende = new Set();
   if (!oh || !plausibel(oh)) return ['unlesbar'];
+  // Spannen, die direkt aneinanderstoßen oder sich überschneiden („Freitags 9–17 Uhr, 17–18:30 Uhr Marktschwärmer“):
+  // die zweite gehört fast immer zu etwas anderem
+  for (const tag of ohParse(oh)) for (let i = 1; i < tag.length; i++) if (tag[i][0] <= tag[i - 1][1]) gruende.add('mehrere');
   for (const s of seiten) {
     const { t, bloecke } = zeitenBloecke(s.text);
     for (const b of bloecke) {
       if (!passtZu(oh, b)) { gruende.add('mehrere'); continue; }
+      // Wochentag ohne eigene Uhrzeit direkt vor dem Block (Tage und Zeiten in getrennten Spalten: „Montag: Dienstag: … Sonntag:
+      // 8–19 Uhr 8–19 Uhr …“) – die Zuordnung der Zeiten zu den Tagen ist unklar
+      if (!b.lose && TAG_STRENG.test(t.slice(Math.max(0, b.anfang - 40), b.anfang))) gruende.add('mehrere');
       const umfeld = t.slice(Math.max(0, b.anfang - 200), b.ende + 200).replace(AUSSERHALB, ' ');
       if (VORBEHALT_STRENG.test(umfeld)) gruende.add('vorbehalt');
       const ohneFeiertag = umfeld.replace(FEIERTAG_OK, ' ');

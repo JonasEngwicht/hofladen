@@ -182,14 +182,14 @@ test('Hofseiten nennen bei Angaben von der Website des Hofs die Herkunft mit Abr
     if (!pfad.startsWith('/hof/')) continue;
     for (const m of html.matchAll(/<p class="leise angabe-quelle">([\s\S]*?)<\/p>/g)) {
       assert.match(m[1], /Website des Hofs<\/a>, Stand \d{2}\.\d{2}\.\d{4}/, pfad);
-      if (m[1].startsWith('Laut')) zeiten++; else angebot++;
+      if (m[1].startsWith('Laut')) { zeiten++; assert.match(m[1], /stammen von der Website des Hofs und können sich ändern/, pfad); } else angebot++;
     }
     const z = html.match(/<blockquote class="selbst">[\s\S]*?<\/blockquote>/);
     if (z) { zitat++; assert.match(z[0], /So beschreibt sich der Hof selbst – laut <a href="https?:\/\/[^"]+" rel="nofollow noopener" target="_blank">Website des Hofs<\/a>, Stand \d{2}\.\d{2}\.\d{4}/, pfad); }
     // jede ergänzte Angabe steht außerdem im Hinweis mit Link zur Quelle
     if (z || /angabe-quelle/.test(html)) assert.match(html.match(/<p class="hinweis">[\s\S]*?<\/p>/)?.[0] || '', /(Öffnungszeiten|Angebot|Beschreibung|Bezahlen)[^<;]* laut Website des Hofs, <a href="https?:/, pfad);
   }
-  assert.ok(zitat > 50 && angebot > 50 && zeiten >= 0, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
+  assert.ok(zitat > 50 && angebot > 50 && zeiten > 30, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
 });
 
 test('Befunde der ersten 40er-Stichprobe: Bewirtung, Zutaten, Vorbehalte, Danksagungen', () => {
@@ -293,6 +293,10 @@ test('Endprüfung: mehrere Zeitenblöcke, andere Betriebsteile', () => {
   // Geflügelhof Ostermann: Eier-Automat am zweiten Standort direkt vor den Zeiten
   assert.ok(zeitenPruefen('Mo-Th 08:00-15:00', [seite('Eier-Automat (24 Stunden täglich)\nPalzstrasse 24 | 58730 Fröndenberg-Frohnhausen\nÖffnungszeiten:\nMontag bis Donnerstag 08.00 - 15.00 Uhr')]).includes('bereich'));
   assert.ok(zeitenPruefen('Tu-Su 11:00-18:00', [seite('Unser Hofcafé hat geöffnet\nDienstag bis Sonntag 11 - 18 Uhr')]).includes('bereich'));
+  // Lauf vom 30.11.2026 (nachgeprüft am Rohtext): Tage und Uhrzeiten in getrennten Tabellenspalten, Marktschwärmer-Abholung
+  assert.ok(zeitenPruefen('Sa 08:00-12:30,14:00-18:00,08:00-12:00', [seite('Unsere Öffnungszeiten: Montag bis Freitag Samstag 08:00 - 12:30 und 14:00 - 18:00 Uhr 08:00 - 12:00 Uhr Sie wünschen Informationen?')]).includes('mehrere'));
+  assert.ok(zeitenPruefen('Su 08:00-19:00', [seite('Öffnungszeiten: Montag: Dienstag: Mittwoch: Donnerstag: Freitag: Samstag: Sonntag: 8:00 - 19:00 Uhr 8:00 - 19:00 Uhr 8:00 - 19:00 Uhr Adresse:')]).includes('mehrere'));
+  assert.ok(zeitenPruefen('Th 09:00-18:00; Fr 09:00-17:00,17:00-18:30; Sa 09:00-13:00', [seite('Unsere Ladenöffnungszeiten: Donnerstags: 9:00 bis 18:00 Uhr Freitags: 9:00 bis 17:00 Uhr 17:00 bis 18:30 Uhr Marktschwärmer Samstags: 9:00-13:00 Uhr Sonntags bis Mittwochs: geschlossen')]).includes('mehrere'));
 });
 
 test('Endprüfung: eindeutige Blöcke bleiben, auch doppelt auf der Seite', () => {

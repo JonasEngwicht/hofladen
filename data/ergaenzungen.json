@@ -1038,16 +1038,12 @@
   "quellen": {
    "email": "https://anettes-kueche.de/hofladen/",
    "beschreibung": "https://anettes-kueche.de/hofladen/",
-   "angebot": "https://anettes-kueche.de/hofladen/",
-   "oeffnungszeiten": "https://anettes-kueche.de/hofladen/"
+   "angebot": "https://anettes-kueche.de/hofladen/"
   },
   "quelle": "https://anettes-kueche.de/hofladen/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Sa 10:00-13:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "foursquare/5d0776a659b5a400235f6429": {
   "geprueft": "2026-11-30",
@@ -17133,16 +17129,12 @@
   ],
   "quellen": {
    "email": "https://neumuehle-rottenacker.de/",
-   "angebot": "https://neumuehle-rottenacker.de/",
-   "oeffnungszeiten": "https://neumuehle-rottenacker.de/hofladen/"
+   "angebot": "https://neumuehle-rottenacker.de/"
   },
   "quelle": "https://neumuehle-rottenacker.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Fr 09:00-12:00,14:00-17:00; Sa 09:00-12:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/13234217943": {
   "telefon": "07393-1305",
@@ -37533,16 +37525,12 @@
   "beschreibung": "Georg Steinmann - Alles um die Biene - Bienenzuchtgeräte & Imkerschutz",
   "quellen": {
    "email": "http://www.summ-summ-summ.de/",
-   "beschreibung": "http://www.summ-summ-summ.de/",
-   "oeffnungszeiten": "http://www.summ-summ-summ.de/kontakt.html"
+   "beschreibung": "http://www.summ-summ-summ.de/"
   },
   "quelle": "http://www.summ-summ-summ.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Sa 08:00-12:30,14:00-18:00,08:00-12:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/6389023980": {
   "email": "info@woellmisse.de",
@@ -50745,16 +50733,12 @@
    "obst"
   ],
   "quellen": {
-   "angebot": "https://kleiner-hofladen-twedt.de/hofladen/",
-   "oeffnungszeiten": "https://kleiner-hofladen-twedt.de/kontakt/"
+   "angebot": "https://kleiner-hofladen-twedt.de/hofladen/"
   },
   "quelle": "https://kleiner-hofladen-twedt.de/kontakt/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Su 08:00-19:00,08:00-19:00,08:00-19:00,08:00-19:00,08:00-19:00,08:00-19:00,08:00-19:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/9568889770": {
   "geprueft": "2026-11-30",
@@ -51271,16 +51255,11 @@
   "zv": 1
  },
  "node/968153227": {
-  "quellen": {
-   "oeffnungszeiten": "http://www.birkshof.de/ladenzeiten.htm"
-  },
+  "quellen": {},
   "quelle": "http://www.birkshof.de/ladenzeiten.htm",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Th 09:00-18:00; Fr 09:00-17:00,17:00-18:30; Sa 09:00-13:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/9684474081": {
   "geprueft": "2026-11-30",
