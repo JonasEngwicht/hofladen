@@ -5234,16 +5234,12 @@
   "quellen": {
    "telefon": "https://www.pferde-die-staerken.de/",
    "beschreibung": "https://www.pferde-die-staerken.de/",
-   "angebot": "https://www.pferde-die-staerken.de/hofladen.html",
-   "oeffnungszeiten": "https://www.pferde-die-staerken.de/"
+   "angebot": "https://www.pferde-die-staerken.de/hofladen.html"
   },
   "quelle": "https://www.pferde-die-staerken.de/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Sa 09:00-19:00; Su 09:00-12:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "kvm/81008f0b106d4e27889dde8e2146db9c": {
   "telefon": "+49593129029",
@@ -7339,16 +7335,12 @@
    "nudeln"
   ],
   "quellen": {
-   "angebot": "https://www.lahmanns-hofladen.de/de/hofladen/",
-   "oeffnungszeiten": "https://www.lahmanns-hofladen.de/de/oeffnungszeiten/"
+   "angebot": "https://www.lahmanns-hofladen.de/de/hofladen/"
   },
   "quelle": "https://www.lahmanns-hofladen.de/de/oeffnungszeiten/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Tu 09:00-13:00,15:00-18:00; We 09:00-13:00; Th-Fr 09:00-13:00,15:00-18:00; Sa 09:00-13:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/10574749043": {
   "telefon": "+498862980117",
@@ -20613,16 +20605,12 @@
   "email": "info@marketing-gandersheim.de",
   "quellen": {
    "telefon": "https://www.badgandersheim-tourismus.de/poi/hofladen-seiler",
-   "email": "https://www.badgandersheim-tourismus.de/poi/hofladen-seiler",
-   "oeffnungszeiten": "https://www.badgandersheim-tourismus.de/poi/hofladen-seiler"
+   "email": "https://www.badgandersheim-tourismus.de/poi/hofladen-seiler"
   },
   "quelle": "https://www.badgandersheim-tourismus.de/poi/hofladen-seiler",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo-Th 10:00-17:00; Fr-Sa 10:00-14:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "node/1444571242": {
   "geprueft": "2026-11-30",
@@ -67968,16 +67956,12 @@
   "beschreibung": "More than Honey Wenn Feierabend ist, ist Feierabend. Das war aber manchmal schwer umzusetzen, wenn bei Nachbarn oder Freunden akuter Honignotstand auftrat. Da wurde auch schon mal mitten beim Tatort …..",
   "quellen": {
    "email": "https://imkereihonigmond.de/kontakt/",
-   "beschreibung": "https://imkereihonigmond.de/unser-ladengeschaeft/",
-   "oeffnungszeiten": "https://imkereihonigmond.de/unser-ladengeschaeft/"
+   "beschreibung": "https://imkereihonigmond.de/unser-ladengeschaeft/"
   },
   "quelle": "https://imkereihonigmond.de/unser-ladengeschaeft/",
   "stand": "2026-11-30",
   "v": 6,
-  "zv": 1,
-  "oeffnungszeiten": "Mo 11:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-14:00",
-  "zeitenStand": "2026-11-30",
-  "methode": "text"
+  "zv": 1
  },
  "way/156141350": {
   "telefon": "+493376020770",

@@ -296,6 +296,7 @@ test('Endprüfung: mehrere Zeitenblöcke, andere Betriebsteile', () => {
   // Stichprobe 1.12.2026 (Startwert 20261201): Rest im Block, Saisonvorbehalt in Klammern, Vorlage des Baukastens
   assert.ok(zeitenPruefen('Mo-Fr 09:00-12:00,13:30-18:00; Sa 09:00-13:00', [seite('Öffnungszeiten Hofladen\nMo - Fr:\n09:00 - 12:00\n13:30 - 18:00\nMittwoch Nachmittag geschlossen\nSa:\n09:00 - 13:00\nDatenschutz')]).includes('mehrere'));
   assert.ok(zeitenPruefen('Mo-Sa 08:00-18:00; Su 09:00-12:00', [seite('Der Hofladen\nUnsere Öffnungszeiten:\nMo-Sa 08.00-18.00\nSo. 09.00-12.00 (nur während der Erdbeerzeit)\nIn unserem Hofladen führen wir Produkte')]).includes('vorbehalt'));
+  assert.ok(zeitenPruefen('Mo-Sa 09:00-19:00; Su 09:00-12:00', [seite('Therapeutisches Reiten für die heilpädagogische Förderung mit dem Pferd. Kontakt Roxeler Str. 466 48161 Münster Öffnungszeiten MO 09:00 - 19:00 Uhr DI 09:00 - 19:00 Uhr MI 09:00 - 19:00 Uhr DO 09:00 - 19:00 Uhr FR 09:00 - 19:00 Uhr SA 09:00 - 19:00 Uhr SO 09:00 - 12:00 Uhr')]).includes('bereich'));
   assert.ok(zeitenPruefen('Mo-Fr 08:00-17:00', [seite('Öffnungszeiten\n[Bitte Öffnungszeiten ergänzen, z. B. Mo-Fr 8:00-17:00 Uhr.]\nAnfahrt')]).includes('vorlage'));
   assert.ok(zeitenPruefen('Tu-Fr 10:00-13:00,15:00-17:00; Sa 10:00-13:00', [seite('Öffnungszeiten\nDi - Fr: 10 - 13 Uhr / 15 - 17 Uhr\nSa: 10 - 13 Uhr, So + Mo: Ruhetag\nBitte beachtet, dass sich unsere Öffnungszeiten je nach Nachfrage und Jahreszeit ändern können.')]).includes('vorbehalt'));
   assert.ok(zeitenPruefen('We 14:00-18:00; Fr 14:00-18:00; Sa 10:00-16:00', [seite('Öffnungszeiten Hofladen\nAktuelle Öffnungszeiten finden Sie in unserem Google Business-Eintrag.\nÖffnungszeiten\nMittwoch\n14 - 18 Uhr\nFreitag\n14 - 18 Uhr\nSamstag\n10 - 16 Uhr')]).includes('vorbehalt'));
@@ -324,4 +325,21 @@ test('Gesamtauswertung: verworfene Zeiten mit Grund, Rohtext für spätere Prüf
   assert.equal(r.zeitenRoh.length, 1);
   assert.match(r.zeitenRoh[0].text, /Fr 14-18 Uhr Sa 9-12 Uhr und nach Vereinbarung/);
   assert.ok(r.zeitenRoh[0].text.length <= 1500);
+});
+
+test('Stichprobe 1.12.2026: Website einer Reittherapie liefert nur ausdrückliche Ladenzeiten', () => {
+  const html = `<title>Hof Krützkemper | Therapeutisches Reiten</title>${FUELL}<p>Hofladen mit Eiern und Kartoffeln vom Hof.</p><h2>Öffnungszeiten</h2><p>MO 09:00 - 19:00 Uhr</p><p>SA 09:00 - 19:00 Uhr</p><p>48161 Münster</p>`;
+  const r = auswerten({ name: 'Hofladen Hof Krützkemper', plz: '48161', typ: 'hofladen' }, [{ url: 'https://www.pferde-die-staerken.de/', html }]);
+  assert.equal(r.felder.oeffnungszeiten, undefined);
+});
+
+test('Stichprobe 1.12.2026 (zweite Runde, Startwert 20261202): Schild-Vorbehalt, fehlender Bindestrich, Tourismusportal', () => {
+  const seite = (text) => [{ url: 'https://hof.example/', text }];
+  assert.ok(zeitenPruefen('Mo 11:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-14:00', seite('Öffnungszeiten\nSchaut rein, wir freuen uns auf euch.\nOffen ist, wenn das Schild an der Straße hängt….\nMontag\n11:00 - 18:00\nDienstag\n10:00 - 18:00\nMittwoch\n10:00 - 18:00\nDonnerstag\n10:00 - 18:00\nFreitag\n10:00 - 18:00\nSamstag\n10:00 - 14:00\nSonntag\nGeschlossen')).includes('vorbehalt'));
+  // „15:00 18:00“ ohne Bindestrich fiel stillschweigend weg (Mittwochnachmittag fehlte)
+  assert.ok(zeitenPruefen('Mo-Tu 09:00-13:00,15:00-18:00; We 09:00-13:00', seite('Montag: 9:00 - 13:00 / 15:00-18:00\nDienstag: 9:00- 13:00 / 15:00- 18:00\nMittwoch: 9:00- 13:00 / 15:00 18:00\nDonnerstag: 9:00- 13:00 / 15:00- 18:00')).includes('mehrere'));
+  // Seite der Tourist-Information über den Hof: die Zeiten im Fuß gehören der Tourist-Information
+  const html = `<title>Hofladen Seiler</title>${FUELL}<p>Hofladen Seiler mit Eiern und Kartoffeln, 37581 Bad Gandersheim</p><p>E-Mail: tourist@example.de</p><h2>Öffnungszeiten</h2><p>Montag bis Donnerstag: 10:00 - 17:00 Uhr</p><p>Freitag und Samstag: 10:00 - 14:00 Uhr</p>`;
+  const r = auswerten({ name: 'Hofladen Seiler', plz: '37581', typ: 'hofladen' }, [{ url: 'https://www.badgandersheim-tourismus.de/poi/hofladen-seiler', html }]);
+  assert.equal(r.felder.oeffnungszeiten, undefined);
 });

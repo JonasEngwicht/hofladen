@@ -6,18 +6,24 @@
 //
 // Aufruf: node scripts/zeiten-nachpruefen.mjs [--trocken]
 import { readFileSync, writeFileSync } from 'node:fs';
-import { ZEITEN_VERSION, zeitenPruefen } from './hofwebsite.mjs';
+import { PORTAL_HOST, ZEITEN_VERSION, nameInDomain, zeitenPruefen } from './hofwebsite.mjs';
 
 const ERG = 'data/ergaenzungen.json', ROH = 'data/website-zeiten-roh.json';
 const trocken = process.argv.includes('--trocken');
 const erg = JSON.parse(readFileSync(ERG, 'utf8'));
 const roh = JSON.parse(readFileSync(ROH, 'utf8'));
+// Einträge für die Prüfung der Quelle (eigene Website des Hofs, keine Portal- oder Tourismusseite)
+const { eintraege } = await import('./build/daten.mjs');
+const eintrag = new Map(eintraege.map((e) => [e.osm || e.id, e]));
+const eigeneSeite = (e, url) => !!e && (nameInDomain(e, url) || new URL(url).pathname.split('/').filter(Boolean).length < 2) && !PORTAL_HOST.test(new URL(url).host);
 const stat = { geprueft: 0, bleibt: 0, entfernt: 0, ohneRohtext: 0, gruende: {} };
 for (const [key, z] of Object.entries(erg)) {
   if (!z.oeffnungszeiten || z.zv !== ZEITEN_VERSION) continue;
   stat.geprueft++;
   const r = roh[key];
+  const quelle = z.quellen?.oeffnungszeiten || z.quelle;
   const gruende = r ? zeitenPruefen(z.oeffnungszeiten, r.seiten) : ['ohne Rohtext'];
+  if (!eigeneSeite(eintrag.get(key), quelle)) gruende.push('portal');
   if (!r) stat.ohneRohtext++;
   if (!gruende.length) { stat.bleibt++; continue; }
   stat.entfernt++;

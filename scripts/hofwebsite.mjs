@@ -286,9 +286,9 @@ export function zeitenAusText(text, { nurLaden = false } = {}) {
 // Der Build übernimmt nur Zeiten, die nach der aktuellen Version geprüft sind.
 export const ZEITEN_VERSION = 1;
 // Vorbehalte im Umfeld der Zeiten: Termine, Saison, Ausnahmen, Unverbindliches
-const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag|rosenmontag|fasching|karneval|ändern|jahreszeit|nach nachfrage|google[- ]?business|aktuelle öffnungszeiten finden sie|(?:erdbeer|spargel|kirsch|beeren|kürbis|apfel|weihnachts|advents|oster|ernte)zeit|nur (?:während|in der|zur|im|bei)/i;
+const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag|rosenmontag|fasching|karneval|ändern|jahreszeit|nach nachfrage|google[- ]?business|aktuelle öffnungszeiten finden sie|(?:erdbeer|spargel|kirsch|beeren|kürbis|apfel|weihnachts|advents|oster|ernte)zeit|nur (?:während|in der|zur|im|bei)|schild|offen ist,? wenn|wenn (?:das|die|der|wir|jemand)/i;
 // Anderer Betriebsteil oder anderer Ort im Umfeld: Zuordnung der Zeiten unsicher
-const BEREICH_STRENG = /marktschw|schwärmer|gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
+const BEREICH_STRENG = /marktschw|schwärmer|therap|praxis|reitschule|reitstunde|gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
 const DATUM_STRENG = /\d{1,2}\.\s?\d{1,2}\.|\d{1,2}\.\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)|(?<!\d)20\d\d(?!\d)/i;
 // Feiertage dürfen nur als „geschlossen“ im Umfeld stehen
 const FEIERTAG_OK = /(?:sonn-?\s*(?:und|&|\/)\s*)?feiertag\w*\s*(?:sind wir |haben wir |ist |bleibt )?(?:geschlossen|ruhetag)/gi;
@@ -309,7 +309,7 @@ export function zeitenBloecke(text) {
   // („Mo – Fr 9–12, 13:30–18 Uhr, Mittwoch Nachmittag geschlossen“); direkt danach auch kein Tag ohne Uhrzeit
   for (const b of bloecke) {
     const nach = t.slice(b.ende, b.ende + 50).replace(FEIERTAG_OK, ' ');
-    b.oh = REST_TAG.test(b.rest) || /vormittag|nachmittag|mittags|abends|morgens/i.test(b.rest) || ZEILE_ZEIT.test(b.rest) || REST_TAG_VOLL.test(nach) || /vormittag|nachmittag/i.test(nach) ? null : textZuOsm(t.slice(b.anfang, b.ende));
+    b.oh = REST_TAG.test(b.rest) || /vormittag|nachmittag|mittags|abends|morgens/i.test(b.rest) || ZEILE_ZEIT.test(b.rest) || /\d{1,2}[:.]\d{2}/.test(b.rest) || REST_TAG_VOLL.test(nach) || /vormittag|nachmittag/i.test(nach) ? null : textZuOsm(t.slice(b.anfang, b.ende));
   }
   // lose Uhrzeiten außerhalb der Blöcke mit einem Wochentag in der Nähe
   const lose = [];
@@ -513,7 +513,9 @@ export function nameInDomain(e, url) {
   return worte.some((w) => host.includes(w));
 }
 
-const GASTRO = /gasthof|gasthaus|restaurant|hotel|wirtshaus|pension|caf[eé]|brauerei|biergarten/i;
+// Website eines anderen Betriebs (Gastronomie, Reittherapie …): nur Zeiten, die ausdrücklich für den Laden gelten
+export const PORTAL_HOST = /touris|marketing|stadt-|gemeinde|verwaltung|landkreis|kreis-|region-|regional-|portal|verzeichnis|branchen|city-map/i;
+const GASTRO = /gasthof|gasthaus|restaurant|hotel|wirtshaus|pension|caf[eé]|brauerei|biergarten|therap|reitschule|reitstall/i;
 const GEPARKT = /domain (steht|ist) zum verkauf|diese domain (kaufen|erwerben|steht)|domain kaufen|buy this domain|domain is for sale|sedo\.com|parkingcrew|hier entsteht (eine|in kürze)|this domain|domain wurde (gekündigt|registriert)|webseite ist (zurzeit|derzeit) nicht erreichbar|site is under construction|bald für sie da/i;
 export const geparkt = (text) => GEPARKT.test(text.slice(0, 3000)) || text.replace(/\s+/g, ' ').trim().length < 80;
 
@@ -558,7 +560,8 @@ export function auswerten(e, seiten, { geteilt = 1 } = {}) {
   for (const x of s) {
     const ld = ausJsonLd(x.html);
     // Automaten: Website-Zeiten gelten meist für den Laden. Geteilte Domains und Seiten über Marktstände/Filialen: Zuordnung unsicher.
-    if (!automat && geteilt <= 1) {
+    // Portal- oder Tourismusseite (Stichprobe 1.12.2026: Zeiten der Tourist-Information auf der Seite eines Hofs): keine Zeiten
+    if (!automat && geteilt <= 1 && eigeneSeite && !PORTAL_HOST.test(new URL(x.url).host)) {
       // Zeiten aus unsichtbaren schema.org-Angaben übernehmen wir nicht: im Vergleich mit OpenStreetMap stimmten sie nur bei einem
       // Drittel (oft Vorgaben des Website-Baukastens). Es zählt, was sichtbar auf der Seite steht.
       if (!/markt|maerkt|märkt|verkaufsst|filial|standort|wochenm/i.test(x.url)) {
