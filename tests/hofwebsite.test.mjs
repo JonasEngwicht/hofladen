@@ -153,3 +153,40 @@ test('robots.txt: Platzhalter sperren nicht die ganze Website; längste Regel gi
   assert.ok(robotsErlaubt(robotsRegeln('User-agent: *\nDisallow:'), '/'));
   assert.ok(!robotsErlaubt(robotsRegeln('User-agent: *\nDisallow: /*.pdf$'), '/a.pdf'));
 });
+
+test('data/ergaenzungen.json: jede Angabe hat Quelle und Abrufdatum; nur bekannte Kategorien und Bezahlarten', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { ROOT } = await import('./hilfen.mjs');
+  const { KATEGORIEN } = await import('../static/karte.js');
+  const erg = JSON.parse(readFileSync(join(ROOT, 'data', 'ergaenzungen.json'), 'utf8'));
+  for (const [id, z] of Object.entries(erg)) {
+    const felder = ['oeffnungszeiten', 'oeffnungszeiten_text', 'angebot', 'zahlung', 'beschreibung', 'telefon', 'email'].filter((f) => z[f] != null);
+    if (!felder.length) continue;
+    assert.match(z.stand || '', /^\d{4}-\d{2}-\d{2}$/, `${id}: Abrufdatum`);
+    assert.match(z.quelle || '', /^https?:\/\//, `${id}: Quelle`);
+    if (z.v >= 3) for (const f of felder) assert.match(z.quellen?.[f] || '', /^https?:\/\//, `${id}: Quelle für ${f}`);
+    for (const k of z.angebot || []) assert.ok(KATEGORIEN[k], `${id}: Kategorie ${k}`);
+    for (const k of z.zahlung || []) assert.ok(['bar', 'girocard', 'kreditkarte', 'kontaktlos'].includes(k), `${id}: Bezahlart ${k}`);
+    if (z.oeffnungszeiten) assert.equal(z.methode === 'schema.org' && z.v >= 3, false, `${id}: keine schema.org-Zeiten`);
+    if (z.oeffnungszeiten_text) assert.ok(z.oeffnungszeiten_text.length <= 200, id);
+    if (z.beschreibung) assert.ok(z.beschreibung.length <= 240, id);
+  }
+});
+
+test('Hofseiten nennen bei Angaben von der Website des Hofs die Herkunft mit Abrufdatum', async () => {
+  const { seiten } = await import('./hilfen.mjs');
+  let zeiten = 0, zitat = 0, angebot = 0;
+  for (const [pfad, html] of seiten()) {
+    if (!pfad.startsWith('/hof/')) continue;
+    for (const m of html.matchAll(/<p class="leise angabe-quelle">([\s\S]*?)<\/p>/g)) {
+      assert.match(m[1], /Website des Hofs<\/a>, Stand \d{2}\.\d{2}\.\d{4}/, pfad);
+      if (m[1].startsWith('Laut')) zeiten++; else angebot++;
+    }
+    const z = html.match(/<blockquote class="selbst">[\s\S]*?<\/blockquote>/);
+    if (z) { zitat++; assert.match(z[0], /So beschreibt sich der Hof selbst – laut <a href="https?:\/\/[^"]+" rel="nofollow noopener" target="_blank">Website des Hofs<\/a>, Stand \d{2}\.\d{2}\.\d{4}/, pfad); }
+    // jede ergänzte Angabe steht außerdem im Hinweis mit Link zur Quelle
+    if (z || /angabe-quelle/.test(html)) assert.match(html, /<p class="hinweis">[^<]*(Öffnungszeiten|Angebot|Beschreibung|Bezahlen)[^<]* laut Website des Hofs, <a href="https?:/, pfad);
+  }
+  assert.ok(zeiten > 50 && zitat >= 0 && angebot >= 0, `Zeiten ${zeiten}, Zitate ${zitat}, Angebot ${angebot}`);
+});
