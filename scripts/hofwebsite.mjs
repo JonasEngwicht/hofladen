@@ -275,6 +275,76 @@ export function zeitenAusText(text, { nurLaden = false } = {}) {
   return {};
 }
 
+// ---------- Strenge Endprüfung der umgewandelten Zeiten (seit 1.12.2026) ----------
+// Vierte Stichprobe (30.11.2026): 3 von 22 umgewandelten Zeiten falsch („täglich 8–18 Uhr, sonntags nach Vereinbarung“ als
+// täglich geöffnet, zwei Läden mit eigenen Zeiten auf einer Seite, „keine festen Öffnungszeiten … grundsätzlich täglich“).
+// Falsche Zeiten schicken Besucher vor verschlossene Türen; fehlende nur auf die Website. Deshalb prüft zeitenPruefen() alle
+// abgerufenen Seiten eines Hofs und verwirft die Zeiten bei jedem Zweifel. Wer die Regeln ändert, erhöht ZEITEN_VERSION:
+// Der Build übernimmt nur Zeiten, die nach der aktuellen Version geprüft sind.
+export const ZEITEN_VERSION = 1;
+// Vorbehalte im Umfeld der Zeiten: Termine, Saison, Ausnahmen, Unverbindliches
+const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag/i;
+// Anderer Betriebsteil oder anderer Ort im Umfeld: Zuordnung der Zeiten unsicher
+const BEREICH_STRENG = /gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
+const DATUM_STRENG = /\d{1,2}\.\s?\d{1,2}\.|\d{1,2}\.\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)|(?<!\d)20\d\d(?!\d)/i;
+// Feiertage dürfen nur als „geschlossen“ im Umfeld stehen
+const FEIERTAG_OK = /(?:sonn-?\s*(?:und|&|\/)\s*)?feiertag\w*\s*(?:sind wir |haben wir |ist |bleibt )?(?:geschlossen|ruhetag)/gi;
+// Sätze, die nur sagen, was außerhalb der Zeiten geht (Bestellung per Telefon, Automat), gehören nicht zum Block
+const AUSSERHALB = /außerhalb (?:der|unserer) (?:öffnungs|laden|verkaufs)zeiten[^.!\n]*/gi;
+
+// Zeitenblöcke einer Seite: zusammenhängende Folgen von „Tag(e) + Uhrzeit“ (Abstand höchstens 40 Zeichen), dazu lose Uhrzeiten,
+// neben denen ein Wochentag steht (Markttage, Brotbacktage …). Je Block das Ergebnis von textZuOsm (null = nicht umwandelbar).
+export function zeitenBloecke(text) {
+  const t = text.replace(/[–—‒−‐‑]/g, '-').replace(/\s+/g, ' ');
+  const bloecke = [];
+  for (const m of t.matchAll(REGEL)) {
+    const b = bloecke[bloecke.length - 1];
+    if (b && m.index - b.ende <= 40) b.ende = m.index + m[0].length;
+    else bloecke.push({ anfang: m.index, ende: m.index + m[0].length });
+  }
+  for (const b of bloecke) b.oh = textZuOsm(t.slice(b.anfang, b.ende));
+  // lose Uhrzeiten außerhalb der Blöcke mit einem Wochentag in der Nähe
+  const lose = [];
+  for (const m of t.matchAll(new RegExp(ZEILE_ZEIT.source, 'gi'))) {
+    if (bloecke.some((b) => m.index >= b.anfang - 5 && m.index <= b.ende + 5)) continue;
+    const umfeld = t.slice(Math.max(0, m.index - 60), m.index + m[0].length + 30);
+    if (TAG_STRENG.test(umfeld)) lose.push({ anfang: m.index, ende: m.index + m[0].length, oh: null, lose: true });
+  }
+  return { t, bloecke: [...bloecke, ...lose] };
+}
+
+// Passt Block b zur übernommenen Angabe? Jeder Tag, den der Block nennt, muss dieselben Zeiten haben (Kopf und Fuß der Seite
+// dürfen dieselben Zeiten wiederholen, auch aufgeteilt). Ein Block, der nicht umwandelbar ist, passt nie.
+function passtZu(oh, b) {
+  if (!b.oh) return false;
+  const a = ohParse(oh), c = ohParse(b.oh);
+  if (!a || !c) return false;
+  return c.every((tag, i) => !tag.length || JSON.stringify(tag) === JSON.stringify(a[i]));
+}
+
+// Endprüfung für umgewandelte Zeiten über alle abgerufenen Seiten eines Hofs. Ergebnis: Liste der Gründe (leer = übernehmen).
+// mehrere: ein weiterer, abweichender oder nicht umwandelbarer Zeitenblock (zweiter Laden, Café, Markt, Saisonzeiten …)
+// vorbehalt: Vorbehalt im Umfeld („nach Vereinbarung“, „in der Saison“, „Winterpause“, „grundsätzlich“ …)
+// datum: Datumsangabe im Umfeld (geänderte Zeiten, Aktionen)
+// bereich: anderer Betriebsteil im Umfeld (Gasthof, Café, Büro, Markt, Automat, Standort …)
+export function zeitenPruefen(oh, seiten) {
+  const gruende = new Set();
+  if (!oh || !plausibel(oh)) return ['unlesbar'];
+  for (const s of seiten) {
+    const { t, bloecke } = zeitenBloecke(s.text);
+    for (const b of bloecke) {
+      if (!passtZu(oh, b)) { gruende.add('mehrere'); continue; }
+      const umfeld = t.slice(Math.max(0, b.anfang - 200), b.ende + 200).replace(AUSSERHALB, ' ');
+      if (VORBEHALT_STRENG.test(umfeld)) gruende.add('vorbehalt');
+      const ohneFeiertag = umfeld.replace(FEIERTAG_OK, ' ');
+      if (/feiertag/i.test(ohneFeiertag)) gruende.add('vorbehalt');
+      if (DATUM_STRENG.test(umfeld.replace(/(?:©|copyright)\s*(?:\d{4}\s*-\s*)?20\d\d/gi, ' '))) gruende.add('datum');
+      if (BEREICH_STRENG.test(umfeld)) gruende.add('bereich');
+    }
+  }
+  return [...gruende];
+}
+
 export function kontakteAusHtml(html) {
   const r = {};
   const tel = html.match(/href=["']tel:([+\d][\d\s/()-]{5,})["']/i);
@@ -485,6 +555,12 @@ export function auswerten(e, seiten, { geteilt = 1 } = {}) {
     const k = { ...kontakteAusHtml(x.html), ...(ld.telefon ? { telefon: ld.telefon } : {}), ...(ld.email ? { email: ld.email } : {}) };
     if (geteilt <= 3) for (const f of ['telefon', 'email']) if (k[f]) setze(f, k[f], x.url);
   }
+  // Endprüfung über alle Seiten: bei jedem Zweifel keine umgewandelten Zeiten (Gründe für die Statistik des Laufs)
+  let zeitenVerworfen = null;
+  if (felder.oeffnungszeiten) {
+    const gruende = zeitenPruefen(felder.oeffnungszeiten, s);
+    if (gruende.length) { zeitenVerworfen = gruende; delete felder.oeffnungszeiten; delete quellen.oeffnungszeiten; delete felder.methode; }
+  }
   // sicher umgewandelte Zeiten gehen vor Freitext
   if (felder.oeffnungszeiten && felder.oeffnungszeiten_text) { delete felder.oeffnungszeiten_text; delete quellen.oeffnungszeiten_text; }
   if (!automat && geteilt <= 3 && eigeneSeite) {
@@ -496,5 +572,19 @@ export function auswerten(e, seiten, { geteilt = 1 } = {}) {
     if (beste) setze('angebot', PRODUKT_WEB.map(([k2]) => k2).filter((k2) => beste.k.includes(k2)), beste.url);
     for (const x of s) { const z = zahlungAusText(x.text); if (z.length) { setze('zahlung', z, x.url); break; } }
   }
-  return { felder, quellen, bezug: b, ...(hinweis ? { hinweis } : {}) };
+  return { felder, quellen, bezug: b, ...(hinweis ? { hinweis } : {}), ...(zeitenVerworfen ? { zeitenVerworfen } : {}), zeitenRoh: zeitenRoh(s) };
+}
+
+// Rohtext rund um die Zeitenblöcke (gekürzt, höchstens zwei Seiten), damit sich geänderte Regeln ohne neuen Abruf prüfen lassen
+export function zeitenRoh(seiten) {
+  const aus = [];
+  for (const s of seiten) {
+    if (aus.length >= 2) break;
+    const { t, bloecke } = zeitenBloecke(s.text);
+    if (!bloecke.length) continue;
+    const anfang = Math.max(0, Math.min(...bloecke.map((b) => b.anfang)) - 300);
+    const ende = Math.min(t.length, Math.max(...bloecke.map((b) => b.ende)) + 300);
+    aus.push({ url: s.url, text: t.slice(anfang, Math.min(ende, anfang + 1500)) });
+  }
+  return aus;
 }

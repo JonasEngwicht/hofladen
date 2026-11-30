@@ -6,16 +6,23 @@
 // Rücksicht: robots.txt, höchstens 4 Seiten je Website und 8 je Domain, eine Domain nie gleichzeitig, kurze Timeouts.
 // Schon geprüfte Websites kommen erst nach 90 Tagen wieder dran.
 //
-// Aufruf: node scripts/oeffnungszeiten-websites.mjs [maxAnzahl] [--minuten=N] [--bericht=datei.md]
+// Mit --nur-zeiten werden nur die Öffnungszeiten neu bestimmt (für Einträge, deren Zeiten nach einer älteren ZEITEN_VERSION
+// geprüft sind): alle anderen Felder und ihr Abrufdatum bleiben, damit sich die übrigen Hofseiten nicht ändern. Die Zeiten
+// bekommen ein eigenes Abrufdatum (zeitenStand). Der Rohtext rund um die Zeiten (gekürzt) landet in data/website-zeiten-roh.json,
+// damit sich geänderte Regeln ohne neuen Abruf nachprüfen lassen (nicht im Build, nicht in public/).
+//
+// Aufruf: node scripts/oeffnungszeiten-websites.mjs [maxAnzahl] [--minuten=N] [--bericht=datei.md] [--nur-zeiten]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parse as ohParse } from '../static/oh.js';
-import { FREMD, auswerten, htmlZuText, metaAngaben, unterseiten } from './hofwebsite.mjs';
+import { FREMD, ZEITEN_VERSION, auswerten, htmlZuText, metaAngaben, unterseiten } from './hofwebsite.mjs';
 
 export { textZuOsm, plausibel } from './hofwebsite.mjs';
 
 const UA = 'HofladenlisteBot/1.0 (+https://hofladenliste.de/mitmachen/; hofladenliste@gmail.com; Öffnungszeiten für das Hofladen-Verzeichnis)';
 const ERG = 'data/ergaenzungen.json';
+const ROH = 'data/website-zeiten-roh.json';
+const ZEITFELDER = ['oeffnungszeiten', 'oeffnungszeiten_text'];
 const NEU_PRUEFEN_TAGE = 90;
 const VERSION = 6; // Stand der Regeln; ältere Ergebnisse werden beim nächsten Lauf neu geprüft
 const JE_DOMAIN = 8;
@@ -104,21 +111,26 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const max = parseInt(args.find((a) => /^\d+$/.test(a)) || '20000', 10);
   const minuten = +(args.find((a) => a.startsWith('--minuten=')) || '').split('=')[1] || 240;
   const bericht = (args.find((a) => a.startsWith('--bericht=')) || '').split('=')[1];
+  const nurZeiten = args.includes('--nur-zeiten');
   const ende = Date.now() + minuten * 60_000;
   // Alle Einträge, wie der Build sie zusammenführt (ohne die bisherigen Website-Ergänzungen zu brauchen)
   const { eintraege } = await import('./build/daten.mjs');
   const erg = existsSync(ERG) ? JSON.parse(readFileSync(ERG, 'utf8')) : {};
+  const roh = existsSync(ROH) ? JSON.parse(readFileSync(ROH, 'utf8')) : {};
   const heute = new Date().toISOString().slice(0, 10);
   const faellig = (z) => !z || z.v !== VERSION || (Date.now() - Date.parse(z.geprueft || z.stand)) / 864e5 > NEU_PRUEFEN_TAGE;
 
   const mitWebsite = eintraege.filter((e) => e.website && /\./.test(e.website) && !FREMD.test(domainVon(e.website)));
   const proDomain = new Map();
   for (const e of mitWebsite) { const d = domainVon(e.website); proDomain.set(d, (proDomain.get(d) || 0) + 1); }
-  const kandidaten = mitWebsite.filter((e) => faellig(erg[e.osm || e.id])).slice(0, max);
+  // nur Zeiten: Einträge mit Bezug zur Website, deren Zeiten nicht nach der aktuellen Version geprüft sind
+  const zeitenFaellig = (z) => z && z.zv !== ZEITEN_VERSION && !['kein Bezug', 'geparkt', 'kein Hofbezug'].includes(z.hinweis);
+  const kandidaten = mitWebsite.filter((e) => (nurZeiten ? zeitenFaellig(erg[e.osm || e.id]) : faellig(erg[e.osm || e.id]))).slice(0, max);
   console.log(`${mitWebsite.length} Einträge mit eigener Website, ${kandidaten.length} werden geprüft (höchstens ${minuten} Minuten).`);
 
   const stat = { geprueft: 0, zeiten: 0, schema: 0, text: 0, freitext: 0, angebot: 0, zahlung: 0, beschreibung: 0, kontakt: 0, ohneBezug: 0, geparkt: 0, fehler: 0, leer: 0 };
   const vergleich = { gleich: 0, anders: 0, beispiele: [] };
+  const verworfen = { gesamt: 0 }; // je Grund (ein Kandidat kann mehrere Gründe haben)
   const seitenCache = new Map(); // Website → Promise<Seiten>
   const kette = new Map(); // Domain → letzte Anfrage (nie zwei gleichzeitig je Domain)
   let index = 0, abgebrochen = false;
@@ -138,6 +150,33 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
         const r = auswerten(e, seiten, { geteilt: proDomain.get(domain) || 1 });
         const { methode, ...felder } = r.felder;
         stat.geprueft++;
+        if (r.zeitenVerworfen) { verworfen.gesamt++; for (const g of r.zeitenVerworfen) verworfen[g] = (verworfen[g] || 0) + 1; }
+        if (r.zeitenRoh?.length && e.typ !== 'automat' && (proDomain.get(domain) || 1) <= 1) roh[key] = { stand: heute, seiten: r.zeitenRoh, ...(r.zeitenVerworfen ? { verworfen: r.zeitenVerworfen } : {}) };
+        else delete roh[key];
+        // Kontrolle der Regeln: Wo OpenStreetMap schon Zeiten hat, müssten die von der Website dazu passen
+        const eigen = e.oeffnungszeiten && !(alt?.oeffnungszeiten && alt.oeffnungszeiten === e.oeffnungszeiten) ? e.oeffnungszeiten : null;
+        if (eigen && felder.oeffnungszeiten) {
+          const norm = (x) => { const w = ohParse(x); return w ? JSON.stringify(w) : x; };
+          if (norm(eigen) === norm(felder.oeffnungszeiten)) vergleich.gleich++;
+          else { vergleich.anders++; if (vergleich.beispiele.length < 15) vergleich.beispiele.push([key, eigen, felder.oeffnungszeiten, r.quellen.oeffnungszeiten]); }
+        }
+        if (nurZeiten) {
+          // nur die Zeitfelder ersetzen; alles andere (auch das Abrufdatum der übrigen Felder) bleibt
+          const neu = { ...alt, quellen: { ...(alt.quellen || {}) }, zv: ZEITEN_VERSION };
+          for (const f of [...ZEITFELDER, 'methode', 'zeitenStand', 'fehler']) delete neu[f];
+          for (const f of ZEITFELDER) delete neu.quellen[f];
+          for (const f of ZEITFELDER) if (felder[f]) { neu[f] = felder[f]; neu.quellen[f] = r.quellen[f]; }
+          if (neu.oeffnungszeiten || neu.oeffnungszeiten_text) {
+            neu.zeitenStand = heute;
+            if (neu.oeffnungszeiten) { stat.zeiten++; neu.methode = methode; }
+            if (neu.oeffnungszeiten_text) stat.freitext++;
+            if (!neu.quelle) { neu.quelle = neu.quellen.oeffnungszeiten || neu.quellen.oeffnungszeiten_text; neu.stand = heute; }
+          }
+          if (!Object.keys(neu.quellen).length) delete neu.quellen;
+          erg[key] = neu;
+          if (index % 100 === 0) console.log(`${index}/${kandidaten.length}`, JSON.stringify(stat), JSON.stringify(verworfen));
+          continue;
+        }
         if (r.hinweis === 'kein Bezug') stat.ohneBezug++;
         if (r.hinweis === 'geparkt') stat.geparkt++;
         if (Object.keys(felder).length) {
@@ -145,20 +184,23 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
           if (felder.oeffnungszeiten_text) stat.freitext++;
           for (const f of ['angebot', 'zahlung', 'beschreibung']) if (felder[f]) stat[f]++;
           if (felder.telefon || felder.email) stat.kontakt++;
-          // Kontrolle der Regeln: Wo OpenStreetMap schon Zeiten hat, müssten die von der Website dazu passen
-          const eigen = e.oeffnungszeiten && !(alt?.oeffnungszeiten && alt.oeffnungszeiten === e.oeffnungszeiten) ? e.oeffnungszeiten : null;
-          if (eigen && felder.oeffnungszeiten) {
-            const norm = (x) => { const w = ohParse(x); return w ? JSON.stringify(w) : x; };
-            if (norm(eigen) === norm(felder.oeffnungszeiten)) vergleich.gleich++;
-            else { vergleich.anders++; if (vergleich.beispiele.length < 15) vergleich.beispiele.push([key, eigen, felder.oeffnungszeiten, r.quellen.oeffnungszeiten]); }
-          }
-          erg[key] = { ...felder, ...(methode && felder.oeffnungszeiten ? { methode } : {}), quellen: r.quellen, quelle: Object.values(r.quellen)[0], stand: heute, v: VERSION };
+          erg[key] = { ...felder, ...(methode && felder.oeffnungszeiten ? { methode } : {}), quellen: r.quellen, quelle: Object.values(r.quellen)[0], stand: heute, v: VERSION, zv: ZEITEN_VERSION };
         } else {
-          erg[key] = { geprueft: heute, v: VERSION, ...(r.hinweis ? { hinweis: r.hinweis } : {}) };
+          erg[key] = { geprueft: heute, v: VERSION, zv: ZEITEN_VERSION, ...(r.hinweis ? { hinweis: r.hinweis } : {}) };
           stat.leer++;
         }
       } catch (err) {
         const fehler = String(err.message || err).slice(0, 60);
+        if (nurZeiten) {
+          // Abruf gescheitert: ungeprüfte Zeiten entfernen (bleiben bis zum nächsten Lauf aus), übrige Felder behalten
+          const neu = { ...alt, quellen: { ...(alt.quellen || {}) } };
+          for (const f of [...ZEITFELDER, 'methode', 'zeitenStand']) delete neu[f];
+          for (const f of ZEITFELDER) delete neu.quellen[f];
+          if (!Object.keys(neu.quellen).length) delete neu.quellen;
+          erg[key] = { ...neu, zeitenFehler: fehler };
+          stat.fehler++;
+          continue;
+        }
         // Abruf gescheitert: frühere Funde behalten (nur solche nach den heutigen Regeln), den Prüftag merken
         erg[key] = alt?.quelle && alt.v === VERSION ? { ...alt, geprueft: heute, fehler } : { geprueft: heute, v: VERSION, fehler };
         stat.fehler++;
@@ -168,8 +210,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   }
   await Promise.all(Array.from({ length: 12 }, arbeiter));
   writeFileSync(ERG, JSON.stringify(Object.fromEntries(Object.entries(erg).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n');
+  // eine Zeile je Eintrag: kompakt, aber als Diff lesbar
+  writeFileSync(ROH, `{\n${Object.entries(roh).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
   const rest = kandidaten.length - index;
   console.log('Fertig:', JSON.stringify(stat), abgebrochen ? `– Zeit abgelaufen, ${rest} Einträge folgen im nächsten Lauf` : '');
+  console.log(`Verworfene Zeiten (Endprüfung, je Grund): ${JSON.stringify(verworfen)}`);
   console.log(`Vergleich mit vorhandenen Zeiten aus OpenStreetMap: ${vergleich.gleich} gleich, ${vergleich.anders} abweichend`);
   for (const b of vergleich.beispiele) console.log('  abweichend:', b.join(' | '));
   if (bericht) writeFileSync(bericht, `# Website-Lauf ${heute}\n\n${mitWebsite.length} Einträge mit eigener Website, ${index} geprüft${rest ? `, ${rest} offen` : ''}.\n\n\`\`\`json\n${JSON.stringify({ stat, vergleich: { gleich: vergleich.gleich, anders: vergleich.anders } }, null, 1)}\n\`\`\`\n`);
