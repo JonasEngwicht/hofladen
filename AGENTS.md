@@ -38,11 +38,11 @@ Keine npm-Abhängigkeiten: nur Node-Bordmittel (Node 22). Ausnahme: einige Abruf
 Alles landet im Build in einer Liste `eintraege` (`scripts/build/daten.mjs`). Bei widersprüchlichen Angaben gilt (schwach → stark):
 
 1. `data/osm-eintraege.json` (OpenStreetMap, Workflow „Daten aktualisieren“) und `data/offene-quellen.json` (Overture, Foursquare, Karte von morgen, Verwaltungsdaten; IDs `o-`/`f-`/`k-`/`g-`)
-2. Ergänzungen nur für leere Felder: `data/ergaenzungen.json` (Hof-Websites), `data/recherche.json`, `data/impressum.json`
+2. Ergänzungen nur für leere Felder: `data/ergaenzungen.json` (eigene Websites der Höfe: Öffnungszeiten, Sortiment, Bezahlarten, Selbstbeschreibung, Kontakt – je Feld mit Quelle und Abrufdatum; Lauf `scripts/oeffnungszeiten-websites.mjs`, Regeln in `scripts/hofwebsite.mjs`, monatlich), `data/recherche.json`, `data/impressum.json`
 3. eigene Pflege: `data/pflege.json` (`aenderungen`, `neu`, `geschlossen`; Format: `docs/pflege.md`)
 4. Angaben der Betriebe: `data/betreiber.json` (freigegebene Meldungen), `data/betrieb-export.json`
 
-Weitere Eingaben: `data/quellen/plz-de.csv` (PLZ → Ort/Kreis), `data/osm-maerkte.json`, `data/haltestellen.json`, `data/regionen/*.json` (Regionsprofile), `data/seitentexte.json` (gepflegte Texte je Seite, Format in `scripts/seitentexte.mjs`; welche lokalen Seiten noch keinen haben: `docs/seitentexte-offen.md`; Ortstexte in 25er-Paketen nach Relevanz: `docs/ortstexte-pakete.md`, Anleitung `docs/ortstexte-anleitung.md`).
+Weitere Eingaben: `data/fotos-osm.json` (Fotos aus Wikimedia Commons über die OSM-Angaben `image`/`wikimedia_commons`, nur CC0/CC BY/CC BY-SA mit Urheber und Lizenz; Bilder liegen im R2-Bucket unter `bilder/` und kommen über `/bilder/…` vom Worker, `src/bilder.js`, `scripts/fotos-osm.mjs`, monatlich), `data/quellen/plz-de.csv` (PLZ → Ort/Kreis), `data/osm-maerkte.json`, `data/haltestellen.json`, `data/regionen/*.json` (Regionsprofile), `data/seitentexte.json` (gepflegte Texte je Seite, Format in `scripts/seitentexte.mjs`; welche lokalen Seiten noch keinen haben: `docs/seitentexte-offen.md`; Ortstexte in 25er-Paketen nach Relevanz: `docs/ortstexte-pakete.md`, Anleitung `docs/ortstexte-anleitung.md`).
 `data/seiten-stand.json` (Hash und lastmod je Seite, Grundlage für 301/410) schreibt nur CI – **nie von Hand ändern**.
 
 Stabile IDs: `n`/`w`/`r` + Zahl (OSM), `o-`/`f-`/`k-`/`g-` (offene Quellen), `b` + Zahl (Betrieb), `m-` (eigene Pflege).
