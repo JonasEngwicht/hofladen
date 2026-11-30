@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: 22
       - name: Stichprobe ziehen und Quellseiten abrufen
-        run: node scripts/website-stichprobe.mjs "${{ inputs.anzahl || '40' }}" "${{ inputs.startwert || '20261201' }}" "${{ inputs.felder }}" | grep -v '^Bereinigung'
+        run: node scripts/website-stichprobe.mjs "${{ inputs.anzahl || '40' }}" "${{ inputs.startwert || '20261203' }}" "${{ inputs.felder }}" | grep -v '^Bereinigung'
       - name: Zweite Stichprobe nur Öffnungszeiten (nur beim Probelauf auf dem Branch)
         if: github.event_name == 'push'
-        run: node scripts/website-stichprobe.mjs 24 20261202 zeiten,zeitentext | grep -v '^Bereinigung'
+        run: node scripts/website-stichprobe.mjs 30 20261204 zeiten,zeitentext | grep -v '^Bereinigung'
