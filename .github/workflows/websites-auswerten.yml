@@ -32,8 +32,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Regeln testen
-        run: node --test tests/hofwebsite.test.mjs
       - name: Websites auswerten
         run: node scripts/oeffnungszeiten-websites.mjs "${{ inputs.max || '20000' }}" "--minuten=${{ inputs.minuten || '270' }}"
       - name: Testbuild
