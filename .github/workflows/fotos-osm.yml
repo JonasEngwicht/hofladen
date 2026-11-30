@@ -10,6 +10,9 @@ on:
         description: Nur zählen (nichts hochladen, nichts schreiben)
         type: boolean
         default: false
+  push: # nur für den Probelauf auf dem Branch, vor dem Merge wieder entfernt
+    branches: [inhalt-1-luecken]
+    paths: [.github/workflows/fotos-osm.yml]
   schedule:
     - cron: '41 5 2 * *' # monatlich am 2. um 05:41 UTC
 
