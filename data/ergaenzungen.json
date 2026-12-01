@@ -20612,6 +20612,16 @@
   "v": 6,
   "zv": 1
  },
+ "node/14432670564": {
+  "beschreibung": "Ökohof Engler in Chorin bietet Leistungen und Services zum Thema Tourismus an.",
+  "quellen": {
+   "beschreibung": "https://www.oekohof-engler.de/"
+  },
+  "quelle": "https://www.oekohof-engler.de/",
+  "stand": "2026-12-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/1444571242": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -44271,6 +44281,11 @@
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
  },
+ "node/8144525691": {
+  "geprueft": "2026-12-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/814803643": {
   "beschreibung": "Regionale Bio - Spezialitäten, Naturkost & Bio - Imbiss kurz vor der Insel Usedom 10 Kilometer vor der Sonneninsel Usedom, zwischen Anklam und der Zecheriner Brücke, finden Sie bei uns eine breite und gut ausgewählte Palette …",
   "quellen": {
@@ -45089,6 +45104,12 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/8381218604": {
+  "geprueft": "2026-12-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
  },
  "node/8383710640": {
   "geprueft": "2026-11-30",
@@ -48996,6 +49017,11 @@
   "v": 6,
   "zv": 1
  },
+ "node/9178446885": {
+  "geprueft": "2026-12-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/9178945658": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -50977,6 +51003,11 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "kein Bezug"
+ },
+ "node/9626914535": {
+  "geprueft": "2026-12-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "node/963046046": {
   "geprueft": "2026-11-30",
@@ -70525,6 +70556,25 @@
   "v": 6,
   "zv": 1
  },
+ "way/290678362": {
+  "email": "obsthofritter@gmail.com",
+  "beschreibung": "Homepage des Obsthof Ritter im Alten Land: Entdecken Sie frische Äpfel, Kirschen und viele weitere regionale Spezialitäten aus eigenem Anbau sowie unseren Hofladen und unsere Obst-Touren.",
+  "angebot": [
+   "eier",
+   "gemuese",
+   "obst",
+   "kartoffeln"
+  ],
+  "quellen": {
+   "email": "https://obsthof-ritter.de/impressum",
+   "beschreibung": "https://obsthof-ritter.de/",
+   "angebot": "https://obsthof-ritter.de/"
+  },
+  "quelle": "https://obsthof-ritter.de/impressum",
+  "stand": "2026-12-01",
+  "v": 6,
+  "zv": 1
+ },
  "way/29282209": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -73282,6 +73332,18 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "mehrere Standorte",
+  "zv": 1
+ },
+ "way/544508002": {
+  "angebot": [
+   "obst"
+  ],
+  "quellen": {
+   "angebot": "http://www.obsthof-hentschel.de/"
+  },
+  "quelle": "http://www.obsthof-hentschel.de/",
+  "stand": "2026-12-01",
+  "v": 6,
   "zv": 1
  },
  "way/544985588": {
