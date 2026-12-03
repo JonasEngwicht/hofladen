@@ -1,12 +1,18 @@
 # Löst den Cloudflare-Build aus – ohne die (langsame) OSM-Abfrage.
 # Für Code- oder Textänderungen: gh workflow run deploy.yml
 #
+# Läuft außerdem am Monatsersten von selbst: Hofseiten zeigen „Saison im <Monat>“ (scripts/hofbausteine.mjs) und
+# Ratgeber-Artikel „Jetzt aktuell“ für den Monat des Builds; app.js blendet veraltete Saison-Angaben nur aus.
+# 00:11 UTC ist in Berlin schon der neue Monat (Sommer- wie Winterzeit); der Build rechnet den Monat in Europe/Berlin.
+#
 # Vorher wird der Seitenstand (data/seiten-stand.json: Inhalts-Hash und Änderungsdatum je Seite) gesichert.
 # Sonst rechnet jeder Build gegen einen veralteten Stand, und Seiten, deren Inhalt sich nicht geändert hat,
 # bekämen in der Sitemap jeden Tag ein neues lastmod.
 name: Nur deployen
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '11 0 1 * *' # monatlich am 1. um 00:11 UTC (Saison-Angaben auf den neuen Monat)
 permissions:
   contents: write
 concurrency:
