@@ -77,7 +77,7 @@ Die eigene Pflege überschreibt Angaben aus OpenStreetMap, aus offenen Quellen u
 
 ## Dünne Hofseiten ergänzen
 
-`docs/duenne-hofseiten.csv` listet alle Hofläden ohne Kontakt, Straße und Öffnungszeiten (Automaten zählen nicht: sie haben meist keine Kontaktdaten). Ihre Seiten sind `noindex` und stehen nicht in der Sitemap.
-Eine einzige dieser Angaben (Telefon, Website, E-Mail, Straße oder Öffnungszeiten) reicht, damit die Seite beim nächsten Build wieder indexiert wird.
-Die leeren Spalten der CSV dienen als Arbeitsliste; übernommen wird nur, was als JSON in `pflege/` landet (Spalte „ID“ als `hof`, „Geschlossen“ = ja als `"geschlossen": true`).
+`docs/duenne-hofseiten.csv` listet alle Hofläden mit weniger als zwei der drei Angaben Straße, Kontakt (Telefon, Website oder E-Mail) und Öffnungszeiten (Automaten zählen nicht: sie haben meist keine Kontaktdaten). Ihre Seiten sind `noindex` und stehen nicht in der Sitemap (Regel `hofDuenn` in `scripts/indexregeln.mjs`, seit 7.12.2026; vorher reichte eine einzige Angabe).
+Die Spalten „Straße“ bis „Öffnungszeiten“ zeigen, was schon da ist. „Fehlt noch“ nennt, was zur Indexierung reicht: Sobald die zweite Angabe ergänzt ist, wird die Seite beim nächsten Build wieder indexiert.
+Die CSV dient als Arbeitsliste; übernommen wird nur, was als JSON in `pflege/` landet (Spalte „ID“ als `hof`, „Geschlossen“ = ja als `"geschlossen": true`).
 Die Datei wird monatlich neu geschrieben – Einträge in ihr gehen dabei verloren.

@@ -48353,36 +48353,6 @@
     ],
     "stand": "2026-11-26"
   },
-  "/bayern/freising/moosburg-a-d-isar/": {
-    "titel": "Hofläden in Moosburg a.d. Isar: gut zu wissen",
-    "oben": "Moosburg an der Isar hat den Bioland-Hofladen Voit, den Hofladen Senftl und den Imkerverein Moosburg.",
-    "einleitung": "Zu Moosburg A D Isar: Honig gibt es beim Imkerverein.\n\nWeitere Höfe findest du in Buch am Erlbach, Eching und Vilsheim.",
-    "saison": [
-      {
-        "titel": "Honig",
-        "zeit": "ganzjährig"
-      },
-      {
-        "titel": "Eier",
-        "zeit": "ganzjährig"
-      },
-      {
-        "titel": "Kartoffeln",
-        "zeit": "Herbst"
-      }
-    ],
-    "links": [
-      {
-        "text": "Hofläden in Buch am Erlbach und Umgebung",
-        "pfad": "/bayern/landkreis-landshut/buch-am-erlbach/"
-      },
-      {
-        "text": "Hofläden in Vilsheim und Umgebung",
-        "pfad": "/bayern/landkreis-landshut/vilsheim/"
-      }
-    ],
-    "stand": "2026-11-26"
-  },
   "/bayern/landshut-stadt/ergolding/": {
     "titel": "Hofläden in Ergolding (Landshut): gut zu wissen",
     "oben": "In Ergolding sind die Milchtankstelle Pollner, der Biohof Pollner und der Grosserhof eingetragen.",
