@@ -220,4 +220,27 @@ if (!process.argv.includes('--ohne-pagespeed')) {
     } catch (e) { console.log(`  ${pfad}: ${e.message}`); }
   }
 }
+// Dünne Hofläden (seit 7.12.2026): Hofladen mit weniger als zwei der drei Angaben Straße, Kontakt, Öffnungszeiten ist noindex
+// und fehlt in der Sitemap; mit zwei Angaben ist die Seite indexierbar und steht drin. Je Muster eine Hofseite aus dem Build.
+{
+  const eintraege = JSON.parse((await import('node:fs')).readFileSync(new URL('../src/generated/eintraege.json', import.meta.url), 'utf8'));
+  // Feldliste in src/eintraege.js: 7 Hofladen, 17 Straße, 9/10/20 Telefon/Website/E-Mail, 6/13 Öffnungszeiten
+  const muster = (e) => [e[17], e[9] || e[10] || e[20], e[6] || e[13]].map((x) => (x ? 1 : 0)).join('');
+  const hoefe = eintraege.filter((e) => e[7]);
+  const hofSitemap = await (await fetch(`${BASIS}/sitemaps/hoefe.xml`)).text();
+  const inKarte = new Set([...hofSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  const duenn = hoefe.filter((e) => muster(e).replaceAll('0', '').length < 2).length;
+  console.log(`INFO Hofladen-Seiten: ${hoefe.length - duenn} indexierbar, ${duenn} dünn (noindex); ${inKarte.size} Hofseiten in der Sitemap`);
+  for (const [m, soll] of [['000', true], ['100', true], ['010', true], ['001', true], ['110', false], ['101', false], ['011', false]]) {
+    const e = hoefe.find((x) => muster(x) === m);
+    if (!e) { fehler++; console.log(`FEHL kein Hofladen mit Muster ${m} (Straße, Kontakt, Zeiten) im Build`); continue; }
+    const pfad = `/hof/${e[2]}/`;
+    const r = await fetch(BASIS + pfad, { redirect: 'manual', headers: { 'User-Agent': 'HofladenlisteLiveCheck/1.0' } });
+    const html = r.status === 200 ? await r.text() : '';
+    const noindex = /<meta name="robots" content="noindex/.test(html);
+    const ok = r.status === 200 && noindex === soll && inKarte.has(BASIS + pfad) === !soll;
+    if (!ok) fehler++;
+    console.log(`${ok ? 'OK  ' : 'FEHL'} Hofladen ${m} (Straße, Kontakt, Zeiten) ${pfad}: ${noindex ? 'noindex' : 'indexierbar'}, ${inKarte.has(BASIS + pfad) ? 'in' : 'nicht in'} der Sitemap (${r.status})`);
+  }
+}
 if (fehler) { console.error(`\n${fehler} Prüfung(en) fehlgeschlagen`); process.exit(1); }
