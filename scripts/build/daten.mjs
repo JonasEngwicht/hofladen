@@ -9,7 +9,7 @@ import { rasterIndex, gleicherHof, QUELLEN, solawiOk } from '../quellen.mjs';
 import { esc } from '../../static/helfer.js';
 import { stabileIdAus, felderAnwenden } from '../pflege.mjs';
 import { felderBereinigen, dublettenFinden, automatArtAusName, nameGeschlossen } from '../bereinigen.mjs';
-import { automatLeer } from '../indexregeln.mjs';
+import { automatLeer, hofDuenn } from '../indexregeln.mjs';
 import { automatName } from '../automatennamen.mjs';
 import { ZEITEN_VERSION } from '../hofwebsite.mjs';
 import { zeilen, uebersetze, parse } from '../../static/oh.js';
@@ -549,14 +549,12 @@ for (const e of eintraege) {
   const w = e.oeffnungszeiten ? parse(e.oeffnungszeiten) : null;
   e.sonntag = !!(w && w[6].length);
   // Dünne Einträge: Seite bleibt erreichbar (Hof steht weiter in Listen und auf der Karte), aber noindex und nicht in der Sitemap.
-  // Dünn ist ein Hofladen (kein Automat) ohne Name, Zeiten, Kontakt und Angebot – oder ohne Kontakt (Telefon, Website, E-Mail), Straße und Zeiten.
-  // Sobald eine dieser Angaben ergänzt ist (z. B. über pflege/), wird die Seite wieder indexiert. Liste: docs/duenne-hofseiten.csv
+  // Regel in scripts/indexregeln.mjs (hofDuenn): Hofladen mit weniger als zwei der drei Angaben Straße, Kontakt, Öffnungszeiten.
+  // Sobald die zweite Angabe ergänzt ist (z. B. über pflege/), wird die Seite wieder indexiert. Liste: docs/duenne-hofseiten.csv
   // Automaten haben meist keine Kontaktdaten, Straße oder Zeiten (oft rund um die Uhr): sie zählen nie als dünn
   // und stehen nicht in der Liste (e.kontaktlos).
   e.kontaktlos = e.typ === 'automat';
-  const ohneKontakt = !e.telefon && !e.website && !e.email;
-  const ohneZeiten = !e.oeffnungszeiten && !e.oeffnungszeiten_text;
-  e.duenn = !e.kontaktlos && ((!e.name && ohneZeiten && ohneKontakt && !e.kat.length) || (ohneKontakt && !e.strasse && ohneZeiten));
+  e.duenn = hofDuenn(e);
   // Automaten ohne Angaben: noindex und nicht in der Sitemap (Regel in scripts/indexregeln.mjs). Nur true oder nicht gesetzt,
   // damit sich der Seitenhash der übrigen Hofseiten nicht ändert.
   if (automatLeer(e, ART_KAT[e.art])) e.leer = true;
