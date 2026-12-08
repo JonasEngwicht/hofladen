@@ -9,7 +9,7 @@ import { rasterIndex, gleicherHof, QUELLEN, solawiOk } from '../quellen.mjs';
 import { esc } from '../../static/helfer.js';
 import { stabileIdAus, felderAnwenden } from '../pflege.mjs';
 import { felderBereinigen, dublettenFinden, automatArtAusName, nameGeschlossen } from '../bereinigen.mjs';
-import { automatLeer, hofDuenn } from '../indexregeln.mjs';
+import { automatLeer, automatOhneAnhalt, hofDuenn } from '../indexregeln.mjs';
 import { automatName } from '../automatennamen.mjs';
 import { ZEITEN_VERSION } from '../hofwebsite.mjs';
 import { zeilen, uebersetze, parse } from '../../static/oh.js';
@@ -555,9 +555,9 @@ for (const e of eintraege) {
   // und stehen nicht in der Liste (e.kontaktlos).
   e.kontaktlos = e.typ === 'automat';
   e.duenn = hofDuenn(e);
-  // Automaten ohne Angaben: noindex und nicht in der Sitemap (Regel in scripts/indexregeln.mjs). Nur true oder nicht gesetzt,
+  // Automaten ohne Angaben oder ohne Straße, Kontakt und Zeiten: noindex und nicht in der Sitemap (Regeln in scripts/indexregeln.mjs). Nur true oder nicht gesetzt,
   // damit sich der Seitenhash der übrigen Hofseiten nicht ändert.
-  if (automatLeer(e, ART_KAT[e.art])) e.leer = true;
+  if (automatLeer(e, ART_KAT[e.art]) || automatOhneAnhalt(e)) e.leer = true;
 }
 
 // ---------- Fotos aus Wikimedia Commons (OSM-Angaben image/wikimedia_commons; data/fotos-osm.json, scripts/fotos-osm.mjs) ----------

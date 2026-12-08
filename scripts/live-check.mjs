@@ -242,5 +242,20 @@ if (!process.argv.includes('--ohne-pagespeed')) {
     if (!ok) fehler++;
     console.log(`${ok ? 'OK  ' : 'FEHL'} Hofladen ${m} (Straße, Kontakt, Zeiten) ${pfad}: ${noindex ? 'noindex' : 'indexierbar'}, ${inKarte.has(BASIS + pfad) ? 'in' : 'nicht in'} der Sitemap (${r.status})`);
   }
+  // Automaten (seit 8.12.2026): ohne Straße, Kontakt und Zeiten noindex; mit eigenem Namen und einer der drei Angaben indexierbar
+  const automaten = eintraege.filter((e) => !e[7]);
+  const ohne = automaten.filter((e) => muster(e) === '000').length;
+  console.log(`INFO Automaten: ${automaten.length}, davon ${ohne} ohne Straße, Kontakt und Zeiten (noindex)`);
+  for (const [name, e, soll] of [['ohne Straße, Kontakt und Zeiten, mit eigenem Namen', automaten.find((x) => muster(x) === '000' && x[16] && x[3] === x[16]), true],
+    ['mit eigenem Namen und einer Angabe', automaten.find((x) => muster(x) !== '000' && x[16] && x[3] === x[16]), false]]) {
+    if (!e) { fehler++; console.log(`FEHL kein Automat ${name} im Build`); continue; }
+    const pfad = `/hof/${e[2]}/`;
+    const r = await fetch(BASIS + pfad, { redirect: 'manual', headers: { 'User-Agent': 'HofladenlisteLiveCheck/1.0' } });
+    const html = r.status === 200 ? await r.text() : '';
+    const noindex = /<meta name="robots" content="noindex/.test(html);
+    const ok = r.status === 200 && noindex === soll && inKarte.has(BASIS + pfad) === !soll;
+    if (!ok) fehler++;
+    console.log(`${ok ? 'OK  ' : 'FEHL'} Automat ${name} ${pfad}: ${noindex ? 'noindex' : 'indexierbar'}, ${inKarte.has(BASIS + pfad) ? 'in' : 'nicht in'} der Sitemap (${r.status})`);
+  }
 }
 if (fehler) { console.error(`\n${fehler} Prüfung(en) fehlgeschlagen`); process.exit(1); }

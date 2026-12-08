@@ -6,7 +6,7 @@
 // Öffnungszeiten. Eine Seite mit nur einer davon (oder keiner) hilft bei der Frage „wo ist das, wann ist offen, wen frage ich“
 // zu wenig. Die alte Regel ist darin enthalten: Wer weder Kontakt noch Zeiten hat, kommt höchstens auf eine Angabe.
 // Sobald die zweite Angabe dazukommt (OpenStreetMap, pflege/, Betreiber), wird die Seite wieder indexiert.
-// Für Automaten gilt das nicht (meist weder Kontakt noch Straße noch Zeiten): siehe automatLeer().
+// Für Automaten gilt das nicht (meist nur eine der drei Angaben): siehe automatLeer() und automatOhneAnhalt().
 export function hofDuenn(e) {
   if (e.typ === 'automat') return false;
   const kontakt = !!(e.telefon || e.website || e.email);
@@ -18,7 +18,7 @@ export function hofDuenn(e) {
 // keine Zeiten, kein Kontakt, kein Betreiber, keine Beschreibung und kein Angebot über die Art hinaus (artKat: Kategorien,
 // die schon aus der Art folgen, z. B. Eierautomat → eier). Die Seite sagt dann nur „hier steht ein Automat“.
 // Sobald eine Angabe dazukommt (OpenStreetMap, pflege/, Betreiber), wird die Seite wieder indexiert.
-// Automaten mit eigenem Namen oder irgendeiner Angabe bleiben wie bisher immer indexiert (auch ohne Kontakt, Straße, Zeiten).
+// Seit 8.12.2026 kommt automatOhneAnhalt() dazu; e.leer ist gesetzt, wenn eine der beiden Regeln greift.
 export function automatLeer(e, artKat = []) {
   if (e.typ !== 'automat') return false;
   const gattungsname = e.titel !== (e.name || '').trim();
@@ -26,4 +26,13 @@ export function automatLeer(e, artKat = []) {
   const ohneZeiten = !e.oeffnungszeiten && !e.oeffnungszeiten_text;
   const nurArt = !(e.kat || []).some((k) => !artKat.includes(k));
   return gattungsname && ohneKontakt && ohneZeiten && !e.betreiber && !e.beschreibung && nurArt;
+}
+
+// Automat ohne Anhaltspunkt (Entscheidung von Jonas, 8.12.2026, nach der AdSense-Ablehnung „Minderwertige Inhalte“):
+// weder Straße noch Kontakt (Telefon, Website, E-Mail) noch Öffnungszeiten – auch mit eigenem Namen, Betreiber oder Angebot.
+// Mildere Fassung der Hofladen-Regel: Beim Automaten reicht eine der drei Angaben, beim Hofladen braucht es zwei.
+// Die Seite bleibt erreichbar und steht weiter in Listen, PLZ-Suche und Karte.
+export function automatOhneAnhalt(e) {
+  if (e.typ !== 'automat') return false;
+  return !e.strasse && !e.telefon && !e.website && !e.email && !e.oeffnungszeiten && !e.oeffnungszeiten_text;
 }
