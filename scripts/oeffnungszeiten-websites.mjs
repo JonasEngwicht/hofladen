@@ -83,7 +83,7 @@ async function erlaubt(url) {
 }
 
 // Startseite und bis zu drei passende Unterseiten derselben Domain
-async function seitenVon(website) {
+export async function seitenVon(website) {
   let start = website.trim();
   if (!/^https?:\/\//i.test(start)) start = `https://${start}`;
   if (!(await erlaubt(start))) throw new Error('robots.txt');

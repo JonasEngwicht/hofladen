@@ -76,6 +76,29 @@ Verzeichnisse. Die Funde füllen im Build nur leere Felder und werden auf der Ho
 und Stand genannt. Öffnungszeiten werden nur strukturiert übernommen, wenn sie eindeutig lesbar
 sind (`--test` prüft den Parser), sonst als Text.
 
+## Lokale Hofsuche für dünne Hofseiten
+
+`scripts/hofsuche-lokal.mjs` läuft auf dem eigenen Rechner (nicht in den Workflows, weil viele Hof-Websites GitHub-Adressen
+mit HTTP 403 sperren). Für jede dünne Hofladen-Seite (`e.duenn`) ohne Website sucht es „Name Ort“ über die **Brave Search API**
+(offizielle Schnittstelle, kein Google-Scraping) und prüft höchstens drei Treffer. Branchenbücher, Portale und Wettbewerber
+fallen vorher weg (`GESPERRT` in `scripts/hofsuche.mjs`). Abruf und Auswertung wie im Monatslauf (`seitenVon`, `auswerten`:
+robots.txt, Bezug über PLZ oder Namen). Dazu Straße mit Hausnummer direkt vor der PLZ des Eintrags.
+
+Optional bestätigt ein kleines Sprachmodell (Standard `claude-haiku-5-5`) den Betrieb und schlägt Straße und Öffnungszeiten vor,
+wo die Regeln nichts fanden. Übernommen wird nur, was der Code am Seitentext nachweist (`kiStrassePruefen`, `kiZeitenPruefen`:
+wörtliche Textstelle, gleiche Uhrzeiten, genannte Tage geöffnet, kein Vorbehalt/Datum/anderer Betriebsteil, kein weiterer Block).
+
+```sh
+# Schlüssel in .env.lokal (nicht im Repo): BRAVE_API_KEY=…  und optional ANTHROPIC_API_KEY=…
+node scripts/hofsuche-lokal.mjs --max=50          # Probelauf; weitere Läufe machen dort weiter (Cache in .hofsuche/)
+# .hofsuche/bericht.csv gegenlesen (Stichprobe), dann:
+node scripts/hofsuche-lokal.mjs --uebernehmen      # → data/recherche.json (nur leere Felder, Quelle auf der Hofseite)
+```
+
+Weitere Schalter: `--plz=03` (PLZ-Anfang), `--id=<ID>`, `--ohne-ki`, `--modell=…`, `--neu` (alles neu bestimmen),
+beim Übernehmen `--ohne-ki-zeiten` (nur von festen Regeln gefundene Zeiten). Sortiment und Beschreibung holt der Monatslauf
+„Öffnungszeiten von Hof-Websites“, sobald die Website bekannt ist.
+
 ## Kontakt
 
 Für alles, wo eine E-Mail-Adresse gebraucht wird (Impressum, Datenschutz, Formular, Bots, Dienste): **hofladenliste@gmail.com**. Die Adresse steht zentral in `site.config.json`.
