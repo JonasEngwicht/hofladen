@@ -284,6 +284,17 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "foursquare/5c274ee07c891c002d9bc8c2": {
+  "felder": {
+   "email": {
+    "wert": "info@mauch-obstbau.de",
+    "quelle": "http://www.obstbau-mauch.com/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "foursquare/5d050f8171f3e80023f73508": {
   "felder": {
    "email": {
@@ -825,6 +836,410 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "kommunal/dzt-03866f29-7a63-4525-8501-a9ed052e6a91": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
+ "kommunal/dzt-0ebbe7ad-b633-4e51-8316-67486fed4927": {
+  "felder": {
+   "email": {
+    "wert": "handweberei.huber@gmail.com",
+    "quelle": "https://www.handweberei-huber.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-12149fe2-a95e-4bd2-aea8-3af5c3339950": {
+  "felder": {
+   "email": {
+    "wert": "kontakt@imkerei-honigschleuder.de",
+    "quelle": "http://www.imkerei-honigschleuder.de/Impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-1384ceee-b030-4f90-8b1a-f1b342e16204": {
+  "felder": {
+   "email": {
+    "wert": "kontakt@honig-treffer.de",
+    "quelle": "http://www.honig-treffer.de/impressum.htm",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-1dd0415b-b6ad-43eb-bf08-681dab5072a0": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 404"
+ },
+ "kommunal/dzt-21f61a65-2b3f-4822-996d-b945e8378116": {
+  "felder": {
+   "email": {
+    "wert": "anton.eirainer@t-online.de",
+    "quelle": "http://www.imkerei-eirainer.de/Impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-24bca4a1-981e-4d8f-b16b-1ae5fad7173a": {
+  "felder": {
+   "email": {
+    "wert": "kontakt@erlenbacherhof.de",
+    "quelle": "https://www.erlenbacherhof.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-27a886ef-8dae-44e3-aa1d-397cd4751dc4": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-2819612b-752b-46df-bf01-a9662e5ebfe1": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-309c5321-e878-4236-a125-58b1692ca553": {
+  "felder": {
+   "email": {
+    "wert": "abo@pauls-frischekiste.de",
+    "quelle": "https://pauls-frischekiste.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-311a2615-3106-4c6a-a8e8-04fe9cff8411": {
+  "felder": {
+   "email": {
+    "wert": "naturkost-pfleger@web.de",
+    "quelle": "https://www.biohof-pfleger.de/contact",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-31b60093-f4ed-4050-ae40-2a2c6e192323": {
+  "felder": {
+   "email": {
+    "wert": "info@bauernhof-liepold.de",
+    "quelle": "https://bauernhof-liepold.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-37acd230-a253-460b-9a97-a92981a72eef": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-3927d2ca-4954-47dc-a971-511b9b61693c": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-3f521bee-6b4c-4de8-bff2-7cbe7576edf0": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-41d74015-d17f-498e-ba29-fe82ac50f3fe": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 502"
+ },
+ "kommunal/dzt-4901501f-0b77-4515-891e-a911c9188eb2": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-55c7ca0a-4357-4bf5-b044-6c9f93cf26ab": {
+  "felder": {
+   "email": {
+    "wert": "kontakt@bauernhof-kraft.de",
+    "quelle": "https://www.bauernhof-kraft.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-56eddddd-ff11-4f47-8a74-c170ffceebd9": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
+ "kommunal/dzt-5b5cfffe-b414-422b-8fc5-4ae6e4551cf7": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 404"
+ },
+ "kommunal/dzt-5ead0e4e-2fcc-49df-ab01-766dd36c2f6a": {
+  "felder": {
+   "email": {
+    "wert": "info@erlebnishof-gagsteiger.de",
+    "quelle": "https://erlebnishof-gagsteiger.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-6dea4a06-a94b-4a1c-b6de-b369730453d0": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
+ "kommunal/dzt-6f68937b-b65a-4756-b0ab-b8ae540c726b": {
+  "felder": {
+   "email": {
+    "wert": "reiner.kamhuber@gmail.com",
+    "quelle": "https://imkerei-kamhuber.de/impressum-2/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-748531b8-8993-4882-abcd-4829f295f19c": {
+  "felder": {
+   "email": {
+    "wert": "linsenberghof@albferkel.de",
+    "quelle": "https://www.albferkel.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-8a4de81e-9f8e-4c50-8dd5-a7fab0df6eef": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-8cba0da3-fcc6-4ee3-944b-8e1699715a36": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-8dfde9c9-52c5-467b-9a72-40d2412fd9cf": {
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-91f46bba-2947-4724-af93-773492189242": {
+  "geprueft": "2026-12-08",
+  "fehler": "robots.txt"
+ },
+ "kommunal/dzt-9c45709d-0023-40ef-8c02-2412b9359bd4": {
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-9d5c2a2b-db20-4c4f-9f57-6ae1cc3eaff9": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
+ "kommunal/dzt-9e27735a-68e8-4e0a-a3ff-d20f5569e881": {
+  "felder": {
+   "email": {
+    "wert": "saarimkerei@web.de",
+    "quelle": "https://saarimkereigaul.de/l/contact",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+491624305759",
+    "quelle": "https://saarimkereigaul.de/l/contact",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-9e91ed66-b9de-466b-8d6c-23c42461c001": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-9ea76416-7941-48dc-be41-deac5496f265": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
+ "kommunal/dzt-addressbase_localbusiness_123530": {
+  "felder": {
+   "email": {
+    "wert": "info@holsteiner-weide.de",
+    "quelle": "https://holsteiner-weide.de/index.php/impressum-dsgvo",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-addressbase_localbusiness_163953": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-addressbase_localbusiness_164411": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 401"
+ },
+ "kommunal/dzt-addressbase_localbusiness_3734": {
+  "felder": {
+   "email": {
+    "wert": "info@hof-soltau.com",
+    "quelle": "https://www.hof-soltau.com/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-af6e0cde-ba97-454b-a8fd-3f322b0db0fb": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-b1ee875c-68b7-4563-a01d-e00d42471a02": {
+  "felder": {
+   "email": {
+    "wert": "info@eifel.info",
+    "quelle": "https://www.eifel.info/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-b6223d7c-ca16-4a5a-8aab-3e69d91c1b2d": {
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-c378f775-17ba-479e-8110-43f1ea820210": {
+  "felder": {
+   "email": {
+    "wert": "zoerner@mainfrankenobst.de",
+    "quelle": "https://www.mainfrankenobst.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-c5a33c78-970e-433e-9f4f-ff24a2c21c3f": {
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-ddc327c7-2b95-42b4-9f2e-38e3a73082cf": {
+  "felder": {
+   "email": {
+    "wert": "info@straussenfarm-hegau-bodensee.de",
+    "quelle": "https://www.straussenfarm-hegau-bodensee.de/kontakt-/-anreise-1/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-df8c9e15-1174-41eb-bf9a-89992d411454": {
+  "felder": {
+   "email": {
+    "wert": "info@breitenhuber.de",
+    "quelle": "https://www.breitenhuber.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-e_100153344-huber": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-e_100154640-huber": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 409"
+ },
+ "kommunal/dzt-e_6ae4c5f587ec6888988ccb48-we2p": {
+  "felder": {
+   "email": {
+    "wert": "hallo@damwildhof-lebert.de",
+    "quelle": "https://damwildhof-lebert.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0151/42566946",
+    "quelle": "https://damwildhof-lebert.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-e_6ae4c63987ec6888988ceec2-we2p": {
+  "felder": {
+   "email": {
+    "wert": "info@gaetanobergmann.de",
+    "quelle": "https://gaetanobergmann.de/policies/legal-notice",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0152/53483006",
+    "quelle": "https://gaetanobergmann.de/policies/legal-notice",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-e_6ae4c8cf87ec6888988e5086-we2p": {
+  "felder": {
+   "email": {
+    "wert": "info@derberghof.de",
+    "quelle": "https://www.derberghof.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-e88a7170-a0bd-4f2b-be66-7657ef187a24": {
+  "felder": {
+   "email": {
+    "wert": "info@grabendorfer.de",
+    "quelle": "https://www.grabendorfer.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
+ "kommunal/dzt-e9bfacd0-5635-4291-815f-519c3285ba23": {
+  "felder": {
+   "email": {
+    "wert": "mosterei-pompe@t-online.de",
+    "quelle": "https://mosterei-pompe.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-g_100037168": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
+ "kommunal/dzt-p_100030392": {
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-p_100108135": {
+  "felder": {
+   "email": {
+    "wert": "info@buschhof-schroeder.de",
+    "quelle": "https://buschhof-schroeder.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-p_100169086": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "kommunal/dzt-p_100169089": {
+  "felder": {
+   "email": {
+    "wert": "info@biolandhof-dorn.de",
+    "quelle": "https://biolandhof-dorn.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-p_100191052": {
+  "felder": {
+   "email": {
+    "wert": "familie@bauernhof-liesch.de",
+    "quelle": "https://www.bauernhof-liesch.de/?page_id=11",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "kommunal/dzt-p_100204375": {
+  "geprueft": "2026-12-08"
+ },
  "kvm/02713f2d5f4a4014b480a3c0d2082c11": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -948,6 +1363,10 @@
  },
  "kvm/5d97f96610bc48bbbd81618d8eabccc9": {
   "geprueft": "2026-11-19"
+ },
+ "kvm/62bdf8a0d31c4c4883bf3b0e24db91eb": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
  },
  "kvm/8eb25ac3d7eb48468487c318f6811a4e": {
   "geprueft": "2026-11-19",
@@ -1100,6 +1519,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "kvm/e9035a9de44f4ebaaa36f0ac03d0379a": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
  },
  "kvm/ebcebdeca0e3403bb42b69a0f2717461": {
   "felder": {
@@ -1285,6 +1708,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/10061823570": {
+  "felder": {
+   "email": {
+    "wert": "juh@natur-verliebt.de",
+    "quelle": "https://www.natur-verliebt.de/pages/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/10069106298": {
   "felder": {
@@ -1560,6 +1993,21 @@
  "node/10574749043": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "node/10577813706": {
+  "felder": {
+   "email": {
+    "wert": "info@alpenhain.de",
+    "quelle": "https://www.alpenhain.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 (0)8039 402-0",
+    "quelle": "https://www.alpenhain.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/10587514154": {
   "geprueft": "2026-11-19",
@@ -2296,6 +2744,10 @@
  "node/11116160242": {
   "geprueft": "2026-11-19"
  },
+ "node/11143206745": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
  "node/11143290269": {
   "felder": {
    "email": {
@@ -2345,6 +2797,21 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/11178435925": {
+  "felder": {
+   "email": {
+    "wert": "info@udos-spitzenspargel.de",
+    "quelle": "https://www.udos-spitzenspargel.de/impressum.html",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "09325. 766",
+    "quelle": "https://www.udos-spitzenspargel.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/11182496437": {
   "geprueft": "2026-11-19",
@@ -2549,6 +3016,16 @@
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
  },
+ "node/11337883696": {
+  "felder": {
+   "email": {
+    "wert": "info@moehler-eiprodukte.de",
+    "quelle": "https://muthof.de/index.php/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/11341074268": {
   "felder": {
    "email": {
@@ -2572,6 +3049,10 @@
  "node/11375362581": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
+ },
+ "node/1137729254": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
  },
  "node/11444090950": {
   "felder": {
@@ -2641,6 +3122,21 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/11476970445": {
+  "felder": {
+   "email": {
+    "wert": "hofladen@viehbach.net",
+    "quelle": "https://www.hofladen-viehbach.net/impressum",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "01635718718",
+    "quelle": "https://www.hofladen-viehbach.net/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/11483815644": {
   "felder": {
@@ -2805,6 +3301,16 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/11640133877": {
+  "felder": {
+   "email": {
+    "wert": "info@festsaal-permeshof.de",
+    "quelle": "https://www.festsaal-permeshof.de/Kontakt/Impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/11640715576": {
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
@@ -2950,6 +3456,26 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/11763400688": {
+  "felder": {
+   "email": {
+    "wert": "info@familiebantle-lambrechtshof.de",
+    "quelle": "https://www.familiebantle-lambrechtshof.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "node/11763732827": {
+  "felder": {
+   "email": {
+    "wert": "info@bio-renner.de",
+    "quelle": "https://www.bio-renner.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/11772339473": {
   "felder": {
    "email": {
@@ -2969,6 +3495,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/11782366853": {
+  "felder": {
+   "email": {
+    "wert": "info@mueller-gefluegelhof.de",
+    "quelle": "https://mueller-gefluegelhof.de/impressum.php",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/11795362303": {
   "felder": {
@@ -3051,6 +3587,21 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/11834861654": {
+  "felder": {
+   "email": {
+    "wert": "versand@schoenegger.com",
+    "quelle": "https://www.schoenegger.com/global/impressum",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 8862.9801-17",
+    "quelle": "https://www.schoenegger.com/global/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/11836671120": {
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
@@ -3065,9 +3616,22 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/11862790565": {
+  "geprueft": "2026-12-08"
+ },
  "node/11869433685": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "node/11869560126": {
+  "felder": {
+   "email": {
+    "wert": "info@proviantomat.de",
+    "quelle": "https://proviantomat.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/11877802278": {
   "felder": {
@@ -3105,6 +3669,9 @@
  "node/11897486601": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "node/11904225451": {
+  "geprueft": "2026-12-08"
  },
  "node/11905047042": {
   "felder": {
@@ -3169,6 +3736,21 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "node/11933286661": {
+  "felder": {
+   "email": {
+    "wert": "info@obstbrennerei-ritter.de",
+    "quelle": "https://www.obstbrennerei-ritter.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 (0)7723-4482",
+    "quelle": "https://www.obstbrennerei-ritter.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/11935213653": {
   "felder": {
    "email": {
@@ -3183,6 +3765,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/11938047126": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
  },
  "node/11942759990": {
   "felder": {
@@ -3216,6 +3802,9 @@
  "node/11958794098": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "node/11985327249": {
+  "geprueft": "2026-12-08"
  },
  "node/11985401209": {
   "geprueft": "2026-11-19",
@@ -3390,6 +3979,28 @@
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
  },
+ "node/12104792517": {
+  "felder": {
+   "email": {
+    "wert": "info@christalbee.de",
+    "quelle": "https://christalbee.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
+ "node/12104792518": {
+  "felder": {
+   "email": {
+    "wert": "info@christalbee.de",
+    "quelle": "https://christalbee.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/12106616697": {
   "felder": {
    "email": {
@@ -3452,6 +4063,21 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "node/12160962708": {
+  "felder": {
+   "email": {
+    "wert": "info@tofumanufaktur-haaf.de",
+    "quelle": "https://tofumanufaktur-haaf.de/impressum.html",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0157/34833733",
+    "quelle": "https://tofumanufaktur-haaf.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/12161368869": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -3507,6 +4133,10 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/12213744730": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 503"
+ },
  "node/12219408569": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
@@ -3543,6 +4173,16 @@
  "node/1226815970": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "node/12269690840": {
+  "felder": {
+   "email": {
+    "wert": "summsumm@honigheldenvm.de",
+    "quelle": "https://honigheldenvm.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/12271352048": {
   "felder": {
@@ -3603,6 +4243,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/12296339845": {
+  "felder": {
+   "email": {
+    "wert": "info@chiemseerhonig.de",
+    "quelle": "https://www.chiemseerhonig.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/12296973250": {
   "felder": {
@@ -3997,6 +4647,21 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/12744515645": {
+  "felder": {
+   "email": {
+    "wert": "metzgerei.partheymueller@gmail.com",
+    "quelle": "https://traditionsmetzgerei.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "095749212",
+    "quelle": "https://traditionsmetzgerei.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/12752052032": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -4069,6 +4734,10 @@
   "geprueft": "2026-11-19",
   "fehler": "HTTP 404"
  },
+ "node/12875048714": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
  "node/12875715001": {
   "felder": {
    "email": {
@@ -4111,6 +4780,16 @@
  "node/12899401595": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "node/12905338203": {
+  "felder": {
+   "email": {
+    "wert": "info@edelrot.eu",
+    "quelle": "https://edelrot.eu/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/12913344448": {
   "felder": {
@@ -4427,6 +5106,21 @@
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
  },
+ "node/13081911541": {
+  "felder": {
+   "email": {
+    "wert": "info@schreibers-hof.de",
+    "quelle": "http://www.schreibers-hof.de/kontakt/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0175 7775519",
+    "quelle": "http://www.schreibers-hof.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/13082321301": {
   "felder": {
    "email": {
@@ -4590,6 +5284,22 @@
  },
  "node/13152752835": {
   "geprueft": "2026-11-19",
+  "hinweis": "kein-impressum"
+ },
+ "node/13174866997": {
+  "felder": {
+   "email": {
+    "wert": "info@franzehof.de",
+    "quelle": "https://www.franzehof.de/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+496054908705",
+    "quelle": "https://www.franzehof.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
   "hinweis": "kein-impressum"
  },
  "node/13176974951": {
@@ -4816,6 +5526,21 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/13377629082": {
+  "felder": {
+   "email": {
+    "wert": "info@kaemena-blockland.de",
+    "quelle": "https://www.snuten-lekker.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 (0)421 273368",
+    "quelle": "https://www.snuten-lekker.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/13386972552": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -4865,6 +5590,16 @@
  "node/13404376901": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
+ },
+ "node/13412796898": {
+  "felder": {
+   "email": {
+    "wert": "hallo@kulturhof-flensburg.de",
+    "quelle": "https://www.kulturhof-flensburg.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/13412886646": {
   "geprueft": "2026-11-19",
@@ -5127,6 +5862,21 @@
  "node/13703972090": {
   "geprueft": "2026-11-19"
  },
+ "node/13704418436": {
+  "felder": {
+   "email": {
+    "wert": "anfragen@herr-anton.com",
+    "quelle": "https://www.herr-anton.com/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 (0) 2572-96230",
+    "quelle": "https://www.herr-anton.com/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/13710402563": {
   "felder": {
    "email": {
@@ -5151,6 +5901,32 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/13721039871": {
+  "felder": {
+   "email": {
+    "wert": "info@stadtmission-halle.de",
+    "quelle": "https://www.stadtmission-halle.de/impressum",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0345 2178 0",
+    "quelle": "https://www.stadtmission-halle.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "node/13725555727": {
+  "felder": {
+   "email": {
+    "wert": "info@diekamps-fietzenstop.de",
+    "quelle": "https://diekamps-fietzenstop.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
  },
  "node/13725907419": {
   "felder": {
@@ -5261,6 +6037,17 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/13858838679": {
+  "felder": {
+   "email": {
+    "wert": "hello@heimarkt-regional.de",
+    "quelle": "https://heimarkt-regional.de/kontakt",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/13899021695": {
   "felder": {
    "email": {
@@ -5274,6 +6061,10 @@
  "node/13905340034": {
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
+ },
+ "node/13923703501": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
  },
  "node/13927285736": {
   "felder": {
@@ -5832,6 +6623,9 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/14369670886": {
+  "geprueft": "2026-12-08"
+ },
  "node/1437363629": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
@@ -5851,6 +6645,48 @@
   },
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
+ },
+ "node/14396007854": {
+  "felder": {
+   "email": {
+    "wert": "kontakt@eberl-eier.de",
+    "quelle": "https://www.eberl-eier.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "08732 - 92 13 0",
+    "quelle": "https://www.eberl-eier.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "node/14451749726": {
+  "felder": {
+   "email": {
+    "wert": "info@re-honigmanufaktur.de",
+    "quelle": "https://re-honigmanufaktur.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 2361 - 4033180",
+    "quelle": "https://re-honigmanufaktur.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "node/14453800374": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "node/14456301879": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
+ "node/14456903401": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
  },
  "node/1446387530": {
   "felder": {
@@ -5972,6 +6808,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/1678439297": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
  },
  "node/1678601399": {
   "felder": {
@@ -6266,6 +7106,22 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/2300491448": {
+  "felder": {
+   "email": {
+    "wert": "info@schultebockholt.de",
+    "quelle": "https://www.schultebockholt.de/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "02151 563977",
+    "quelle": "https://www.schultebockholt.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/2306883458": {
   "felder": {
    "email": {
@@ -6378,6 +7234,16 @@
  "node/2438805371": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
+ },
+ "node/2440719309": {
+  "felder": {
+   "email": {
+    "wert": "info@leukhardt-waldhof.de",
+    "quelle": "http://www.leukhardt-waldhof.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/2458124257": {
   "felder": {
@@ -6538,6 +7404,10 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/260796410": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/2612632381": {
   "felder": {
    "email": {
@@ -6567,6 +7437,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/263695043": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
  },
  "node/2643054505": {
   "felder": {
@@ -7045,6 +7919,21 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "node/3578132893": {
+  "felder": {
+   "email": {
+    "wert": "karin@frische-kiste.de",
+    "quelle": "https://www.frische-kiste.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0621 78953833",
+    "quelle": "https://www.frische-kiste.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/3581050813": {
   "felder": {
    "email": {
@@ -7075,6 +7964,16 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/3594909156": {
+  "felder": {
+   "telefon": {
+    "wert": "0711- 78 00 844",
+    "quelle": "https://www.beeren-brodbeck.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/3596529753": {
   "felder": {
    "telefon": {
@@ -7084,6 +7983,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/3602727564": {
+  "felder": {
+   "telefon": {
+    "wert": "0711- 78 00 844",
+    "quelle": "https://www.beeren-brodbeck.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/360435339": {
   "geprueft": "2026-11-19"
@@ -7322,6 +8231,16 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/3817390461": {
+  "felder": {
+   "email": {
+    "wert": "info@projektwerkstatt-holz.de",
+    "quelle": "https://www.projektwerkstatt-holz.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/3817874062": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 503"
@@ -7335,6 +8254,13 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/3842887890": {
+  "geprueft": "2026-12-08"
+ },
+ "node/3862744869": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
  },
  "node/388124166": {
   "felder": {
@@ -7449,6 +8375,21 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/4011573291": {
+  "felder": {
+   "email": {
+    "wert": "info@zoells.de",
+    "quelle": "https://zoells.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "09101 909390",
+    "quelle": "https://zoells.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/4022648430": {
   "felder": {
    "email": {
@@ -7548,6 +8489,21 @@
  "node/4092972812": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
+ },
+ "node/4095108791": {
+  "felder": {
+   "email": {
+    "wert": "info@schaechnerhof.de",
+    "quelle": "https://www.schaechnerhof.com/index.php?id=35",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "08670-870",
+    "quelle": "https://www.schaechnerhof.com/index.php?id=35",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/4095617590": {
   "geprueft": "2026-11-19",
@@ -8204,6 +9160,9 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "node/4580157489": {
+  "geprueft": "2026-12-08"
+ },
  "node/4590343494": {
   "felder": {
    "email": {
@@ -8383,6 +9342,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/471037219": {
+  "felder": {
+   "email": {
+    "wert": "info@mitteldithmarschen.de",
+    "quelle": "https://www.mitteldithmarschen.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/4712867671": {
   "geprueft": "2026-11-19",
@@ -8641,6 +9610,10 @@
  },
  "node/4958329295": {
   "geprueft": "2026-11-19",
+  "fehler": "HTTP 403"
+ },
+ "node/4958329296": {
+  "geprueft": "2026-12-08",
   "fehler": "HTTP 403"
  },
  "node/4959911051": {
@@ -8949,6 +9922,16 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/5238549110": {
+  "felder": {
+   "email": {
+    "wert": "info@kartoffelhof-moeller.de",
+    "quelle": "https://kartoffelhof-moeller.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/5239280070": {
   "felder": {
    "email": {
@@ -8973,6 +9956,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/5245960790": {
+  "felder": {
+   "email": {
+    "wert": "kontakt@kunsttherapie-dresden.de",
+    "quelle": "https://kunsttherapie-dresden.de/impressum-datenschutz-daten/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/5246155526": {
   "felder": {
@@ -9006,6 +9999,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/5274194560": {
+  "felder": {
+   "email": {
+    "wert": "info@milchhessen.de",
+    "quelle": "https://www.milchhessen.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/5281719692": {
   "geprueft": "2026-11-19",
@@ -9394,6 +10397,21 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/5635663145": {
+  "felder": {
+   "email": {
+    "wert": "andremahlstedt@web.de",
+    "quelle": "https://biohof-mahlstedt.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 42 21-36 61",
+    "quelle": "https://biohof-mahlstedt.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/5637004835": {
   "felder": {
    "email": {
@@ -9766,6 +10784,10 @@
   "geprueft": "2026-11-19",
   "fehler": "HTTP 404"
  },
+ "node/5894576907": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
+ },
  "node/5899750996": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -10035,6 +11057,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/6305406700": {
+  "felder": {
+   "email": {
+    "wert": "info@frankenwabe.de",
+    "quelle": "https://www.frankenwabe.de/Impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/6306581371": {
   "geprueft": "2026-11-19"
@@ -10757,6 +11789,21 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/7031873522": {
+  "felder": {
+   "email": {
+    "wert": "info@landvolk-goe.de",
+    "quelle": "https://land-direkt.de/?page_id=296",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0551-78904-50",
+    "quelle": "https://land-direkt.de/?page_id=296",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/7057168841": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -11187,6 +12234,16 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "node/7569796222": {
+  "felder": {
+   "email": {
+    "wert": "info@bio-renner.de",
+    "quelle": "https://www.bio-renner.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/7574935351": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
@@ -11269,6 +12326,16 @@
  "node/7648871754": {
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
+ },
+ "node/7660205617": {
+  "felder": {
+   "email": {
+    "wert": "info@kraeutergarten-urban.de",
+    "quelle": "https://kraeutergarten-urban.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/7671576276": {
   "geprueft": "2026-11-19",
@@ -11546,6 +12613,16 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "node/7881325570": {
+  "felder": {
+   "email": {
+    "wert": "info@halder-macht-bio.de",
+    "quelle": "https://www.halder-macht-bio.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/7894103371": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -11563,6 +12640,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/7925111928": {
+  "felder": {
+   "email": {
+    "wert": "info@sl-gartenbau.de",
+    "quelle": "https://www.sl-gartenbau.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/7930273350": {
   "felder": {
@@ -11623,6 +12710,16 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/7973401773": {
+  "felder": {
+   "email": {
+    "wert": "info@zimmermann-biohof.de",
+    "quelle": "https://zimmermann-biohof.de/index.php?option=%20com_content&view=article&id=15&Itemid=128",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/7980088026": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -11641,6 +12738,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/7997830703": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
  },
  "node/7999115303": {
   "geprueft": "2026-11-19",
@@ -11670,6 +12771,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/8027579485": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
  },
  "node/8038175197": {
   "geprueft": "2026-11-19",
@@ -11928,6 +13033,21 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "node/8267107762": {
+  "felder": {
+   "email": {
+    "wert": "info@eier-ell.de",
+    "quelle": "https://www.eier-ell.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0911 / 934 63 13",
+    "quelle": "https://www.eier-ell.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/8274688574": {
   "felder": {
    "email": {
@@ -11937,6 +13057,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/8275647768": {
+  "felder": {
+   "email": {
+    "wert": "julia@et-hoeffken.de",
+    "quelle": "https://www.et-hoeffken.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/8277452134": {
   "felder": {
@@ -12039,9 +13169,38 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "node/8371001647": {
+  "felder": {
+   "email": {
+    "wert": "info@hof-immensitz.de",
+    "quelle": "https://hof-immensitz.de/de/impressum.html",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "07704 /332",
+    "quelle": "https://hof-immensitz.de/de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/8371394121": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 404"
+ },
+ "node/8378036821": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
+ "node/8381218604": {
+  "felder": {
+   "email": {
+    "wert": "info@biohofduena.de",
+    "quelle": "https://biohofduena.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/8383710640": {
   "felder": {
@@ -12226,6 +13385,17 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "node/8494603005": {
+  "felder": {
+   "email": {
+    "wert": "ro.moll@gmx.de",
+    "quelle": "https://www.schuttertaler-hofmolkerei.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/8511676491": {
   "felder": {
    "email": {
@@ -12235,6 +13405,21 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/8511793554": {
+  "felder": {
+   "email": {
+    "wert": "samuel@obstbau-schmelzle.de",
+    "quelle": "https://www.obstbau-schmelzle.de/impressum.html",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0151 5043 7734",
+    "quelle": "https://www.obstbau-schmelzle.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/8514355000": {
   "geprueft": "2026-11-19",
@@ -12259,6 +13444,27 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/8538205724": {
+  "felder": {
+   "email": {
+    "wert": "info@hofmarkt-querbeet.de",
+    "quelle": "https://hofmarkt-querbeet.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "node/8540531749": {
+  "felder": {
+   "email": {
+    "wert": "simon@meyer-honig.de",
+    "quelle": "https://meyer-honig.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
  },
  "node/8546963600": {
   "geprueft": "2026-11-19",
@@ -12318,9 +13524,35 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/8596962485": {
+  "felder": {
+   "email": {
+    "wert": "info@goglhof.de",
+    "quelle": "http://www.goglhof.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/860353870": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 400"
+ },
+ "node/8605906805": {
+  "felder": {
+   "email": {
+    "wert": "leipziger-party-service@web.de",
+    "quelle": "https://fleischerei-moellmer.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0341/8613606",
+    "quelle": "https://fleischerei-moellmer.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/8610219500": {
   "felder": {
@@ -12361,6 +13593,9 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/8652898600": {
+  "geprueft": "2026-12-08"
  },
  "node/8663203545": {
   "geprueft": "2026-11-19",
@@ -12595,6 +13830,17 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/8777548037": {
+  "felder": {
+   "email": {
+    "wert": "post@bauernhof-schulze-elberg.de",
+    "quelle": "http://www.bauernhof-schulze-elberg.de/lageplan.htm",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/8779375534": {
   "felder": {
    "email": {
@@ -12629,6 +13875,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "node/8780713030": {
+  "felder": {
+   "email": {
+    "wert": "alr@hochtaunuskreis.de",
+    "quelle": "https://landpartie.de/footer/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/8786266357": {
   "felder": {
@@ -13076,6 +14332,10 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/9025771299": {
+  "geprueft": "2026-12-08",
+  "fehler": "robots.txt"
+ },
  "node/9031434524": {
   "felder": {
    "email": {
@@ -13189,6 +14449,21 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "node/9082280447": {
+  "felder": {
+   "email": {
+    "wert": "info@bauernhofkeller.de",
+    "quelle": "https://www.bauernhofkeller.de/impressum",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0173 2861553",
+    "quelle": "https://www.bauernhofkeller.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/9082300959": {
   "felder": {
    "email": {
@@ -13242,6 +14517,16 @@
  "node/9105430772": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 404"
+ },
+ "node/9106146891": {
+  "felder": {
+   "email": {
+    "wert": "info@hof-walden.de",
+    "quelle": "http://hof-walden.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/9106174379": {
   "felder": {
@@ -13373,6 +14658,16 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "node/9171379842": {
+  "felder": {
+   "email": {
+    "wert": "cora@bison-wermsdorf.de",
+    "quelle": "https://bison-wermsdorf.de/home/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/9173956081": {
   "felder": {
    "email": {
@@ -13448,6 +14743,21 @@
  "node/9211907776": {
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
+ },
+ "node/9216453682": {
+  "felder": {
+   "email": {
+    "wert": "info@landgut-pimmenich.de",
+    "quelle": "https://www.landgut-pimmenich.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0163/2792027",
+    "quelle": "https://www.landgut-pimmenich.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/9218368473": {
   "felder": {
@@ -13558,6 +14868,17 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/9271769468": {
+  "felder": {
+   "email": {
+    "wert": "info@digitale-konzepte.de",
+    "quelle": "http://www.huferhof.de/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "node/9272080806": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -13634,6 +14955,21 @@
  "node/9351415110": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "node/9353094313": {
+  "felder": {
+   "email": {
+    "wert": "info@wunder-milch.de",
+    "quelle": "https://wunder-milch.com/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0177 181 68 15",
+    "quelle": "https://wunder-milch.com/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "node/9356534960": {
   "geprueft": "2026-11-19",
@@ -14219,6 +15555,16 @@
   },
   "geprueft": "2026-11-19"
  },
+ "node/9780239029": {
+  "felder": {
+   "telefon": {
+    "wert": "07243 - 34 36 523",
+    "quelle": "http://www.bienenhof-karlsruhe.com/Impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "node/9782477419": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -14363,6 +15709,10 @@
  },
  "node/9863993434": {
   "geprueft": "2026-11-19",
+  "fehler": "HTTP 403"
+ },
+ "node/9872108117": {
+  "geprueft": "2026-12-08",
   "fehler": "HTTP 403"
  },
  "node/9874014636": {
@@ -19711,6 +21061,21 @@
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
  },
+ "relation/18022847": {
+  "felder": {
+   "email": {
+    "wert": "fotokrupp@web.de",
+    "quelle": "https://biohonig.hpage.com/impressum.html",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "030 509 86 75",
+    "quelle": "https://biohonig.hpage.com/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "way/100066123": {
   "geprueft": "2026-11-19",
   "fehler": "HTTP 403"
@@ -19734,6 +21099,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "way/1012875643": {
+  "geprueft": "2026-12-08",
+  "fehler": "HTTP 403"
  },
  "way/1013536463": {
   "geprueft": "2026-11-19"
@@ -19774,6 +21143,20 @@
  "way/102135390": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
+ },
+ "way/1023265940": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
+ "way/1028417916": {
+  "felder": {
+   "email": {
+    "wert": "info@westerwaldbank.de",
+    "quelle": "https://www.westerwaldbank.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "way/1033175992": {
   "geprueft": "2026-11-19",
@@ -19858,6 +21241,21 @@
  "way/1069993127": {
   "geprueft": "2026-11-19",
   "fehler": "robots.txt"
+ },
+ "way/1071959212": {
+  "felder": {
+   "email": {
+    "wert": "info@eier-ell.de",
+    "quelle": "https://www.eier-ell.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "0911 / 934 63 13",
+    "quelle": "https://www.eier-ell.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "way/107211088": {
   "geprueft": "2026-11-19",
@@ -19969,6 +21367,21 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "way/115880316": {
+  "felder": {
+   "email": {
+    "wert": "info@gaetschenberger.de",
+    "quelle": "https://www.gaetschenberger.de/impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "+49 6265 7385",
+    "quelle": "https://www.gaetschenberger.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "way/1160168686": {
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
@@ -20005,6 +21418,16 @@
  "way/1209089205": {
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
+ },
+ "way/121436692": {
+  "felder": {
+   "email": {
+    "wert": "imkershop@aol.com",
+    "quelle": "https://www.imkershoperzgebirge.de/e-vendo.php?SessionId=&a=templ&template=impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "way/1217787110": {
   "felder": {
@@ -20581,6 +22004,21 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "way/179450816": {
+  "felder": {
+   "email": {
+    "wert": "info@kraeuter-heidi.de",
+    "quelle": "https://www.kraeuter-heidi.de/Impressum/",
+    "stand": "2026-12-08"
+   },
+   "telefon": {
+    "wert": "033209 / 43 90 78",
+    "quelle": "https://www.kraeuter-heidi.de/Impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "way/180988873": {
   "felder": {
    "email": {
@@ -20608,6 +22046,10 @@
  },
  "way/183822566": {
   "geprueft": "2026-11-19",
+  "fehler": "HTTP 403"
+ },
+ "way/184335047": {
+  "geprueft": "2026-12-08",
   "fehler": "HTTP 403"
  },
  "way/189653814": {
@@ -20771,6 +22213,10 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "way/220994324": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
  },
  "way/221845862": {
   "felder": {
@@ -20965,6 +22411,16 @@
   },
   "geprueft": "2026-11-19"
  },
+ "way/273359290": {
+  "felder": {
+   "email": {
+    "wert": "info@sparkasse-erlangen.de",
+    "quelle": "https://www.sparkasse-erlangen.de/de/home/toolbar/impressum.html?n=true&stref=footer",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "way/276447816": {
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
@@ -20990,6 +22446,10 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "way/280040283": {
+  "geprueft": "2026-12-08",
+  "fehler": "fetch failed"
+ },
  "way/282486630": {
   "felder": {
    "email": {
@@ -21014,6 +22474,26 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "way/284974476": {
+  "felder": {
+   "telefon": {
+    "wert": "0711- 78 00 844",
+    "quelle": "https://www.beeren-brodbeck.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
+ "way/286817924": {
+  "felder": {
+   "email": {
+    "wert": "info@erdbeeren-toelle.de",
+    "quelle": "https://www.erdbeeren-toelle.de/?page_id=2342",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "way/287339329": {
   "felder": {
@@ -21332,6 +22812,16 @@
   "geprueft": "2026-11-19",
   "fehler": "HTTP 404"
  },
+ "way/376555334": {
+  "felder": {
+   "email": {
+    "wert": "info@hofcafe-kaffeekaennchen.de",
+    "quelle": "https://www.hofcafe-kaffeekaennchen.de/impressum",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "way/380266350": {
   "felder": {
    "email": {
@@ -21543,6 +23033,14 @@
   "geprueft": "2026-11-19",
   "fehler": "fetch failed"
  },
+ "way/446551896": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
+ "way/456086417": {
+  "geprueft": "2026-12-08",
+  "hinweis": "kein-impressum"
+ },
  "way/45728246": {
   "felder": {
    "email": {
@@ -21734,6 +23232,16 @@
   "geprueft": "2026-11-19",
   "hinweis": "kein-impressum"
  },
+ "way/544508002": {
+  "felder": {
+   "email": {
+    "wert": "info@obsthof-hentschel.de",
+    "quelle": "http://www.obsthof-hentschel.de/impressum/",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
+ },
  "way/55992959": {
   "felder": {
    "email": {
@@ -21815,6 +23323,9 @@
  "way/655150861": {
   "geprueft": "2026-11-19"
  },
+ "way/660266774": {
+  "geprueft": "2026-12-08"
+ },
  "way/664133464": {
   "felder": {
    "email": {
@@ -21887,6 +23398,16 @@
    }
   },
   "geprueft": "2026-11-19"
+ },
+ "way/700841662": {
+  "felder": {
+   "email": {
+    "wert": "imkerei@kriegebaum.de",
+    "quelle": "https://kriegebaum.de/impressum.html",
+    "stand": "2026-12-08"
+   }
+  },
+  "geprueft": "2026-12-08"
  },
  "way/705815008": {
   "felder": {
