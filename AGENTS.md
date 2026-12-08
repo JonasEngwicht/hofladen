@@ -40,7 +40,7 @@ Keine npm-Abhängigkeiten: nur Node-Bordmittel (Node 22). Ausnahme: einige Abruf
 Alles landet im Build in einer Liste `eintraege` (`scripts/build/daten.mjs`). Bei widersprüchlichen Angaben gilt (schwach → stark):
 
 1. `data/osm-eintraege.json` (OpenStreetMap, Workflow „Daten aktualisieren“) und `data/offene-quellen.json` (Overture, Foursquare, Karte von morgen, Verwaltungsdaten; IDs `o-`/`f-`/`k-`/`g-`)
-2. Ergänzungen nur für leere Felder: `data/ergaenzungen.json` (eigene Websites der Höfe: Öffnungszeiten, Sortiment, Bezahlarten, Selbstbeschreibung, Kontakt – je Feld mit Quelle und Abrufdatum; Lauf `scripts/oeffnungszeiten-websites.mjs`, Regeln in `scripts/hofwebsite.mjs`, monatlich), `data/recherche.json`, `data/impressum.json`
+2. Ergänzungen nur für leere Felder: `data/ergaenzungen.json` (eigene Websites der Höfe: Öffnungszeiten, Sortiment, Bezahlarten, Selbstbeschreibung, Kontakt – je Feld mit Quelle und Abrufdatum; Lauf `scripts/oeffnungszeiten-websites.mjs`, Regeln in `scripts/hofwebsite.mjs`, monatlich), `data/recherche.json` (auch aus der lokalen Hofsuche `scripts/hofsuche-lokal.mjs`, siehe `docs/betrieb.md`), `data/impressum.json`
 3. eigene Pflege: `data/pflege.json` (`aenderungen`, `neu`, `geschlossen`; Format: `docs/pflege.md`)
 4. Angaben der Betriebe: `data/betreiber.json` (freigegebene Meldungen), `data/betrieb-export.json`
 

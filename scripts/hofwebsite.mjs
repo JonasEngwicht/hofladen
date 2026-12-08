@@ -286,14 +286,14 @@ export function zeitenAusText(text, { nurLaden = false } = {}) {
 // Der Build übernimmt nur Zeiten, die nach der aktuellen Version geprüft sind.
 export const ZEITEN_VERSION = 1;
 // Vorbehalte im Umfeld der Zeiten: Termine, Saison, Ausnahmen, Unverbindliches
-const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag|rosenmontag|fasching|karneval|ändern|jahreszeit|nach nachfrage|google[- ]?business|aktuelle öffnungszeiten finden sie|(?:erdbeer|spargel|kirsch|beeren|kürbis|apfel|weihnachts|advents|oster|ernte)zeit|nur (?:während|in der|zur|im|bei)|schild|offen ist,? wenn|wenn (?:das|die|der|wir|jemand)/i;
+export const VORBEHALT_STRENG = /vereinbarung|absprache|anmeldung|auf anfrage|telefonisch|vorher (?:kurz )?anruf|(?:bitte|kurz) anruf|nach termin|terminvereinbarung|terminabsprache|saison|saisonal|winter|sommer|frühjahr|herbst|ferien|urlaub|betriebspause|geändert|änderung|abweichend|ausnahme|vorübergehend|derzeit|zurzeit|zur zeit|bis auf weiteres|ab sofort|kurzfristig|flexibel|auf gut glück|keine festen|grundsätzlich|in der regel|meist|solange|sofern|witterung|wetter|vorrat|ca\.|circa|ungefähr|erntezeit|ernte(?![a-zäöü])|(?<![a-zäöüß])(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?![a-zäöüß])|ostern|pfingsten|weihnacht|advent|silvester|heiligabend|brückentag|rosenmontag|fasching|karneval|ändern|jahreszeit|nach nachfrage|google[- ]?business|aktuelle öffnungszeiten finden sie|(?:erdbeer|spargel|kirsch|beeren|kürbis|apfel|weihnachts|advents|oster|ernte)zeit|nur (?:während|in der|zur|im|bei)|schild|offen ist,? wenn|wenn (?:das|die|der|wir|jemand)/i;
 // Anderer Betriebsteil oder anderer Ort im Umfeld: Zuordnung der Zeiten unsicher
-const BEREICH_STRENG = /marktschw|schwärmer|therap|praxis|reitschule|reitstunde|gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
-const DATUM_STRENG = /\d{1,2}\.\s?\d{1,2}\.|\d{1,2}\.\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)|(?<!\d)20\d\d(?!\d)/i;
+export const BEREICH_STRENG = /marktschw|schwärmer|therap|praxis|reitschule|reitstunde|gasthof|gasthaus|gaststätte|besenwirtschaft|straußwirtschaft|restaurant|caf[eé]|büro|besen|standort|filiale|wochenm[aä]rkt|m[aä]rkten|markttag|marktstand|bauernmarkt|automat|ferienwohnung|hofführung|imbiss|bistro|biergarten|abhol|liefer|zweiter laden|weitere[rn]? (?:laden|hofladen|verkaufsstelle)/i;
+export const DATUM_STRENG = /\d{1,2}\.\s?\d{1,2}\.|\d{1,2}\.\s*(?:jan|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)|(?<!\d)20\d\d(?!\d)/i;
 // Feiertage dürfen nur als „geschlossen“ im Umfeld stehen
-const FEIERTAG_OK = /(?:sonn-?\s*(?:und|&|\/)\s*)?feiertag\w*\s*(?:sind wir |haben wir |ist |bleibt )?(?:geschlossen|ruhetag)/gi;
+export const FEIERTAG_OK = /(?:sonn-?\s*(?:und|&|\/)\s*)?feiertag\w*\s*(?:sind wir |haben wir |ist |bleibt )?(?:geschlossen|ruhetag)/gi;
 // Sätze, die nur sagen, was außerhalb der Zeiten geht (Bestellung per Telefon, Automat), gehören nicht zum Block
-const AUSSERHALB = /außerhalb (?:der|unserer) (?:öffnungs|laden|verkaufs)zeiten[^.!\n]*/gi;
+export const AUSSERHALB = /außerhalb (?:der|unserer) (?:öffnungs|laden|verkaufs)zeiten[^.!\n]*/gi;
 
 // Zeitenblöcke einer Seite: zusammenhängende Folgen von „Tag(e) + Uhrzeit“ (Abstand höchstens 40 Zeichen), dazu lose Uhrzeiten,
 // neben denen ein Wochentag steht (Markttage, Brotbacktage …). Je Block das Ergebnis von textZuOsm (null = nicht umwandelbar).
@@ -323,7 +323,7 @@ export function zeitenBloecke(text) {
 
 // Passt Block b zur übernommenen Angabe? Jeder Tag, den der Block nennt, muss dieselben Zeiten haben (Kopf und Fuß der Seite
 // dürfen dieselben Zeiten wiederholen, auch aufgeteilt). Ein Block, der nicht umwandelbar ist, passt nie.
-function passtZu(oh, b) {
+export function passtZu(oh, b) {
   if (!b.oh) return false;
   const a = ohParse(oh), c = ohParse(b.oh);
   if (!a || !c) return false;
@@ -385,7 +385,7 @@ export function metaAngaben(html) {
   }
   return r;
 }
-const HOF_WORT = /hof|laden|bauer|landwirt|direktvermarkt|imker|honig|obst|gemüse|eier|fleisch|wurst|milch|käse|wein|gärtner|bio|regional|erzeug|mühle|fisch|kartoffel|spargel|erdbeer|familienbetrieb|ernte|metzger|geflügel|solawi|ziegen|schaf|rind/i;
+export const HOF_WORT = /hof|laden|bauer|landwirt|direktvermarkt|imker|honig|obst|gemüse|eier|fleisch|wurst|milch|käse|wein|gärtner|bio|regional|erzeug|mühle|fisch|kartoffel|spargel|erdbeer|familienbetrieb|ernte|metzger|geflügel|solawi|ziegen|schaf|rind/i;
 const MUELL = /cookie|javascript|wordpress|just another|domain|hosting|jimdo|wix\.com|lorem ipsum|coming soon|baustelle|wartung|404|nicht gefunden|not found|homepage-?baukasten|webdesign|\bseo\b|impressum|datenschutz|warenkorb|versandkosten|online-?shop|onlineshop|jetzt bestellen|jetzt kaufen|gratis versand|\bshop\b|ferienwohnung|hotel|zimmer|\bcamping/i;
 const DEUTSCH = /(?<![a-zäöüß])(und|der|die|das|mit|vom|aus|für|wir|unser|unsere|in|auf|bei|ist|sind)(?![a-zäöüß])/i;
 // Kurze Selbstbeschreibung: die Meta-Beschreibung, die der Hof seiner Startseite gegeben hat. Nur deutsche, hofbezogene Texte
@@ -485,8 +485,8 @@ export function zahlungAusText(text) {
 }
 
 // ---------- Bezug der Seite zum Eintrag ----------
-const ALLGEMEIN = new Set(['hofladen', 'bauernladen', 'bauernhof', 'hofverkauf', 'direktvermarktung', 'biohof', 'bioland', 'landwirtschaft', 'imkerei', 'hofcafe', 'gärtnerei', 'gaertnerei', 'obsthof', 'familie', 'regiomat', 'milchtankstelle', 'eierautomat', 'automat', 'landhandel', 'hofkäserei', 'demeter', 'naturland', 'geflügelhof', 'spargelhof', 'weingut', 'metzgerei', 'bäckerei']);
-const falten = (s) => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+export const ALLGEMEIN = new Set(['hofladen', 'bauernladen', 'bauernhof', 'hofverkauf', 'direktvermarktung', 'biohof', 'bioland', 'landwirtschaft', 'imkerei', 'hofcafe', 'gärtnerei', 'gaertnerei', 'obsthof', 'familie', 'regiomat', 'milchtankstelle', 'eierautomat', 'automat', 'landhandel', 'hofkäserei', 'demeter', 'naturland', 'geflügelhof', 'spargelhof', 'weingut', 'metzgerei', 'bäckerei']);
+export const falten = (s) => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 // Gehört die abgerufene Website wirklich zu diesem Eintrag? Ja, wenn die Postleitzahl des Eintrags auf einer der Seiten steht
 // oder ein kennzeichnendes Wort des Namens (kein Gattungswort, kein Ortsname) in Domain oder Seitentitel vorkommt.
 export function bezug(e, seiten) {
