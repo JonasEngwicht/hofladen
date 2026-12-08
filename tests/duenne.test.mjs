@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, PUB, sitemapUrls, DOMAIN } from './hilfen.mjs';
 import { duenneZeilen, csv, SPALTEN, fehltNoch } from '../scripts/duenne-liste.mjs';
-import { automatLeer, hofDuenn } from '../scripts/indexregeln.mjs';
+import { automatLeer, automatOhneAnhalt, hofDuenn } from '../scripts/indexregeln.mjs';
 
 const EINTRAEGE = JSON.parse(readFileSync(join(ROOT, 'src', 'generated', 'eintraege.json'), 'utf8'));
 // Zeile aus eintraege.json (Feldliste in src/eintraege.js): e[7] Hofladen (1) oder Automat (0)
@@ -66,13 +66,30 @@ test('Dünne Hofseiten bleiben erreichbar und stehen weiter in der Kreisliste', 
   assert.ok(readFileSync(join(PUB, kreisPfad, 'index.html'), 'utf8').includes(`href="/hof/${e[2]}/"`), `${kreisPfad} verlinkt /hof/${e[2]}/ nicht`);
 });
 
-test('Automaten mit eigenem Namen bleiben indexiert, auch ohne Kontakt, Straße und Zeiten', () => {
+test('Regel automatOhneAnhalt: weder Straße noch Kontakt noch Öffnungszeiten', () => {
+  const automat = { typ: 'automat', art: 'Eierautomat', name: 'Eierhäusle Müller', titel: 'Eierhäusle Müller', betreiber: 'Familie Müller', kat: ['eier', 'nudeln'] };
+  assert.equal(automatOhneAnhalt(automat), true, 'Name, Betreiber und Angebot reichen nicht');
+  for (const [feld, wert] of [['strasse', 'Dorfstraße 1'], ['telefon', '03562 1'], ['website', 'https://x.de'], ['email', 'a@x.de'],
+    ['oeffnungszeiten', '24/7'], ['oeffnungszeiten_text', 'rund um die Uhr']]) {
+    assert.equal(automatOhneAnhalt({ ...automat, [feld]: wert }), false, `${feld} reicht`);
+  }
+  assert.equal(automatOhneAnhalt({ ...automat, typ: 'hofladen' }), false, 'Hofläden regelt hofDuenn');
+});
+
+test('Automaten ohne Straße, Kontakt und Zeiten sind noindex; mit eigenem Namen und einer der drei Angaben bleiben sie indexiert', () => {
   const karte = new Set(sitemapUrls().map((u) => u.loc));
-  const automaten = EINTRAEGE.filter((e) => !e[7] && e[16] && e[3] === e[16] && !e[9] && !e[10] && !e[20] && !e[17] && !e[6] && !e[13]);
-  assert.ok(automaten.length > 50, `zu wenige Automaten mit Namen, aber ohne weitere Angaben: ${automaten.length}`);
-  for (const e of automaten) {
-    assert.ok(!noindex(e[2]), `/hof/${e[2]}/ (Automat mit Namen) sollte indexiert sein`);
-    assert.ok(karte.has(`${DOMAIN}/hof/${e[2]}/`), `/hof/${e[2]}/ (Automat mit Namen) fehlt in der Sitemap`);
+  const automaten = EINTRAEGE.filter((e) => !e[7]);
+  const ohne = automaten.filter((e) => angaben(e) === 0);
+  assert.ok(ohne.length > 1200, `zu wenige Automaten ohne Straße, Kontakt und Zeiten: ${ohne.length}`);
+  for (const e of ohne) {
+    assert.ok(noindex(e[2]), `/hof/${e[2]}/ (Automat ohne Straße, Kontakt und Zeiten) sollte noindex sein`);
+    assert.ok(!karte.has(`${DOMAIN}/hof/${e[2]}/`), `/hof/${e[2]}/ steht in der Sitemap`);
+  }
+  const mit = automaten.filter((e) => angaben(e) > 0 && e[16] && e[3] === e[16]);
+  assert.ok(mit.length > 300, `zu wenige Automaten mit eigenem Namen und einer Angabe: ${mit.length}`);
+  for (const e of mit) {
+    assert.ok(!noindex(e[2]), `/hof/${e[2]}/ (Automat mit Namen und Angabe) sollte indexiert sein`);
+    assert.ok(karte.has(`${DOMAIN}/hof/${e[2]}/`), `/hof/${e[2]}/ (Automat mit Namen und Angabe) fehlt in der Sitemap`);
   }
 });
 
@@ -94,11 +111,13 @@ test('Automaten ohne Angaben: noindex und nicht in der Sitemap, aber weiter in d
   const karte = new Set(sitemapUrls().map((u) => u.loc));
   const automaten = EINTRAEGE.filter((e) => !e[7]);
   const leer = automaten.filter((e) => noindex(e[2]));
-  assert.ok(leer.length > 300 && leer.length < 1500, `${leer.length} Automaten ohne Angaben`);
-  assert.ok(leer.length < automaten.length / 3, 'die meisten Automaten bleiben indexiert');
+  assert.ok(leer.length > 1800 && leer.length < 3200, `${leer.length} Automaten ohne Angaben`);
+  assert.ok(automaten.length - leer.length > automaten.length / 3, 'mindestens ein Drittel der Automaten bleibt indexiert');
   for (const e of leer) {
     assert.ok(!karte.has(`${DOMAIN}/hof/${e[2]}/`), `/hof/${e[2]}/ steht in der Sitemap`);
-    assert.ok(e[3] !== e[16] && !e[6] && !e[13] && !e[9] && !e[10] && !e[20] && !e[22], `/hof/${e[2]}/ hat Angaben und sollte indexiert sein`);
+    // noindex nur aus einem der beiden Gründe: ohne Straße, Kontakt und Zeiten – oder Gattungsname ohne Zeiten, Kontakt und Betreiber
+    const gattung = e[3] !== e[16] && !e[6] && !e[13] && !e[9] && !e[10] && !e[20] && !e[22];
+    assert.ok(angaben(e) === 0 || gattung, `/hof/${e[2]}/ hat Angaben und sollte indexiert sein`);
   }
   // Stichprobe: Die Seite gibt es weiter, und eine Liste verlinkt sie
   const e = leer[0];
