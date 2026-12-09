@@ -1,0 +1,19 @@
+name: Bing-Sitemap einreichen
+
+# Reicht https://hofladenliste.de/sitemap.xml bei den Bing Webmaster Tools ein. Nur von Hand; nötig nach größeren Umbauten
+# der Sitemap oder wenn die Diagnose („Bing-Webmaster-Diagnose“) eine alte Sitemap zeigt.
+on:
+  workflow_dispatch:
+
+jobs:
+  einreichen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sitemap einreichen
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: node scripts/bing-sitemap.mjs
