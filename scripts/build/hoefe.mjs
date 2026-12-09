@@ -54,7 +54,10 @@ const istHofWebsite = (e, q) => !!q.hof || (!q.name && !q.lizenz && !!e.website 
 const vonHofWebsite = (e, feld) => e.ergaenzt?.quellen.find((q) => q.felder.includes(feld) && istHofWebsite(e, q)) || null;
 const lautWebsite = (e, feld, vor = 'Laut') => { const q = vonHofWebsite(e, feld); return q ? `${vor} <a href="${esc(q.quelle)}" rel="nofollow noopener" target="_blank">Website des Hofs</a>${q.stand ? `, Stand ${esc(datumDe(q.stand))}` : ''}` : ''; };
 const FELD_NAME = { website: 'Website', oeffnungszeiten: 'Öffnungszeiten', telefon: 'Telefon', email: 'E-Mail', facebook: 'Facebook', instagram: 'Instagram', strasse: 'Adresse', angebot: 'Angebot', zahlung: 'Bezahlen', beschreibung: 'Beschreibung' };
-const bearbeiten = (e, aktion) => `/mitmachen/?eintrag=${encodeURIComponent(e.sid)}&amp;aktion=${aktion}`;
+// Bearbeiten-Links tragen den Eintrag hinter „#“ statt „?“ (seit 9.12.2026): Für Besucher gleich (app.js liest beides),
+// für Crawler gibt es so nur noch eine Adresse /mitmachen/ statt zwei je Hof. Anlass: Ein Bot-Netz rief täglich
+// rund 38.000 solcher Formular-Adressen ab. Links mit „?“ (Mails, alte Seiten, Weiterleitungen im Worker) gehen weiter.
+const bearbeiten = (e, aktion) => `/mitmachen/#eintrag=${encodeURIComponent(e.sid)}&amp;aktion=${aktion}`;
 // ---------- Bausteine aus eigenen Daten (scripts/hofbausteine.mjs): Wochenmarkt, gleiches Angebot, Saison im Monat ----------
 // Sie hängen von Nachbarn und vom Monat ab und stehen deshalb nicht im Seitenhash (hofKern).
 const MARKT_RASTER = new Map(); // 0,2°-Raster wie raster2
@@ -290,7 +293,7 @@ for (const e of eintraege) {
       <h2>Ist das dein Hof?</h2>
       <p>Übernimm den Eintrag kostenlos und halte Öffnungszeiten, Angebot und saisonale Hinweise selbst aktuell.</p>
       <p class="kk-knoepfe"><a class="knopf knopf-dunkel" href="${bearbeiten(e, 'uebernehmen')}">Betreiber? Eintrag kostenlos übernehmen</a><a class="knopf knopf-hell" href="${bearbeiten(e, 'ergaenzen')}">Eintrag ergänzen</a></p>
-      <p class="leise"><a href="/fuer-hoefe/?eintrag=${esc(e.sid)}">Badge „Wir sind auf hofladenliste.de“ für deine Website</a></p>
+      <p class="leise"><a href="/fuer-hoefe/#eintrag=${esc(e.sid)}">Badge „Wir sind auf hofladenliste.de“ für deine Website</a></p>
     </section>
   </div>
 </div>

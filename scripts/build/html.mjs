@@ -77,7 +77,8 @@ const ratgeberHinweis = (pfad) => {
   return as ? `<aside class="abschnitt ratgeber-hinweis" aria-label="Ratgeber"><h2>Aus dem Ratgeber</h2><ul>${as.map((a) => `<li><a href="/ratgeber/${a.slug}/">${esc(a.titel)}</a></li>`).join('')}</ul></aside>` : '';
 };
 // Interne Links mit Parametern (z. B. /fuer-hoefe/?eintrag=…) sind Funktionen, keine Seiten: nofollow.
-// Ausnahme: Bearbeiten-Links /mitmachen/?… bleiben folgbar (Ziel ist noindex mit Canonical auf /mitmachen/).
+// Ausnahme: /mitmachen/?… bliebe folgbar (Ziel ist noindex mit Canonical auf /mitmachen/); die gebauten Seiten
+// verlinken das Formular seit 9.12.2026 aber nur noch mit „#“ (siehe bearbeiten() in hoefe.mjs, Test in bearbeiten.test.mjs).
 const nofollowParameter = (html) => html.replace(/<a ([^>]*?)href="(\/[^"#]*\?[^"]*)"([^>]*)>/g, (m, vor, href, nach) => /\brel=/.test(vor + nach) || href.startsWith('/mitmachen/') ? m : `<a ${vor}href="${href}" rel="nofollow"${nach}>`);
 // Bestätigung für Google Search Console / Bing Webmaster Tools: site.config.json → verifizierung
 // oder Umgebungsvariablen GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION (nur auf der Startseite)

@@ -1,7 +1,7 @@
 // Bearbeiten-Links mit stabiler ID: API, Kurzlink, Slug-Änderung, Formular, SEO, Export
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { anfrage, ladeWorker, ladeWorkerModul, ASSETS, ROOT, PUB, DOMAIN, sitemapUrls } from './hilfen.mjs';
 import { fakeD1 } from './d1.mjs';
@@ -77,8 +77,8 @@ test('Slug-Änderung: Kurzlink und alter Slug führen weiter zum richtigen Eintr
 
 test('Detailseite verlinkt „Eintrag ergänzen“ und „Übernehmen“ mit stabiler ID, ohne nofollow', () => {
   const html = readFileSync(join(PUB, 'hof', 'hofladen-gut-clarenhof-frechen', 'index.html'), 'utf8');
-  const ergaenzen = html.match(new RegExp(`<a [^>]*href="/mitmachen/\\?eintrag=${SID}&amp;aktion=ergaenzen"[^>]*>`));
-  const uebernehmen = html.match(new RegExp(`<a [^>]*href="/mitmachen/\\?eintrag=${SID}&amp;aktion=uebernehmen"[^>]*>`));
+  const ergaenzen = html.match(new RegExp(`<a [^>]*href="/mitmachen/#eintrag=${SID}&amp;aktion=ergaenzen"[^>]*>`));
+  const uebernehmen = html.match(new RegExp(`<a [^>]*href="/mitmachen/#eintrag=${SID}&amp;aktion=uebernehmen"[^>]*>`));
   assert.ok(ergaenzen && uebernehmen);
   assert.doesNotMatch(ergaenzen[0] + uebernehmen[0], /nofollow/);
   assert.match(html, /Betreiber\? Eintrag kostenlos übernehmen/);
@@ -131,4 +131,23 @@ test('CSV-Export für die Outreach-Liste', async () => {
   assert.equal(r.status, 200);
   assert.match(r.headers.get('content-type'), /text\/csv/);
   assert.equal((await r.text()).replace(/^\ufeff/, ''), csv.replace(/^\ufeff/, ''));
+});
+
+test('Formular-Links in den gebauten Seiten tragen den Eintrag hinter „#“, nie hinter „?“ (eine Adresse je Formular für Crawler)', () => {
+  const fehler = [];
+  const lauf = (ordner) => {
+    for (const d of readdirSync(ordner, { withFileTypes: true })) {
+      const p = join(ordner, d.name);
+      if (d.isDirectory()) { if (!/^(kacheln|bilder)$/.test(d.name)) lauf(p); continue; }
+      if (d.name !== 'index.html') continue;
+      const m = readFileSync(p, 'utf8').match(/href="\/(mitmachen|fuer-hoefe)\/\?[^"]*"/);
+      if (m) fehler.push(`${p.slice(PUB.length)}: ${m[0]}`);
+    }
+  };
+  lauf(PUB);
+  assert.deepEqual(fehler.slice(0, 5), []);
+  // app.js liest Parameter aus „?“ und aus „#“ – darauf verlassen sich die Links
+  const app = readFileSync(join(PUB, 'app.js'), 'utf8');
+  assert.match(app, /new URLSearchParams\(location\.search\)/);
+  assert.match(app, /new URLSearchParams\(location\.hash\.slice\(1\)\)/);
 });
