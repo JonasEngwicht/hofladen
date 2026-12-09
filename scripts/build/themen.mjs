@@ -712,7 +712,7 @@ ${hoefe.length ? `<section class="abschnitt"><h2>Hofläden ${esc(k.im)}</h2><div
   <p>${WEIHNACHT.length ? `${zahl(WEIHNACHT.length)} ${WEIHNACHT.length === 1 ? 'Hof verkauft' : 'Höfe verkaufen'} laut Eintrag Weihnachtsbäume – oft frisch geschlagen und aus der Region.` : 'Hier sammeln wir Höfe, die Weihnachtsbäume verkaufen.'} Viele Höfe verkaufen nur in der Adventszeit; frag im Zweifel vorher nach.</p>
   ${naeheSuche({ produkt: 'weihnachtsbaeume' }, 'Weihnachtsbäume in meiner Nähe')}
 </section>
-<section class="abschnitt hinweis-box"><h2>Ihr verkauft Weihnachtsbäume?</h2><p>Tragt euren Hof kostenlos ein oder ergänzt euren bestehenden Eintrag um „Weihnachtsbäume“ – dann erscheint ihr hier und bei der Suche nach dem Angebot.</p><p><a class="knopf knopf-dunkel" href="/mitmachen/?angebot=weihnachtsbaeume">Hof mit Weihnachtsbäumen eintragen</a></p></section>
+<section class="abschnitt hinweis-box"><h2>Ihr verkauft Weihnachtsbäume?</h2><p>Tragt euren Hof kostenlos ein oder ergänzt euren bestehenden Eintrag um „Weihnachtsbäume“ – dann erscheint ihr hier und bei der Suche nach dem Angebot.</p><p><a class="knopf knopf-dunkel" href="/mitmachen/#angebot=weihnachtsbaeume">Hof mit Weihnachtsbäumen eintragen</a></p></section>
 ${proLand.map((x) => `<section class="abschnitt"><h2>Weihnachtsbäume vom Hof in ${esc(x.l.name)}</h2><div class="karten-reihe">${x.liste.map((e) => karteHtml(kartenDaten(e))).join('')}</div></section>`).join('\n')}`,
   }), WEIHNACHT.length >= MIN_SEITE);
 }
