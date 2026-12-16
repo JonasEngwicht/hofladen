@@ -1,0 +1,28 @@
+name: Diagnose Google (einmalig)
+
+# Einmal-Lauf auf einem eigenen Branch: prüft von außen, ob etwas Google am Abrufen und Indexieren hindert.
+# Liest nur (GET/HEAD auf die Live-Seite, DNS, PageSpeed Insights). Wird nicht nach main übernommen.
+on:
+  push:
+    branches: ['diagnose-google-*']
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (Vergleichsstand)
+        run: node scripts/build.mjs > /dev/null
+      - name: DNS und Zertifikat
+        run: bash .github/diagnose/netz.sh
+      - name: Live-Seite
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: node .github/diagnose/live.mjs
