@@ -33519,36 +33519,6 @@
     ],
     "stand": "2026-11-26"
   },
-  "/bayern/landkreis-aschaffenburg/hoesbach/": {
-    "titel": "Hofläden in Hösbach: gut zu wissen",
-    "oben": "Hösbach hat den Imkerverein Hösbach, einen Eierautomaten und die Imkerei Naturgold.",
-    "einleitung": "Honig gibt es gleich bei zwei Imkereien, Eier jederzeit am Automaten.\n\nWeitere Höfe findest du in Aschaffenburg, Laufach und Stockstadt am Main.",
-    "saison": [
-      {
-        "titel": "Honig",
-        "zeit": "ganzjährig"
-      },
-      {
-        "titel": "Eier",
-        "zeit": "ganzjährig"
-      },
-      {
-        "titel": "Gemüse",
-        "zeit": "Sommer und Herbst"
-      }
-    ],
-    "links": [
-      {
-        "text": "Hofläden in Laufach und Umgebung",
-        "pfad": "/bayern/landkreis-aschaffenburg/laufach/"
-      },
-      {
-        "text": "Hofläden in Stockstadt am Main und Umgebung",
-        "pfad": "/bayern/landkreis-aschaffenburg/stockstadt-am-main/"
-      }
-    ],
-    "stand": "2026-11-26"
-  },
   "/hessen/rheingau-taunus-kreis/niedernhausen/": {
     "titel": "Hofläden in Niedernhausen: gut zu wissen",
     "oben": "In Niedernhausen sind zwei Regiomaten und der Hofladen Waldhof Niederseelbach eingetragen.",
