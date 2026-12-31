@@ -110,5 +110,13 @@
   "automaten": 4028,
   "maerkte": 2016,
   "mitZeiten": 5525
+ },
+ {
+  "datum": "2026-12-31",
+  "eintraege": 14623,
+  "hoefe": 10591,
+  "automaten": 4032,
+  "maerkte": 2017,
+  "mitZeiten": 5527
  }
 ]
