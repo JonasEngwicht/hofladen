@@ -354,6 +354,26 @@
   "oeffnungszeiten_text": "Montag: 8:00 - 12:00 Uhr; Dienstag - Freitag: 8:00 - 18:00 Uhr; Samstag: 7:00 - 13:00 Uhr; An Feiertagen gelten besondere Öffnungszeiten: Seit August haben wir Sonntags geschlossen",
   "zeitenStand": "2026-11-30"
  },
+ "foursquare/2c4acc2a745a4196957e957c": {
+  "telefon": "+4949527970",
+  "email": "info@biolandhof-freese.de",
+  "beschreibung": "Frisches Gemüse in bester Qualität vom eigenen Biolandhof in Rhauderfehn.",
+  "angebot": [
+   "fleisch",
+   "gemuese",
+   "obst"
+  ],
+  "quellen": {
+   "telefon": "https://www.biolandhof-freese.de/?text=ladenleer",
+   "email": "https://www.biolandhof-freese.de/?text=ladenleer",
+   "beschreibung": "https://www.biolandhof-freese.de/?text=ladenleer",
+   "angebot": "https://www.biolandhof-freese.de/?text=ladenleer"
+  },
+  "quelle": "https://www.biolandhof-freese.de/?text=ladenleer",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "foursquare/2cb85a444e9b4cab081cafec": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -935,6 +955,24 @@
   "v": 6,
   "zv": 1
  },
+ "foursquare/5b9d0b522be425002ce83646": {
+  "email": "//info@herrmannsdorfer.de",
+  "beschreibung": "Bio-Landwirtschaft, ökologische Tierhaltung, Bio-Metzgerei und Bio-Bäckerei, Veranstaltungen, Hofführungen, Wirtshaus, Biergarten, Hofladen",
+  "zahlung": [
+   "girocard",
+   "kreditkarte",
+   "kontaktlos"
+  ],
+  "quellen": {
+   "email": "https://www.herrmannsdorfer.de/verkauf/laeden/24-7/",
+   "beschreibung": "https://www.herrmannsdorfer.de/",
+   "zahlung": "https://www.herrmannsdorfer.de/verkauf/laeden/24-7/"
+  },
+  "quelle": "https://www.herrmannsdorfer.de/verkauf/laeden/24-7/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "foursquare/5ba7202a9dc243016990beaa": {
   "telefon": "0152/03487400",
   "email": "info@pferdetraining-an-der-basis.de",
@@ -1112,6 +1150,16 @@
   },
   "quelle": "https://www.landgut-griessbach.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "foursquare/605ef1d500c8a911c1ad5795": {
+  "telefon": "+49 89 20075515",
+  "quellen": {
+   "telefon": "https://eibel-hofladen.de/"
+  },
+  "quelle": "https://eibel-hofladen.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -1306,6 +1354,18 @@
   },
   "quelle": "https://meinwerkstatthofladen.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "foursquare/6a78bd415d7f826fffd3a8e1": {
+  "email": "info@biolandhof-wagner.de",
+  "beschreibung": "Familiär und regional: Ehrliche Lebensmittel vom Hof",
+  "quellen": {
+   "email": "https://shop.biolandhof-wagner.de/",
+   "beschreibung": "https://shop.biolandhof-wagner.de/"
+  },
+  "quelle": "https://shop.biolandhof-wagner.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -1718,6 +1778,31 @@
   "v": 6,
   "hinweis": "kein Bezug"
  },
+ "foursquare/ab301a5d2f8840d0721a385e": {
+  "telefon": "+4916093022502",
+  "email": "beata.eickhoff@gmail.com",
+  "beschreibung": "Gemüse, Obst, Wurst, Käse, Marmeladen, Weine direkt vom Hof.",
+  "angebot": [
+   "eier",
+   "kaese",
+   "fleisch",
+   "gemuese",
+   "obst",
+   "kartoffeln",
+   "getraenke",
+   "marmelade"
+  ],
+  "quellen": {
+   "telefon": "https://www.gemuesehof-eickhoff.de/",
+   "email": "https://www.gemuesehof-eickhoff.de/",
+   "beschreibung": "https://www.gemuesehof-eickhoff.de/",
+   "angebot": "https://www.gemuesehof-eickhoff.de/"
+  },
+  "quelle": "https://www.gemuesehof-eickhoff.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "foursquare/ad2e53fcb36a41e33fe329af": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -1785,6 +1870,11 @@
   "v": 6,
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
+ },
+ "foursquare/c2f8ee63fc864adb93fc5ee9": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "foursquare/c346c80a7f824c4f41212403": {
   "geprueft": "2026-11-30",
@@ -2493,6 +2583,12 @@
   "v": 6,
   "zv": 1
  },
+ "kommunal/dzt-0282d4ef-28e3-41cd-a96a-d33c253023b0": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "geparkt"
+ },
  "kommunal/dzt-03866f29-7a63-4525-8501-a9ed052e6a91": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -2509,6 +2605,11 @@
   },
   "quelle": "https://www.sailerhof.de/impressum/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "kommunal/dzt-093b70fc-afcb-4f72-a91d-41cee9d38444": {
+  "geprueft": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -2565,6 +2666,23 @@
   "v": 6,
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
+ },
+ "kommunal/dzt-15fe515c-e102-4af5-abbe-4f653fa91053": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 404"
+ },
+ "kommunal/dzt-1ac91fd6-44b0-4f45-b1cb-137f863ff5a7": {
+  "telefon": "06341942060",
+  "email": "info@trifelsland.de",
+  "quellen": {
+   "telefon": "https://www.suedlicheweinstrasse.de/trifelsland",
+   "email": "https://www.suedlicheweinstrasse.de/trifelsland"
+  },
+  "quelle": "https://www.suedlicheweinstrasse.de/trifelsland",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "kommunal/dzt-1d04036e-5d5f-41d7-98ef-666787f5061f": {
   "telefon": "+49-6384-925771",
@@ -2719,6 +2837,18 @@
   "fehler": "HTTP 502",
   "zeitenFehler": "HTTP 502"
  },
+ "kommunal/dzt-425352d2-07e3-4e4a-97ad-4750453205af": {
+  "angebot": [
+   "honig"
+  ],
+  "quellen": {
+   "angebot": "http://www.tegernseerhonig.de/"
+  },
+  "quelle": "http://www.tegernseerhonig.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "kommunal/dzt-4644c120-7e39-11ee-b497-5322fb080fbf": {
   "telefon": "+491737123204",
   "email": "info@leinenbach-bio.de",
@@ -2814,6 +2944,20 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "mehrere Standorte",
+  "zv": 1
+ },
+ "kommunal/dzt-679db8bb-8ce4-4ae3-a60d-445dc08f8586": {
+  "email": "bestellung@weiderind-moenchsroth.de",
+  "angebot": [
+   "fleisch"
+  ],
+  "quellen": {
+   "email": "https://www.weiderind-moenchsroth.de/angebot/",
+   "angebot": "https://www.weiderind-moenchsroth.de/angebot/"
+  },
+  "quelle": "https://www.weiderind-moenchsroth.de/angebot/",
+  "stand": "2027-01-01",
+  "v": 6,
   "zv": 1
  },
  "kommunal/dzt-6dea4a06-a94b-4a1c-b6de-b369730453d0": {
@@ -3433,6 +3577,11 @@
   "v": 6,
   "zv": 1
  },
+ "kommunal/dzt-d9940888-7495-4791-aae7-3509c63c766c": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "kommunal/dzt-ddc327c7-2b95-42b4-9f2e-38e3a73082cf": {
   "angebot": [
    "fleisch"
@@ -3470,6 +3619,18 @@
   "v": 6,
   "fehler": "HTTP 409",
   "zeitenFehler": "HTTP 409"
+ },
+ "kommunal/dzt-e_101229166": {
+  "email": "mail@alte.land",
+  "telefon": "+4941429099690",
+  "quellen": {
+   "email": "https://erlebe.das.alte.land/",
+   "telefon": "https://erlebe.das.alte.land/impressum"
+  },
+  "quelle": "https://erlebe.das.alte.land/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "kommunal/dzt-e_6ae4c5f587ec6888988ccb48-we2p": {
   "angebot": [
@@ -3524,6 +3685,16 @@
   "v": 6,
   "zeitenFehler": "fetch failed"
  },
+ "kommunal/dzt-e58ae4fd-316a-4848-97f9-cecfabe38ed0": {
+  "email": "adamhof.juliane@yahoo.de",
+  "quellen": {
+   "email": "http://www.adamhof.de/"
+  },
+  "quelle": "http://www.adamhof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "kommunal/dzt-e88a7170-a0bd-4f2b-be66-7657ef187a24": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -3550,6 +3721,11 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "kein Bezug"
+ },
+ "kommunal/dzt-ebdcd887-db8b-466a-8384-65e86b3814c9": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "kommunal/dzt-f87a6629-abca-4347-b756-5e591efef7fd": {
   "email": "info@demeterhof-duenninger.de",
@@ -5680,6 +5856,16 @@
   },
   "quelle": "https://gemuesekollektiv.org/kontakt.html",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "kvm/bfdb59d3adfc42c58c0a8dbe17d3882e": {
+  "email": "mitglieder@solawing.org",
+  "quellen": {
+   "email": "https://solawing.org/"
+  },
+  "quelle": "https://solawing.org/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -8034,6 +8220,11 @@
   "v": 6,
   "hinweis": "kein Bezug"
  },
+ "node/10796646564": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/10797193167": {
   "email": "mail@rothbauernhof.de",
   "quellen": {
@@ -9558,6 +9749,18 @@
   "v": 6,
   "zv": 1
  },
+ "node/11141237378": {
+  "telefon": "+49 6062 9566655",
+  "email": "info@hofcafe-im-griene.de",
+  "quellen": {
+   "telefon": "https://hofcafe-im-griene.de/",
+   "email": "https://hofcafe-im-griene.de/"
+  },
+  "quelle": "https://hofcafe-im-griene.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/11141472946": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -11029,6 +11232,12 @@
   "v": 6,
   "zv": 1
  },
+ "node/11618322990": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "geparkt"
+ },
  "node/11618346510": {
   "email": "info@eyland-ei.de",
   "beschreibung": "Seit mehr als 50 Jahren Eier der Spitzenklasse. Lernen Sie unseren Familienbetrieb kennen und erfahren Sie interessante Informationen rund ums Ei.",
@@ -11052,6 +11261,18 @@
   },
   "quelle": "http://www.galabau-rottmann.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "node/11619254183": {
+  "telefon": "+496381/9110",
+  "email": "info@ksk-kusel.de",
+  "quellen": {
+   "telefon": "https://www.sparkasse.de/standorte/geldautomaten/kreissparkasse-kusel-geldautomat-konken-138104",
+   "email": "https://www.sparkasse.de/standorte/geldautomaten/kreissparkasse-kusel-geldautomat-konken-138104"
+  },
+  "quelle": "https://www.sparkasse.de/standorte/geldautomaten/kreissparkasse-kusel-geldautomat-konken-138104",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -12291,6 +12512,11 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "kein Bezug"
+ },
+ "node/11869560126": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "node/11872485954": {
   "telefon": "+4917683508437",
@@ -13841,6 +14067,11 @@
   "v": 6,
   "zv": 1
  },
+ "node/12186252419": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/12187910607": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -14729,6 +14960,20 @@
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
  },
+ "node/12579353146": {
+  "email": "kontakt@biogut-benkner.de",
+  "oeffnungszeiten_text": "Freitag: 9 : 00 - 16 : 30; Samstag: 9 : 00 - 13 : 00; weitere Öffnungszeiten nach Vereinbarung",
+  "beschreibung": "Saisonales und regionales Bio-Gemüse - Abogemüsekisten - Solidarische Landwirtschaft Osthessen, Gemüsekisten für Fulda, Neuhof, Schlüchtern und Umgebung",
+  "quellen": {
+   "email": "https://biogut-benkner.de/",
+   "oeffnungszeiten_text": "https://biogut-benkner.de/Kontakt/",
+   "beschreibung": "https://biogut-benkner.de/"
+  },
+  "quelle": "https://biogut-benkner.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/12579603237": {
   "email": "info@zurueck-z-natur.de",
   "quellen": {
@@ -14756,6 +15001,12 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/1258801336": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
  },
  "node/12589821801": {
   "telefon": "+49 170 21 33336",
@@ -14870,6 +15121,18 @@
   "v": 6,
   "zv": 1
  },
+ "node/12630556728": {
+  "telefon": "49 1738968958",
+  "email": "johannesrauch1@gmail.com",
+  "quellen": {
+   "telefon": "https://www.obsthof-rauch.de/verkaufsautomaten/",
+   "email": "https://www.obsthof-rauch.de/verkaufsautomaten/"
+  },
+  "quelle": "https://www.obsthof-rauch.de/verkaufsautomaten/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/12636174766": {
   "email": "Vandamskirschenhof@gmail.com",
   "quellen": {
@@ -14981,6 +15244,11 @@
   "v": 6,
   "zv": 1
  },
+ "node/12677410477": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/1267855261": {
   "email": "info@tonmuehle.de",
   "quellen": {
@@ -15021,6 +15289,16 @@
  "node/12686358518": {
   "quelle": "https://www.bauernhof-bakker.de/hofladen/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "node/12692677501": {
+  "telefon": "+49 162 9855029",
+  "quellen": {
+   "telefon": "https://hofladenliste.de/hof/sandra-s-hofladen-chemnitz/"
+  },
+  "quelle": "https://hofladenliste.de/hof/sandra-s-hofladen-chemnitz/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -15076,6 +15354,16 @@
   },
   "quelle": "http://imker-stormarn.de/kontakt/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "node/1270544424": {
+  "email": "korbschuetze@web.de",
+  "quellen": {
+   "email": "http://cafe-hermsdorf.de/kontakt.html"
+  },
+  "quelle": "http://cafe-hermsdorf.de/kontakt.html",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -16305,7 +16593,9 @@
   "hinweis": "kein Bezug"
  },
  "node/13019669643": {
-  "geprueft": "2026-11-17"
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
  },
  "node/13022737559": {
   "email": "info@stadtmission-halle.de",
@@ -16891,6 +17181,21 @@
   "v": 6,
   "hinweis": "kein Bezug"
  },
+ "node/1314683478": {
+  "email": "info@seysers-hoflaedle.de",
+  "angebot": [
+   "gemuese",
+   "obst"
+  ],
+  "quellen": {
+   "email": "http://www.seysers-hoflaedle.de/",
+   "angebot": "http://www.seysers-hoflaedle.de/"
+  },
+  "quelle": "http://www.seysers-hoflaedle.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/13149031690": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -16922,6 +17227,18 @@
   "zv": 1,
   "oeffnungszeiten_text": "Do & Fr 14:30 - 17:30 Uhr",
   "zeitenStand": "2026-11-30"
+ },
+ "node/13156922400": {
+  "email": "info@heuboy.de",
+  "telefon": "0000000",
+  "quellen": {
+   "email": "https://www.heuboy.de/",
+   "telefon": "https://www.heuboy.de/kontakt/"
+  },
+  "quelle": "https://www.heuboy.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "node/1317057323": {
   "geprueft": "2026-11-30",
@@ -17450,6 +17767,21 @@
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
  },
+ "node/13347840240": {
+  "angebot": [
+   "fleisch",
+   "gefluegel",
+   "nudeln",
+   "marmelade"
+  ],
+  "quellen": {
+   "angebot": "https://lieblings-ei.de/"
+  },
+  "quelle": "https://lieblings-ei.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/13353757291": {
   "telefon": "49 1723919930",
   "email": "michareiss21@gmail.com",
@@ -17793,6 +18125,12 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/13484081258": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
  },
  "node/1349450878": {
   "geprueft": "2026-11-30",
@@ -20469,6 +20807,19 @@
   "zeitenStand": "2026-11-30",
   "methode": "text"
  },
+ "node/14333292501": {
+  "angebot": [
+   "obst",
+   "honig"
+  ],
+  "quellen": {
+   "angebot": "https://mosterei-fabelsaft.de/"
+  },
+  "quelle": "https://mosterei-fabelsaft.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/14338120723": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -20528,6 +20879,11 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "kein Bezug"
+ },
+ "node/14369670886": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "node/1437068870": {
   "geprueft": "2026-11-30",
@@ -20612,6 +20968,11 @@
   "v": 6,
   "zv": 1
  },
+ "node/14423705606": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "node/14432670564": {
   "beschreibung": "Ökohof Engler in Chorin bietet Leistungen und Services zum Thema Tourismus an.",
   "quellen": {
@@ -20622,11 +20983,84 @@
   "v": 6,
   "zv": 1
  },
+ "node/14432844282": {
+  "email": "jens.ziegenhain@freenet.de",
+  "beschreibung": "Familiär und regional: Ehrliche Lebensmittel vom Hof",
+  "angebot": [
+   "eier",
+   "honig",
+   "getraenke",
+   "nudeln",
+   "marmelade"
+  ],
+  "quellen": {
+   "email": "https://biohof-ziegenhain.friedhold.de/",
+   "beschreibung": "https://biohof-ziegenhain.friedhold.de/",
+   "angebot": "https://biohof-ziegenhain.friedhold.de/"
+  },
+  "quelle": "https://biohof-ziegenhain.friedhold.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14442020815": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
+ "node/14443966601": {
+  "telefon": "+4916092190759",
+  "email": "info@sanis-honeybees.de",
+  "quellen": {
+   "telefon": "https://sanis-honeybees.de/",
+   "email": "https://sanis-honeybees.de/"
+  },
+  "quelle": "https://sanis-honeybees.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/1444571242": {
   "geprueft": "2026-11-30",
   "v": 6,
   "fehler": "HTTP 404",
   "zeitenFehler": "HTTP 404"
+ },
+ "node/14448135122": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14451749726": {
+  "telefon": "023614033180",
+  "email": "info@re-honigmanufaktur.de",
+  "angebot": [
+   "honig"
+  ],
+  "quellen": {
+   "telefon": "https://re-honigmanufaktur.de/",
+   "email": "https://re-honigmanufaktur.de/",
+   "angebot": "https://re-honigmanufaktur.de/"
+  },
+  "quelle": "https://re-honigmanufaktur.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14453800374": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
+ "node/14456301879": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
+ "node/14456903401": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "node/1445747346": {
   "email": "stechers-landgenuss@gmx.de",
@@ -20646,6 +21080,24 @@
   "v": 6,
   "zv": 1
  },
+ "node/14458152798": {
+  "telefon": "+49086517001100",
+  "email": "info@hohenfried.de",
+  "beschreibung": "Produkte aus eigener Herstellung (Lebensmittel und Gemüse), Milch- und Molkereiprodukte von Kooperationspartner aus der Region und die vielfältigen",
+  "angebot": [
+   "gemuese"
+  ],
+  "quellen": {
+   "telefon": "https://hohenfried.de/hofladen/",
+   "email": "https://hohenfried.de/hofladen/",
+   "beschreibung": "https://hohenfried.de/hofladen/",
+   "angebot": "https://hohenfried.de/hofladen/"
+  },
+  "quelle": "https://hohenfried.de/hofladen/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/1446063737": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -20656,6 +21108,159 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/14464200795": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "mehrere Standorte"
+ },
+ "node/14465720262": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
+ },
+ "node/14466017230": {
+  "telefon": "050317052181",
+  "email": "info@aquapurna.com",
+  "quellen": {
+   "telefon": "https://gamba-zamba.de/pages/hofladen-la-gamberia",
+   "email": "https://gamba-zamba.de/pages/hofladen-la-gamberia"
+  },
+  "quelle": "https://gamba-zamba.de/pages/hofladen-la-gamberia",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14468941215": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
+ "node/14480976303": {
+  "email": "haslerhof@t-online.de",
+  "angebot": [
+   "gemuese",
+   "obst",
+   "getraenke",
+   "marmelade"
+  ],
+  "quellen": {
+   "email": "https://haslerhof.de/wp/",
+   "angebot": "https://haslerhof.de/wp/haslerhof/unser-hofladen/"
+  },
+  "quelle": "https://haslerhof.de/wp/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14484330627": {
+  "email": "info@biohof-allweyer.de",
+  "quellen": {
+   "email": "https://biohof-allweyer.de/"
+  },
+  "quelle": "https://biohof-allweyer.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14486030196": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
+ },
+ "node/14493431055": {
+  "email": "stoeckmann@meinhonig.de",
+  "angebot": [
+   "honig"
+  ],
+  "quellen": {
+   "email": "https://www.meinhonig.de/hofladen/",
+   "angebot": "https://www.meinhonig.de/hofladen/"
+  },
+  "quelle": "https://www.meinhonig.de/hofladen/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14496382752": {
+  "telefon": "+49238952260",
+  "email": "info@hofschulzeblasum.de",
+  "quellen": {
+   "telefon": "https://hofschulzeblasum.de/",
+   "email": "https://hofschulzeblasum.de/"
+  },
+  "quelle": "https://hofschulzeblasum.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14498288355": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
+ },
+ "node/14503982532": {
+  "email": "egerhof@web.de",
+  "angebot": [
+   "fleisch"
+  ],
+  "quellen": {
+   "email": "https://www.egerhof-reiterferien.de/kontakt.html",
+   "angebot": "https://www.egerhof-reiterferien.de/hofladen-spanferkel.html"
+  },
+  "quelle": "https://www.egerhof-reiterferien.de/kontakt.html",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14506286028": {
+  "beschreibung": "Unsere Säfte, Nektare und Schorlen werden seit 1954 in unserem Familienbetrieb in Alberskirch am Bodensee hergestellt.",
+  "angebot": [
+   "eier",
+   "fleisch",
+   "getraenke"
+  ],
+  "quellen": {
+   "beschreibung": "https://www.schlenkerhof.de/",
+   "angebot": "https://www.schlenkerhof.de/schlenkerhofladen/schlenkerhofladen.html"
+  },
+  "quelle": "https://www.schlenkerhof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14507202988": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
+ },
+ "node/14508749974": {
+  "telefon": "+49 160 98205548",
+  "email": "kontakt@imkerei-grimmbart.de",
+  "beschreibung": "Honig direkt vom Imker aus Enniger: cremige Früh- und Sommertracht von Bienen aus Ennigers Gärten. Bestellen per Nachricht, abholen in Ennigerloh.",
+  "angebot": [
+   "honig"
+  ],
+  "quellen": {
+   "telefon": "https://imkerei-grimmbart.de/",
+   "email": "https://imkerei-grimmbart.de/",
+   "beschreibung": "https://imkerei-grimmbart.de/",
+   "angebot": "https://imkerei-grimmbart.de/"
+  },
+  "quelle": "https://imkerei-grimmbart.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "node/14512044336": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "node/1460339617": {
   "email": "mail@entrup119.de",
@@ -20966,6 +21571,16 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "geparkt"
+ },
+ "node/1582764259": {
+  "oeffnungszeiten_text": "Montag bis Samstag 9.00 bis 12.00 Uhr; Montag, Dienstag, Donnerstag und Freitag von 15.00 bis 18 .00 Uhr; Mittwoch und Samstag Nachmittag geschlossen.",
+  "quellen": {
+   "oeffnungszeiten_text": "https://www.walthers-naturgut.de/"
+  },
+  "quelle": "https://www.walthers-naturgut.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "node/1586578370": {
   "telefon": "+49616272425",
@@ -21440,6 +22055,21 @@
   },
   "quelle": "https://hof-falkenhusen.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "node/1763631481": {
+  "beschreibung": "In unserem Hofladen bieten wir landwirtschaftliche Erzeugnisse aus der Region, sowohl Produkte des Wendelinushofes.",
+  "angebot": [
+   "eier",
+   "nudeln"
+  ],
+  "quellen": {
+   "beschreibung": "https://wendelinushof.de/bereiche/hofladen/",
+   "angebot": "https://wendelinushof.de/bereiche/hofladen/"
+  },
+  "quelle": "https://wendelinushof.de/bereiche/hofladen/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -25637,6 +26267,21 @@
   "v": 6,
   "zv": 1
  },
+ "node/3457237927": {
+  "oeffnungszeiten": "Tu-Fr 08:30-12:30,14:00-18:00; Sa 08:00-12:30",
+  "telefon": "+49-75414017216",
+  "email": "webmaster@hofladen-arnegger.de",
+  "methode": "text",
+  "quellen": {
+   "oeffnungszeiten": "https://www.hofladen-arnegger.de/",
+   "telefon": "https://www.hofladen-arnegger.de/",
+   "email": "https://www.hofladen-arnegger.de/"
+  },
+  "quelle": "https://www.hofladen-arnegger.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/3460946117": {
   "email": "info@schanzenhof-online.de",
   "angebot": [
@@ -27079,6 +27724,18 @@
   "fehler": "HTTP 404",
   "zeitenFehler": "HTTP 404"
  },
+ "node/3780124556": {
+  "email": "info@vieselbacher-pflanzenbau.de",
+  "beschreibung": "Agrargenossenschaft Miltern, Staffelde, Elbufer. Unser Bestreben ist nachhaltige Landwirtschaft zu fördern und unsere Region weiterzuentwickeln.",
+  "quellen": {
+   "email": "https://vieselbacher-pflanzenbau.de/",
+   "beschreibung": "https://vieselbacher-pflanzenbau.de/"
+  },
+  "quelle": "https://vieselbacher-pflanzenbau.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/3782570244": {
   "email": "info@obsthof-hoffmann.de",
   "angebot": [
@@ -27194,6 +27851,21 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "geparkt"
+ },
+ "node/3811028430": {
+  "email": "info@gemuese-hopf.de",
+  "angebot": [
+   "gemuese",
+   "kartoffeln"
+  ],
+  "quellen": {
+   "email": "https://gemuese-hopf.de/",
+   "angebot": "https://gemuese-hopf.de/"
+  },
+  "quelle": "https://gemuese-hopf.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "node/3816102715": {
   "geprueft": "2026-11-30",
@@ -28232,6 +28904,16 @@
   "v": 6,
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
+ },
+ "node/414033435": {
+  "email": "weinstube@birnauer-oberhof.de",
+  "quellen": {
+   "email": "https://www.birnauer-oberhof.de/"
+  },
+  "quelle": "https://www.birnauer-oberhof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "node/4141611575": {
   "email": "info@landwuerth.de",
@@ -29778,6 +30460,11 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/4435762697": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
  },
  "node/4436874218": {
   "geprueft": "2026-11-17",
@@ -31933,6 +32620,12 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "kein Hofbezug"
+ },
+ "node/4982980615": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
  },
  "node/4984136809": {
   "geprueft": "2026-11-30",
@@ -36317,6 +37010,16 @@
   "v": 6,
   "zv": 1
  },
+ "node/601656797": {
+  "email": "info@domaene-fredeburg.de",
+  "quellen": {
+   "email": "https://www.domaene-fredeburg.de/"
+  },
+  "quelle": "https://www.domaene-fredeburg.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/601666171": {
   "telefon": "+49415355420",
   "email": "webmaster@erdmannshof.eu",
@@ -36333,6 +37036,12 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/6019822488": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "mehrere Standorte"
  },
  "node/602060034": {
   "angebot": [
@@ -39902,6 +40611,19 @@
   "hinweis": "widerspruch",
   "zv": 1
  },
+ "node/7022110836": {
+  "angebot": [
+   "gemuese",
+   "obst"
+  ],
+  "quellen": {
+   "angebot": "https://www.woernerhof.de/"
+  },
+  "quelle": "https://www.woernerhof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/7022110837": {
   "telefon": "004978142491",
   "email": "benz.durbach@t-online.de",
@@ -40124,6 +40846,28 @@
   "v": 6,
   "zv": 1
  },
+ "node/7089277854": {
+  "telefon": "05207/5404",
+  "beschreibung": "Frisch! Fruchtig! Echt Senne! Der Sennesand und das saubere Wasser aus dem Teutoburger Wald machen unseren Spargel und unsere Erdbeeren so besonders.",
+  "angebot": [
+   "milch",
+   "kaese",
+   "gemuese",
+   "obst",
+   "kartoffeln",
+   "blumen",
+   "marmelade"
+  ],
+  "quellen": {
+   "telefon": "https://spargelhof-aschof.de/",
+   "beschreibung": "https://spargelhof-aschof.de/",
+   "angebot": "https://spargelhof-aschof.de/hofladen/"
+  },
+  "quelle": "https://spargelhof-aschof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/7091051786": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -40216,6 +40960,11 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "kein Bezug"
+ },
+ "node/7110732092": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "robots.txt"
  },
  "node/7112125576": {
   "geprueft": "2026-11-30",
@@ -42078,6 +42827,11 @@
   "v": 6,
   "hinweis": "geparkt"
  },
+ "node/7618214769": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "node/7619818788": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -43009,6 +43763,11 @@
   "fehler": "robots.txt",
   "zeitenFehler": "robots.txt"
  },
+ "node/7820515867": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "node/7820709985": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -43120,6 +43879,11 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/7846550812": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
  },
  "node/7846603188": {
   "geprueft": "2026-11-30",
@@ -43341,6 +44105,11 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "node/791372780": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "node/7916868841": {
   "geprueft": "2026-11-30",
@@ -48311,6 +49080,11 @@
   "v": 6,
   "zv": 1
  },
+ "node/9082280447": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
  "node/9082300959": {
   "email": "struthhof@web.de",
   "beschreibung": "Galloway Herdbuchzucht in den Farben Rot und Schwarz. Regionale Produkte mit Leidenschaft hergestellt.",
@@ -49488,6 +50262,29 @@
   "v": 6,
   "hinweis": "kein Bezug"
  },
+ "node/926818172": {
+  "telefon": "04348 2109950",
+  "email": "catering@hofladen-freiberg.de",
+  "beschreibung": "FREIBERG: Hofladen in Kiel mit regionalen Lebensmitteln. Wir bieten leckeres Essen für Schule & Kita. Jetzt gesunde Verpflegung entdecken!",
+  "angebot": [
+   "kaese",
+   "fleisch",
+   "gemuese",
+   "obst",
+   "kartoffeln",
+   "brot"
+  ],
+  "quellen": {
+   "telefon": "https://hofladen-freiberg.de/",
+   "email": "https://hofladen-freiberg.de/",
+   "beschreibung": "https://hofladen-freiberg.de/",
+   "angebot": "https://hofladen-freiberg.de/hofladen-sortiment/"
+  },
+  "quelle": "https://hofladen-freiberg.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/9271461779": {
   "telefon": "+4928026369",
   "email": "info@spargelhof-hussmann.de",
@@ -50587,6 +51384,16 @@
   "v": 6,
   "zv": 1
  },
+ "node/9513936259": {
+  "email": "info@bauernladen-scheiber.de",
+  "quellen": {
+   "email": "https://bauernladen-scheiber.de/"
+  },
+  "quelle": "https://bauernladen-scheiber.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/9521433133": {
   "email": "honig@blaesser-honig.de",
   "quellen": {
@@ -51189,6 +51996,11 @@
   "v": 6,
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
+ },
+ "node/9674829326": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "node/9675044425": {
   "geprueft": "2026-11-30",
@@ -51810,6 +52622,16 @@
   "v": 6,
   "zv": 1
  },
+ "node/9807454564": {
+  "email": "bioimkerei-mueller@gmx.de",
+  "quellen": {
+   "email": "https://www.xn--imkerei-mller-winnweiler-3sc.de/"
+  },
+  "quelle": "https://www.xn--imkerei-mller-winnweiler-3sc.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "node/9808151914": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -52000,6 +52822,11 @@
   "v": 6,
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
+ },
+ "node/9872374718": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "node/9873985115": {
   "geprueft": "2026-11-30",
@@ -52733,6 +53560,11 @@
   "v": 6,
   "zv": 1
  },
+ "overture/02e6a39d-d63d-4c68-8559-7d7f4c8ee5e5": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "overture/02f9dd72-4192-48cf-8288-e3b1a33e8d02": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -52913,6 +53745,16 @@
   "v": 6,
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
+ },
+ "overture/07f76da7-522e-422a-add2-f7d048b57b35": {
+  "beschreibung": "Der Bio-Buurehof der Familie Wirth züchtet Wasserbueffel, produziert Wein und Früchte. Im Hofladen oder mit dem Lieferservice werden sämtliche Hofprodukte verkauft, insbesondere Bueffelfleisch, Black Angus Beef, Magdener Wein und Aprikosen.",
+  "quellen": {
+   "beschreibung": "http://www.buurehof.ch/"
+  },
+  "quelle": "http://www.buurehof.ch/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/082e7050-3ad4-4709-a836-4d941aa3c4d5": {
   "telefon": "02377910106",
@@ -53674,6 +54516,25 @@
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
  },
+ "overture/17b3253a-83ac-4540-9e94-68588e9db2d7": {
+  "email": "holzmannshof@web.de",
+  "angebot": [
+   "milch",
+   "kaese",
+   "fleisch",
+   "obst",
+   "kartoffeln",
+   "nudeln"
+  ],
+  "quellen": {
+   "email": "http://www.holzmannshof.de/weiteres/impressum/",
+   "angebot": "http://www.holzmannshof.de/hofladen/"
+  },
+  "quelle": "http://www.holzmannshof.de/weiteres/impressum/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/17bd0e77-e06c-46c2-8b41-4d5edf07e8a5": {
   "angebot": [
    "eier",
@@ -53808,6 +54669,21 @@
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
  },
+ "overture/194ccb50-e8d9-45f0-818d-b4a9b4eb945c": {
+  "telefon": "035953/7432",
+  "quellen": {
+   "telefon": "https://gefluegelhof-burkau.de/"
+  },
+  "quelle": "https://gefluegelhof-burkau.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/195b0341-7202-440b-8a15-35ec7a8ad7be": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "overture/197f6fb9-757f-4dca-b872-01dc458e1990": {
   "beschreibung": "Hofladen Weiden – regionale Produkte, frisches Bistro und Café, Mittagstisch und Catering direkt vom Hof. Jetzt entdecken und genießen.",
   "quellen": {
@@ -53828,6 +54704,18 @@
   "v": 6,
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
+ },
+ "overture/1b99c8f4-2e69-4443-aa0b-5263f38ee909": {
+  "telefon": "04283-98 26 689",
+  "email": "post@biohof-brockmann.de",
+  "quellen": {
+   "telefon": "https://biohof-brockmann.de/",
+   "email": "https://biohof-brockmann.de/"
+  },
+  "quelle": "https://biohof-brockmann.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/1bbc7d4d-32c2-44bc-aaf9-7d1c25704697": {
   "geprueft": "2026-11-30",
@@ -54068,6 +54956,11 @@
   "fehler": "HTTP 404",
   "zeitenFehler": "HTTP 404"
  },
+ "overture/1f3cf47d-6820-4ba5-99b5-8a240c51e2c1": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
  "overture/1f5f2c75-31e9-4755-a274-6c8cfdc52382": {
   "email": "info@hof-zoellerswies.de",
   "quellen": {
@@ -54194,6 +55087,11 @@
   "v": 6,
   "zv": 1
  },
+ "overture/211fe6ff-1e63-4a79-b313-6e2e02ea6edc": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
  "overture/21afe6a2-4259-43a0-b458-99030e77acaa": {
   "beschreibung": "familiengeführter Hof, spezialisiert auf nachhaltige Landwirtschaft,Unser Engagement für regionale Wertschöpfung und nachhaltige Landnutzung spiegelt sich in qualitativ hochwertigen Erzeugnissen wider",
   "quellen": {
@@ -54201,6 +55099,29 @@
   },
   "quelle": "http://baumschulebrand.de/HOFLADEN/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/223045f9-1243-456e-9e8a-58a56d7d0d49": {
+  "telefon": "+49 9402 9485546",
+  "angebot": [
+   "eier",
+   "kaese",
+   "fleisch",
+   "kartoffeln",
+   "honig",
+   "brot"
+  ],
+  "zahlung": [
+   "bar"
+  ],
+  "quellen": {
+   "telefon": "https://www.biohofmeier.de/",
+   "angebot": "https://www.biohofmeier.de/",
+   "zahlung": "https://www.biohofmeier.de/sortiment/"
+  },
+  "quelle": "https://www.biohofmeier.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -54378,6 +55299,11 @@
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
  },
+ "overture/25ef5a48-8130-4a84-9970-6cdc286e2d7b": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "overture/26009edb-85a5-4a7b-bd54-0784f35c4858": {
   "telefon": "03043656627",
   "email": "info@bauer-zorn.de",
@@ -54463,6 +55389,16 @@
   "oeffnungszeiten": "Th-Fr 09:00-12:00,14:00-18:00; Sa 09:00-13:00",
   "zeitenStand": "2026-11-30",
   "methode": "text"
+ },
+ "overture/2788a0cc-417e-448b-a3ff-42646c507342": {
+  "email": "info@zipperer-tannenburg.de",
+  "quellen": {
+   "email": "https://zipperer-tannenburg.de/index.php?cat=kontakt"
+  },
+  "quelle": "https://zipperer-tannenburg.de/index.php?cat=kontakt",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/27b8c520-22a2-4025-89da-4d459ace86ea": {
   "angebot": [
@@ -55038,6 +55974,11 @@
   "zeitenStand": "2026-11-30",
   "methode": "text"
  },
+ "overture/32c0bfd7-ebd9-4095-99bb-089d1f115d4c": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
  "overture/3329f144-cb5c-48fe-bac8-ba7700e5b576": {
   "email": "info@erdbeeren-reitberger.de",
   "angebot": [
@@ -55410,6 +56351,18 @@
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
  },
+ "overture/39b2399b-1404-45c4-9b45-16a2c418d90a": {
+  "email": "info@gefluegelhof-poetz.de",
+  "beschreibung": "Herzlich willkommen auf der Homepage des Geflügelhofes Pötz! Hier erfahren Sie alles Wichtige rund um unsere Tiere, den Hof und die Produkte. Wir wünschen Ihnen viel Spaß. Ihre Familie Pötz",
+  "quellen": {
+   "email": "https://gefluegelhof-poetz.de/?page_id=6",
+   "beschreibung": "https://gefluegelhof-poetz.de/"
+  },
+  "quelle": "https://gefluegelhof-poetz.de/?page_id=6",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/39c7f81d-a014-463d-ad3a-2aeeeeb7cbbb": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -55491,6 +56444,11 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/3ac69299-6c79-4362-858a-eb9c8dd48100": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "overture/3b42dc07-54f5-4c44-bee1-2b0e6d906bce": {
   "telefon": "+49-6232-934-58",
@@ -55595,6 +56553,11 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/3c0826ca-bca2-4708-85cc-775bdd34325d": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
  },
  "overture/3c528d36-7c81-4ec7-9fd2-339b597cc762": {
   "telefon": "+4961319503366",
@@ -55894,6 +56857,11 @@
   "v": 6,
   "zv": 1
  },
+ "overture/438885d1-1f59-4bed-979b-e6a4739f1aaf": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "overture/439672a1-8907-4381-90cc-f871f90b3685": {
   "angebot": [
    "obst",
@@ -55911,6 +56879,18 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "mehrere Standorte",
+  "zv": 1
+ },
+ "overture/43f451df-e3f2-4c21-81e5-503745358d2a": {
+  "email": "info@derkleinehofladen.com",
+  "beschreibung": "Derkleinehofladen ist ein freiwilliges Nachbarschaftsnetz in Agathenburg und Umgebung. Wir binden Trauerkränze aus heimischen Pflanzen, sammeln…",
+  "quellen": {
+   "email": "http://www.derkleinehofladen.com/",
+   "beschreibung": "http://www.derkleinehofladen.com/"
+  },
+  "quelle": "http://www.derkleinehofladen.com/",
+  "stand": "2027-01-01",
+  "v": 6,
   "zv": 1
  },
  "overture/44ef61d7-d2d2-4c6b-93c1-ca2859f741f0": {
@@ -56113,6 +57093,11 @@
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
  },
+ "overture/4926e126-0302-4a4d-bbc1-f7a6a0c1651d": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
  "overture/49578c58-bc80-4c7b-b074-0a4ae0472f6a": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -56123,6 +57108,16 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "mehrere Standorte",
+  "zv": 1
+ },
+ "overture/498148a9-5154-4117-b712-8b9820549830": {
+  "telefon": "042648379999",
+  "quellen": {
+   "telefon": "https://www.schlohs-hof.de/"
+  },
+  "quelle": "https://www.schlohs-hof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
   "zv": 1
  },
  "overture/498cedbd-d341-4d53-90c0-1d20f81b978b": {
@@ -56249,6 +57244,22 @@
   },
   "quelle": "https://www.hofecht.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/4cba3765-b375-411e-b117-16f4ed1425e0": {
+  "email": "info@gefluegelhof-haug.de",
+  "beschreibung": "Für Metzgereien und Gastronomie. Wir halten wir unsere Weidegänse und Freilandputen nachhaltig und artgerecht. Unsere Hähnchen und Enten beziehen wir aus kleinen bäuerlichen Partner-Betrieben.",
+  "angebot": [
+   "gefluegel"
+  ],
+  "quellen": {
+   "email": "https://www.gefluegelhof-haug.de/",
+   "beschreibung": "https://www.gefluegelhof-haug.de/",
+   "angebot": "https://www.gefluegelhof-haug.de/"
+  },
+  "quelle": "https://www.gefluegelhof-haug.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -56402,6 +57413,11 @@
   "v": 6,
   "zv": 1
  },
+ "overture/517f52ef-cb0f-4be8-8bf6-e78605ab93b7": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/51b91aaa-bd21-45fd-bf90-eea40ce51aeb": {
   "email": "kontakt@s-kuhl.de",
   "angebot": [
@@ -56434,6 +57450,16 @@
  },
  "overture/51e8ade8-47ba-4956-a47c-8031f393a508": {
   "geprueft": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/522c4a8b-5464-482e-8eec-f0223edb438b": {
+  "email": "heinrich.kliewer@schlosshof-kuessaburg.de",
+  "quellen": {
+   "email": "https://schlosshof-kuessaburg.de/"
+  },
+  "quelle": "https://schlosshof-kuessaburg.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -56624,6 +57650,11 @@
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
  },
+ "overture/56a7c176-bd53-456b-a3dd-8253973733e7": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/576c9d21-c513-48f7-a7e8-ecb68250f645": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -56644,6 +57675,16 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "mehrere Standorte",
+  "zv": 1
+ },
+ "overture/5816d28e-3df1-42cd-bbef-06954cefc2e4": {
+  "email": "mail@biohofkepos.de",
+  "quellen": {
+   "email": "https://biohofkepos.de/"
+  },
+  "quelle": "https://biohofkepos.de/",
+  "stand": "2027-01-01",
+  "v": 6,
   "zv": 1
  },
  "overture/58520aa1-6e93-4868-9b79-5871c9453472": {
@@ -56686,6 +57727,12 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/58d81be6-f980-4593-95a0-c5167866c88e": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "geparkt"
  },
  "overture/58e8cd70-7a37-4e81-b675-14e61fa8ec63": {
   "angebot": [
@@ -56867,6 +57914,16 @@
   "v": 6,
   "zv": 1
  },
+ "overture/5e28e5b0-d518-4c5b-bd87-e2994fb06ae6": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "Portal"
+ },
+ "overture/5e47e603-5600-4eb6-8447-89b988be84b3": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "overture/5f4e8dc6-a584-4428-8c8f-7ecded7a45b0": {
   "telefon": "+493537213305",
   "email": "kontakt@obsthof-zwicker.de",
@@ -56963,6 +58020,18 @@
   },
   "quelle": "http://obsthof-wurzen.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/60fa68b7-d773-4b01-b30d-626bfa5b7ca6": {
+  "angebot": [
+   "fleisch"
+  ],
+  "quellen": {
+   "angebot": "https://www.ziegenhof-lenggries.de/"
+  },
+  "quelle": "https://www.ziegenhof-lenggries.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -57159,6 +58228,18 @@
   "v": 6,
   "hinweis": "geparkt"
  },
+ "overture/64e14ded-7d93-419e-ac6e-2a14f28e10b9": {
+  "email": "info@forellenbach-hofladen24.de",
+  "beschreibung": "Natürlich, selbstgemacht, alles aus der Region Allgäu in unserem Hofladen24, Entdecke unseren Hofladen24 in Fischen im Allgäu",
+  "quellen": {
+   "email": "https://www.forellenbach-hofladen24.de/",
+   "beschreibung": "https://www.forellenbach-hofladen24.de/"
+  },
+  "quelle": "https://www.forellenbach-hofladen24.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/65673475-b59e-496c-82cf-cb859642fe29": {
   "email": "obstbau@heberle.de",
   "angebot": [
@@ -57236,6 +58317,11 @@
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "mehrere Standorte",
+  "zv": 1
+ },
+ "overture/675fe457-662f-4473-b366-337259f50af6": {
+  "geprueft": "2027-01-01",
+  "v": 6,
   "zv": 1
  },
  "overture/67692a8a-3a71-4bdf-8893-331f0126d717": {
@@ -57319,6 +58405,18 @@
   },
   "quelle": "https://hofladen-schottenhamel.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/69af1fdb-6e96-42e2-b222-7deecc6758ea": {
+  "telefon": "+49843155400",
+  "email": "tourismus@neuburg-donau.de",
+  "quellen": {
+   "telefon": "https://neuburg-donau.info/erdbeerplantage-engel_id31628",
+   "email": "https://neuburg-donau.info/erdbeerplantage-engel_id31628"
+  },
+  "quelle": "https://neuburg-donau.info/erdbeerplantage-engel_id31628",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -57559,6 +58657,18 @@
   },
   "quelle": "https://www.apfel-gaissach.de/hofladen.html",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/6c9e4aa8-c5e0-41bc-80f7-08e34d369398": {
+  "angebot": [
+   "kartoffeln"
+  ],
+  "quellen": {
+   "angebot": "http://spargelhof-balbach.de/"
+  },
+  "quelle": "http://spargelhof-balbach.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -57974,6 +59084,34 @@
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
  },
+ "overture/73a64ba7-d8dc-4d7c-af6d-ec61192df3e2": {
+  "telefon": "+492122356650",
+  "email": "info@kirschbaum-tiernahrung.de",
+  "angebot": [
+   "eier",
+   "milch",
+   "fleisch",
+   "gemuese",
+   "obst",
+   "getraenke",
+   "marmelade"
+  ],
+  "zahlung": [
+   "bar",
+   "kreditkarte",
+   "kontaktlos"
+  ],
+  "quellen": {
+   "telefon": "https://kirschbaum-tiernahrung.de/",
+   "email": "https://kirschbaum-tiernahrung.de/",
+   "angebot": "https://kirschbaum-tiernahrung.de/hofladen-solingen/",
+   "zahlung": "https://kirschbaum-tiernahrung.de/mini-hofladen/"
+  },
+  "quelle": "https://kirschbaum-tiernahrung.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/73f4495f-9694-4e60-a06d-2c1c053961f5": {
   "telefon": "+49-9724-1565",
   "email": "info@francos-hofladen.de",
@@ -58072,6 +59210,11 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/7650a919-0ab9-4a10-9ba3-399b23d703df": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
  },
  "overture/765b2063-21cf-40d1-9ca9-3b050cf0fae4": {
   "angebot": [
@@ -58303,6 +59446,16 @@
   },
   "quelle": "https://www.hofladen-goebel.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/79ec314f-001f-45a3-8e97-6e417887a707": {
+  "email": "Gabriele-parey@gmx.net",
+  "quellen": {
+   "email": "https://www.havelarche.de/"
+  },
+  "quelle": "https://www.havelarche.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -58797,6 +59950,20 @@
   "v": 6,
   "hinweis": "kein Bezug"
  },
+ "overture/85a1d4fe-489d-4104-b9fe-79828e716ead": {
+  "angebot": [
+   "eier",
+   "obst",
+   "kartoffeln"
+  ],
+  "quellen": {
+   "angebot": "https://www.hof-averbeck.de/"
+  },
+  "quelle": "https://www.hof-averbeck.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/85a3af03-b755-4980-91f6-ec394bde8846": {
   "telefon": "+49-421-2007911",
   "quellen": {
@@ -59094,6 +60261,30 @@
   "v": 6,
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
+ },
+ "overture/8db2bbed-6ddf-4eab-b9e6-5dc9ccdf5481": {
+  "email": "schuerhof@posteo.net",
+  "angebot": [
+   "eier",
+   "fleisch",
+   "obst",
+   "getraenke",
+   "gefluegel"
+  ],
+  "quellen": {
+   "email": "https://schuerhof.de/",
+   "angebot": "https://schuerhof.de/"
+  },
+  "quelle": "https://schuerhof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/8db2f812-5766-4a37-8a68-e28b1e9def9b": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
  },
  "overture/8dc84f18-a7c7-4705-88b9-bcd271308571": {
   "geprueft": "2026-11-30",
@@ -59413,6 +60604,11 @@
   "v": 6,
   "zv": 1
  },
+ "overture/9493dc21-b6c5-4d3f-964b-a6c2c85f6533": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "overture/94a15649-a878-4022-a82c-0f564dfc5548": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -59545,6 +60741,20 @@
   },
   "quelle": "https://www.direktvermarktung-volz.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/96e019de-7107-43ec-b4af-b4203ccf4c12": {
+  "oeffnungszeiten_text": "Montag: 9 - 12 Uhr u. 14 - 16 Uhr; Dienstag bis Donnerstag: 9 - 12 Uhr u. 14 - 18 Uhr; Freitag: 9- 12 Uhr u. 14- 16 Uhr",
+  "angebot": [
+   "gefluegel"
+  ],
+  "quellen": {
+   "oeffnungszeiten_text": "https://www.gefluegelhof-schneider.de/sortiment/",
+   "angebot": "http://www.gefluegelhof-schneider.de/"
+  },
+  "quelle": "https://www.gefluegelhof-schneider.de/sortiment/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -59693,6 +60903,28 @@
   "v": 6,
   "zv": 1
  },
+ "overture/98aacc00-d8f1-4c37-97f4-983f003da236": {
+  "telefon": "+49 157 50320849",
+  "email": "simonwespel@gmx.de",
+  "beschreibung": "Regionales Schweinefleisch aus Oberschwaben in saugeiler Qualität direkt beim Landwirt kaufen - hier bei EdelSau!",
+  "angebot": [
+   "milch",
+   "kaese",
+   "fleisch",
+   "kartoffeln",
+   "marmelade"
+  ],
+  "quellen": {
+   "telefon": "https://www.edel-sau.de/",
+   "email": "https://www.edel-sau.de/",
+   "beschreibung": "https://www.edel-sau.de/",
+   "angebot": "https://www.edel-sau.de/hofladen-mittelbuch"
+  },
+  "quelle": "https://www.edel-sau.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/98bf9983-9e54-4e80-b5df-e13a11122bb9": {
   "email": "infos@gefluegelhof-gerwing.de",
   "quellen": {
@@ -59789,6 +61021,12 @@
   "v": 6,
   "zv": 1
  },
+ "overture/9a73b134-9406-4ed3-a315-dc4f9a0c078d": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "geparkt"
+ },
  "overture/9a8fa4e7-1e8f-4242-8600-d36da04a4a8c": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -59859,6 +61097,12 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/9ba5496c-5524-490f-869d-08c80845e155": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "geparkt"
  },
  "overture/9bd2a9d9-495c-481b-a9ec-abfac9de4d14": {
   "geprueft": "2026-11-30",
@@ -59985,6 +61229,21 @@
  },
  "overture/9e60502b-6a0e-4ab9-a933-d589fad1631c": {
   "geprueft": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/9e63d39c-2962-4fcb-b81a-973abcc07925": {
+  "oeffnungszeiten_text": "Mo- Fr 9:00-13:00 & 14:30-18:00 Uhr; Mi & Sa 9:00 -12:00 Uhr; Spargelzeit: Mo-Sa 9:00 -19:00; Sonn und Feiertage 9:00-13:00 Uhr",
+  "angebot": [
+   "gemuese",
+   "obst"
+  ],
+  "quellen": {
+   "oeffnungszeiten_text": "http://www.hofladen-himmelsbach.de/",
+   "angebot": "http://www.hofladen-himmelsbach.de/"
+  },
+  "quelle": "http://www.hofladen-himmelsbach.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -60160,6 +61419,24 @@
   "v": 6,
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
+ },
+ "overture/a1382a60-0a34-4179-8f7b-986c35ce1de2": {
+  "telefon": "+4915172407266",
+  "email": "hallo@freylandtheke.de",
+  "beschreibung": "Rindfleisch vom Jahrsbergerhof oberhalb von Brodenbach an der Mosel. Bei uns geboren und aufgewachsen, nur auf Vorbestellung. Nadine & Martin Frey.",
+  "angebot": [
+   "fleisch"
+  ],
+  "quellen": {
+   "telefon": "https://www.freylandtheke.de/",
+   "email": "https://www.freylandtheke.de/",
+   "beschreibung": "https://www.freylandtheke.de/",
+   "angebot": "https://www.freylandtheke.de/"
+  },
+  "quelle": "https://www.freylandtheke.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/a1510d1f-ee6a-4eb4-b7f6-a58555ec93bb": {
   "email": "info@bauernhof-kaltenbach.de",
@@ -60343,6 +61620,25 @@
   "v": 6,
   "zv": 1
  },
+ "overture/a3ae1ef8-97e8-421c-9def-86ffd48e4812": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "robots.txt"
+ },
+ "overture/a3fab26d-db18-47d9-ab0a-002ae66a2d24": {
+  "oeffnungszeiten_text": "Montag - Ruhetag; Dienstag - 8:00 bis 18:30 Uhr; Mittwoch - 8:00 bis 18:30 Uhr; Donnerstag - 8:00 bis 18:30 Uhr; Freitag - 8:00 bis 18:30 Uhr; Samstag - 8:00 bis 14:00 Uhr; Sonntag - geschlossen",
+  "telefon": "0000000",
+  "email": "email@example.com",
+  "quellen": {
+   "oeffnungszeiten_text": "https://www.schreiners-hofladen.de/",
+   "telefon": "https://www.schreiners-hofladen.de/",
+   "email": "https://www.schreiners-hofladen.de/"
+  },
+  "quelle": "https://www.schreiners-hofladen.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/a445ee52-8e9e-4aaf-9231-1fb35576492e": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -60369,6 +61665,31 @@
   },
   "quelle": "https://milchtanken.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/a5e7a972-67a0-42f6-9cb3-eb83089c4cea": {
+  "oeffnungszeiten": "Mo-Su 08:00-20:00",
+  "email": "engel-direktvermarktung@web.de",
+  "angebot": [
+   "eier",
+   "honig",
+   "getraenke",
+   "nudeln",
+   "marmelade"
+  ],
+  "zahlung": [
+   "bar"
+  ],
+  "methode": "text",
+  "quellen": {
+   "oeffnungszeiten": "https://hofladenengel.odoo.com/",
+   "email": "https://hofladenengel.odoo.com/",
+   "angebot": "https://hofladenengel.odoo.com/",
+   "zahlung": "https://hofladenengel.odoo.com/"
+  },
+  "quelle": "https://hofladenengel.odoo.com/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -60683,6 +62004,11 @@
   "v": 6,
   "zv": 1
  },
+ "overture/a9c5a12e-1033-4636-819f-819ff1156378": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
+ },
  "overture/a9d1ec8e-5543-4b7e-840b-736ec795c62d": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -60716,10 +62042,31 @@
   "v": 6,
   "zv": 1
  },
+ "overture/ab141b5e-8d39-4868-b104-344fc014c6a9": {
+  "angebot": [
+   "kaese",
+   "fleisch",
+   "gemuese",
+   "obst",
+   "brot"
+  ],
+  "quellen": {
+   "angebot": "https://gut-clarenhof.de/hofladen/"
+  },
+  "quelle": "https://gut-clarenhof.de/hofladen/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/ab55b711-4023-4fd1-abca-42eb9d5972a2": {
   "geprueft": "2026-11-30",
   "v": 6,
   "hinweis": "kein Bezug"
+ },
+ "overture/ab56bade-5e0d-4840-8fea-7d8843b42191": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
  },
  "overture/ab9111b5-cebf-48e5-8f20-2feaeda1709a": {
   "geprueft": "2026-11-30",
@@ -61107,6 +62454,20 @@
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
  },
+ "overture/b22deccd-46ae-4764-9727-c0db3eeff179": {
+  "telefon": "04775663",
+  "angebot": [
+   "obst"
+  ],
+  "quellen": {
+   "telefon": "https://www.schliecker-frisches-obst.de/onepager.html",
+   "angebot": "https://www.schliecker-frisches-obst.de/onepager.html"
+  },
+  "quelle": "https://www.schliecker-frisches-obst.de/onepager.html",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/b24e437f-a8db-46aa-8124-8fa0a9481686": {
   "angebot": [
    "fleisch",
@@ -61286,6 +62647,12 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/b5769f7a-0217-47fa-bd8b-5b3a6b33bdbf": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "mehrere Standorte"
  },
  "overture/b5f904da-65f5-44aa-bdb7-a69fd6946554": {
   "geprueft": "2026-11-30",
@@ -61497,6 +62864,21 @@
   "v": 6,
   "zv": 1
  },
+ "overture/ba26c26b-2106-492b-8b0c-dfcaddb25e85": {
+  "oeffnungszeiten": "Sa 11:00-14:00",
+  "angebot": [
+   "wild"
+  ],
+  "methode": "text",
+  "quellen": {
+   "oeffnungszeiten": "https://bossee.de/hofladen",
+   "angebot": "https://bossee.de/hofladen"
+  },
+  "quelle": "https://bossee.de/hofladen",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/ba5d98d7-dcf3-4df3-8c42-b690866130cf": {
   "email": "mail@frenzer-muehle.de",
   "beschreibung": "Wir bewirtschaften unsere Frenzer Mühle in Inden ökologisch und bieten im Direktvertrieb im Hofladen Bio-Lebensmittel wie Eier, Geflügel und Lammfleisch an",
@@ -61622,6 +63004,22 @@
   "v": 6,
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
+ },
+ "overture/bbc46a86-e2d2-4ad0-968d-85c024f54571": {
+  "telefon": "059514541",
+  "email": "info@meiners-eier.de",
+  "angebot": [
+   "eier"
+  ],
+  "quellen": {
+   "telefon": "https://www.meiners-eier.de/",
+   "email": "https://www.meiners-eier.de/",
+   "angebot": "https://www.meiners-eier.de/"
+  },
+  "quelle": "https://www.meiners-eier.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/bc2513e1-80c5-414a-b1f0-8417991bf18b": {
   "telefon": "+4917683223216",
@@ -62188,6 +63586,18 @@
   "v": 6,
   "zv": 1
  },
+ "overture/c7392e97-0f43-4c61-9bd9-b94aaaf0de47": {
+  "telefon": "+491759085955",
+  "email": "vorstand@ruf-niermannshof.de",
+  "quellen": {
+   "telefon": "https://www.niermannshof.de/anfahrt-kontakt.html",
+   "email": "https://www.niermannshof.de/verein-turniere/kontakt.html"
+  },
+  "quelle": "https://www.niermannshof.de/anfahrt-kontakt.html",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/c7443d6c-2ce4-4c5b-8301-d42af57321e9": {
   "telefon": "+49 17632624022",
   "email": "sony.schulz@web.de",
@@ -62582,6 +63992,22 @@
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
  },
+ "overture/cf664755-d718-4f91-a31e-78c8eaea7070": {
+  "email": "info@gemuesehof-schwienheer.de",
+  "beschreibung": "Konsequent Bio. So nutzen wir zur Stärkung der Pflanzen organische Dünger und setzen Nützlinge bei Schädlingen ein. Unser Gewächshaus ermöglicht einen ganzjährigen Anbau.",
+  "angebot": [
+   "gemuese"
+  ],
+  "quellen": {
+   "email": "https://gemuesehof-schwienheer.de/kontakt/",
+   "beschreibung": "https://gemuesehof-schwienheer.de/",
+   "angebot": "https://gemuesehof-schwienheer.de/"
+  },
+  "quelle": "https://gemuesehof-schwienheer.de/kontakt/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/cf6b7561-d73a-471e-9592-4410cd773fba": {
   "angebot": [
    "obst"
@@ -62654,6 +64080,18 @@
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
  },
+ "overture/d0eb4d14-b0f3-46f3-9ef1-7518ddf03bff": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
+ },
+ "overture/d0f210ab-6823-4b75-a09f-e345b9df99bc": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
+ },
  "overture/d0f70612-79c4-4563-826b-7fcbb59197a2": {
   "quellen": {
    "oeffnungszeiten_text": "https://lehner-poign.de/hofladen/"
@@ -62664,6 +64102,11 @@
   "zv": 1,
   "oeffnungszeiten_text": "Dienstag, Donnerstag und Freitag von 16:30 - 23:00 Uhr geöffnet; Montag, Mittwoch und Samstag Ruhetag; Die ersten 2 Sonntag im Monat sind geöffnet von 10 - 14 Uhr; Feiertage geschlossen",
   "zeitenStand": "2026-11-30"
+ },
+ "overture/d1086301-eb0c-46bf-9fd3-a0d2ffdcd83c": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "fetch failed"
  },
  "overture/d11c1eca-bda3-4157-8921-40a9d1a587b8": {
   "geprueft": "2026-11-30",
@@ -62762,6 +64205,18 @@
   "v": 6,
   "fehler": "Domainlimit",
   "zeitenFehler": "Domainlimit"
+ },
+ "overture/d1d5b2b6-d089-4930-979a-1adc1430cadd": {
+  "telefon": "+49 71 41 27 58 0",
+  "beschreibung": "Das traditionsreiche Familienunternehmen „Der Metzger Schneider“ aus Freiberg am Neckar ist eines der modernsten Betriebe in Baden-Württemberg.",
+  "quellen": {
+   "telefon": "https://www.der-metzger-schneider.de/",
+   "beschreibung": "https://www.der-metzger-schneider.de/"
+  },
+  "quelle": "https://www.der-metzger-schneider.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/d1ef723a-94dc-475f-8919-b3223baced1c": {
   "geprueft": "2026-11-30",
@@ -62930,6 +64385,18 @@
  },
  "overture/d42d997c-027c-44d8-a126-6f0e353090c8": {
   "geprueft": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/d46b4143-8834-47b1-8492-a149eb273a3b": {
+  "email": "lss-geislohe@web.de",
+  "beschreibung": "Das Lohnunternehmen Stefan Schmidt ist ihr zuverlässiger Partner in der Landwirtschaft mit moderner Technik für höchste Arbeitsqualität = ihr erfolg.",
+  "quellen": {
+   "email": "http://www.lss-agrar.de/impressum/",
+   "beschreibung": "http://www.lss-agrar.de/"
+  },
+  "quelle": "http://www.lss-agrar.de/impressum/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -63132,6 +64599,12 @@
   "oeffnungszeiten_text": "Jeder 1. und 3. Samstag im Monat: von 8:00 - 12:00 Uhr; oder nach telefonischer Absprache.",
   "zeitenStand": "2026-11-30"
  },
+ "overture/d7c705fb-3b20-4351-9d49-e936dd75880c": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "kein Bezug"
+ },
  "overture/d7d8060b-994a-4e99-af00-c2edc4c8643f": {
   "email": "info@speidelhof.com",
   "angebot": [
@@ -63163,8 +64636,30 @@
   "v": 6,
   "zv": 1
  },
+ "overture/d93b5395-9021-452f-903b-83bed9b52e07": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/d98c0928-40d7-4c43-acc0-c1faf0d4b8cf": {
   "geprueft": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/d99485ab-0318-42ba-a37a-f03c93f79637": {
+  "telefon": "+49 2373 5386",
+  "email": "kaspar_hans@gmx.de",
+  "angebot": [
+   "eier",
+   "gefluegel"
+  ],
+  "quellen": {
+   "telefon": "https://www.gefluegelhof-hans.de/",
+   "email": "https://www.gefluegelhof-hans.de/",
+   "angebot": "https://www.gefluegelhof-hans.de/direktvermarktung.html"
+  },
+  "quelle": "https://www.gefluegelhof-hans.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -63180,6 +64675,18 @@
   },
   "quelle": "https://www.obst-oderwald.de/kontakt/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "overture/da197c3a-7fc2-44d8-a132-697cb17e8ae4": {
+  "angebot": [
+   "kartoffeln"
+  ],
+  "quellen": {
+   "angebot": "https://wagner.armedia.de/"
+  },
+  "quelle": "https://wagner.armedia.de/",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -63434,6 +64941,18 @@
   "v": 6,
   "zv": 1
  },
+ "overture/df86e997-5a75-4d85-a5fb-32a585af6f13": {
+  "telefon": "+4915789041677",
+  "email": "info@erdreich-alb.de",
+  "quellen": {
+   "telefon": "https://www.erdreich-alb.de/",
+   "email": "https://www.erdreich-alb.de/"
+  },
+  "quelle": "https://www.erdreich-alb.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/df979e02-475c-4b29-96b8-3c254ea0f9e4": {
   "angebot": [
    "fleisch"
@@ -63491,6 +65010,18 @@
  "overture/e11f868e-4514-4e93-8067-49af87eb72a3": {
   "geprueft": "2026-11-30",
   "v": 6,
+  "hinweis": "kein Bezug"
+ },
+ "overture/e164bc8a-bfe2-4eab-9d83-1eb82bdd0b50": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "geparkt"
+ },
+ "overture/e17f9936-323a-46a5-bc7a-05b30627a88a": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
   "hinweis": "kein Bezug"
  },
  "overture/e19c35b7-c30a-4139-bbf0-bc5ecac25bf8": {
@@ -63684,6 +65215,18 @@
   "v": 6,
   "zv": 1
  },
+ "overture/e4721a6b-d0bf-4be8-a297-2d9bc4aa2aa7": {
+  "telefon": "0000000",
+  "email": "email@example.com",
+  "quellen": {
+   "telefon": "https://www.biohof-wiese.de/kontakt/",
+   "email": "https://www.biohof-wiese.de/kontakt/"
+  },
+  "quelle": "https://www.biohof-wiese.de/kontakt/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/e47738f5-63b7-4049-86ad-89612bfb4c12": {
   "telefon": "+49662166664",
   "email": "eichlers.hofladen@web.de",
@@ -63771,6 +65314,11 @@
   "v": 6,
   "fehler": "HTTP 404",
   "zeitenFehler": "HTTP 404"
+ },
+ "overture/e74bdfb2-5c37-48c7-959b-4c7cef8c8f48": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 400"
  },
  "overture/e74c57b6-cb59-4471-b057-b9de30edb24a": {
   "geprueft": "2026-11-30",
@@ -63973,6 +65521,11 @@
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
  },
+ "overture/eaac4654-eb8f-468a-a980-7e12d49c329a": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/eab7f4e4-6421-4726-9de4-731f4b4c7f20": {
   "telefon": "0725170299100",
   "beschreibung": "In unserem Hofladen finden Sie neben erntefrischem Spargel und Aroma-Erdbeeren direkt vom Feld, passende Weine und Saucen, eine große Auswahl an Likören und Schnäpsen, Spargelrezepte und vieles mehr.",
@@ -64052,6 +65605,12 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/eb4ad4da-3c06-410f-8cc0-43cc7766ab28": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "zv": 1,
+  "hinweis": "geparkt"
  },
  "overture/eb61980e-f532-4183-9c7b-50a69624ea0b": {
   "email": "info@direktvermarktung-weiss.de",
@@ -64136,6 +65695,20 @@
   "v": 6,
   "fehler": "HTTP 403",
   "zeitenFehler": "HTTP 403"
+ },
+ "overture/ec474bde-34ed-4c82-98e0-14ef0376fcd4": {
+  "email": "biohof.lichtenegger@t-online.de",
+  "angebot": [
+   "kartoffeln"
+  ],
+  "quellen": {
+   "email": "http://www.biohof-lichtenegger.de/",
+   "angebot": "http://www.biohof-lichtenegger.de/"
+  },
+  "quelle": "http://www.biohof-lichtenegger.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/ec87c815-4a72-4a0f-a5fc-bdd337639d24": {
   "email": "mail@hofladen-tichelwarf.de",
@@ -64326,11 +65899,35 @@
   "v": 6,
   "zv": 1
  },
+ "overture/ee64d58d-fc81-40c7-aa4d-3ff539d1b677": {
+  "beschreibung": "Clausnitzer: Qualität vom Bauernhof - Gutes direkt vom Erzeuger",
+  "quellen": {
+   "beschreibung": "http://www.gefluegel-clausnitzer.de/"
+  },
+  "quelle": "http://www.gefluegel-clausnitzer.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/ee8a80ca-41c3-4faf-8585-e82701b3eacc": {
   "geprueft": "2026-11-30",
   "v": 6,
   "fehler": "robots.txt",
   "zeitenFehler": "robots.txt"
+ },
+ "overture/eeb61aae-e986-4b5b-9ce5-ac865574fa15": {
+  "telefon": "+49 8239 7302",
+  "email": "info@altstetters.de",
+  "beschreibung": "Die Hofmetzgerei Altstetter: Fleischgenuss vom Bauernhof – handwerklich, ehrlich und mit Liebe zur Qualität gemacht.",
+  "quellen": {
+   "telefon": "https://hofmetzgerei-altstetter.de/",
+   "email": "https://hofmetzgerei-altstetter.de/",
+   "beschreibung": "https://hofmetzgerei-altstetter.de/"
+  },
+  "quelle": "https://hofmetzgerei-altstetter.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "overture/eedb9b8e-d6cd-41ad-9ccd-ad9a67ec8410": {
   "telefon": "+49 9394 99400-09",
@@ -64904,6 +66501,18 @@
   "hinweis": "mehrere Standorte",
   "zv": 1
  },
+ "overture/f88b7734-d943-4a1a-b729-947d0225925f": {
+  "email": "info@gaestehaus-sonnenstatter.de",
+  "beschreibung": "Wir sind ein alteingesessener Familienbetrieb am Schliersee im Herzen der bayrischen Voralpen. Auf dem Biohof leben Mensch u. Tier im Einklang mit der Natur",
+  "quellen": {
+   "email": "https://gaestehaus-sonnenstatter.de/",
+   "beschreibung": "https://gaestehaus-sonnenstatter.de/"
+  },
+  "quelle": "https://gaestehaus-sonnenstatter.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "overture/f8e02af7-0ab0-4534-8ef3-0a1df3cf7027": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -65009,6 +66618,11 @@
   "stand": "2026-11-30",
   "v": 6,
   "zv": 1
+ },
+ "overture/fb65cabc-05c3-47d5-a58b-37424fbb8069": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "robots.txt"
  },
  "overture/fb8a6e40-0b7d-4161-8cb7-e0580e80754b": {
   "beschreibung": "Der Spargelhof Mager verkauft frischen Spargel und Erdbeeren. Von April bis Juni können Sie diese überall in Südhessen an unseren Verkaufsständen kaufen.",
@@ -66968,6 +68582,11 @@
   "v": 6,
   "zv": 1
  },
+ "way/1328313190": {
+  "geprueft": "2027-01-01",
+  "v": 6,
+  "fehler": "HTTP 403"
+ },
  "way/1328784193": {
   "telefon": "+491702914947",
   "beschreibung": "Landwirtschaft mit Verantwortung, Nachhaltigkeit, Produktivität, Tradition & Zuverlässigkeit. Seit 1535 in Familienbesitz und",
@@ -68135,6 +69754,20 @@
   "v": 6,
   "fehler": "fetch failed",
   "zeitenFehler": "fetch failed"
+ },
+ "way/1593024323": {
+  "angebot": [
+   "eier",
+   "fleisch",
+   "gefluegel"
+  ],
+  "quellen": {
+   "angebot": "https://kleebachtalerhof.de/"
+  },
+  "quelle": "https://kleebachtalerhof.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "way/159698890": {
   "telefon": "02944/2703",
@@ -70330,6 +71963,18 @@
   "v": 6,
   "zv": 1
  },
+ "way/271023502": {
+  "angebot": [
+   "obst"
+  ],
+  "quellen": {
+   "angebot": "https://www.seehof-altesland.de/"
+  },
+  "quelle": "https://www.seehof-altesland.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "way/273150877": {
   "geprueft": "2026-11-30",
   "v": 6,
@@ -70396,6 +72041,18 @@
   },
   "quelle": "https://sanddorn-christine-berger.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "way/27825358": {
+  "angebot": [
+   "eier"
+  ],
+  "quellen": {
+   "angebot": "https://www.gefluegelhof-wirtz-telohe.de/produkte-service/produkte"
+  },
+  "quelle": "https://www.gefluegelhof-wirtz-telohe.de/produkte-service/produkte",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -70543,6 +72200,23 @@
   },
   "quelle": "https://www.erdbeeren-toelle.de/",
   "stand": "2026-11-30",
+  "v": 6,
+  "zv": 1
+ },
+ "way/286944373": {
+  "email": "vorstand@solawi-neuenhoven.de",
+  "beschreibung": "Solawi steht für 'solidarische Landwirtschaft'. Konkret bedeutet das: die Landwirtschaft, nicht das einzelne Lebensmittel wird finanziert. Gemüse, Kräuter und Obst werden in der Solawi Neuenhoven biologisch angebaut.",
+  "angebot": [
+   "gemuese",
+   "obst"
+  ],
+  "quellen": {
+   "email": "https://www.solawi-neuenhoven.de/kontakt.html",
+   "beschreibung": "https://www.solawi-neuenhoven.de/",
+   "angebot": "https://www.solawi-neuenhoven.de/"
+  },
+  "quelle": "https://www.solawi-neuenhoven.de/kontakt.html",
+  "stand": "2027-01-01",
   "v": 6,
   "zv": 1
  },
@@ -73536,6 +75210,16 @@
   "v": 6,
   "zv": 1
  },
+ "way/588380910": {
+  "beschreibung": "Unsere Mühle in Möhrenbach, Thüringen verarbeitet hochwertiges Getreide aus der Region zu frischem Mehl. Entdecken Sie unsere traditionelle Verarbeitung und hochwertige Produkte",
+  "quellen": {
+   "beschreibung": "https://www.muehleumbreit.de/"
+  },
+  "quelle": "https://www.muehleumbreit.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
+ },
  "way/58885699": {
   "angebot": [
    "gemuese",
@@ -74921,6 +76605,22 @@
   "v": 6,
   "fehler": "HTTP 404",
   "zeitenFehler": "HTTP 404"
+ },
+ "way/934817538": {
+  "email": "stoeckmann@meinhonig.de",
+  "beschreibung": "Unser Familienbetrieb bietet Qualitätshonige aus Meisterhand zu fairen Preisen. Lassen Sie sich für die Produkte aus unserem Hause begeistern.",
+  "angebot": [
+   "honig"
+  ],
+  "quellen": {
+   "email": "https://www.meinhonig.de/",
+   "beschreibung": "https://www.meinhonig.de/",
+   "angebot": "https://www.meinhonig.de/"
+  },
+  "quelle": "https://www.meinhonig.de/",
+  "stand": "2027-01-01",
+  "v": 6,
+  "zv": 1
  },
  "way/93600423": {
   "telefon": "+492015587726",
